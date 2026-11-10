@@ -3,8 +3,8 @@
   Encoder A/B: D2/D10. Driver IN1/IN2/ENA: D4/D5/D6.
   Motor B stays disabled. Serial Monitor/Plotter: 115200 baud.
 
-  PID enabled, Kp=4.1, Ki=Kd=0.
-  COUNTS_PER_REV=360 is your current value, not a verified count per turn.
+  Retains your current settings: PID enabled, Kp=2.5, Ki=Kd=0.
+  COUNTS_PER_REV=360 is your current value, NOT a verified calibration.
   It means encoder counts per OUTPUT-shaft revolution, including gearbox.
   Set it from verified specifications or a measurement; do not multiply
   an output-shaft count by the gearbox ratio a second time.
@@ -13,7 +13,8 @@
   Counts and a wrapped display angle are printed in loop(). PID keeps
   the continuous angle internally to avoid a discontinuity at a full turn.
   If the shaft moves but Counts does not accumulate, stop motor power
-  and diagnose the encoder before tuning.
+  and diagnose the encoder before tuning. Calibration mode disables PID
+  drive and continues displaying Counts, Target and Current.
 */
 
 #include <Arduino.h>
@@ -29,6 +30,7 @@ const int mB_pinIn3 = 7;
 const int mB_pinIn4 = 8;
 const int mB_pinEnB = 9;
 
+const bool CALIBRATION_MODE = false; // false: PID enabled; true: read only
 const float COUNTS_PER_REV = 360.0f; // UNVERIFIED: your current value
 const int MOTOR_SIGN = -1;  // Change to -1 if feedback direction is reversed
 const int MAX_PWM = 100;   // Initial test limit; 8-bit PWM full range is 255
@@ -90,35 +92,37 @@ void loop() {
   float currentAngle = position * 360.0f / COUNTS_PER_REV;
   float displayAngle = fmodf(currentAngle, 360.0f); // Within (-360, 360)
 
-  float error = targetAngle - currentAngle;
-  float derivative = 0.0f;
-  if (!firstControl) {
-    derivative = (error - previousError) / deltaT;
-  }
-  firstControl = false;
-
-  // Conditional integration limits windup when output is saturated.
-  // Use non-negative gains; change MOTOR_SIGN to correct direction.
-  if (Ki > 0.0f) {
-    float nextIntegral = integral + error * deltaT;
-    float integralLimit = MAX_PWM / Ki;
-    nextIntegral = constrain(nextIntegral, -integralLimit, integralLimit);
-
-    float trial = Kp * error + Ki * nextIntegral + Kd * derivative;
-    if ((trial >= -MAX_PWM && trial <= MAX_PWM) ||
-        (trial > MAX_PWM && error < 0.0f) ||
-        (trial < -MAX_PWM && error > 0.0f)) {
-      integral = nextIntegral;
+  if (!CALIBRATION_MODE) {
+    float error = targetAngle - currentAngle;
+    float derivative = 0.0f;
+    if (!firstControl) {
+      derivative = (error - previousError) / deltaT;
     }
-  } else {
-    integral = 0.0f;
+    firstControl = false;
+
+    // Conditional integration limits windup when output is saturated.
+    // Use non-negative gains; change MOTOR_SIGN to correct direction.
+    if (Ki > 0.0f) {
+      float nextIntegral = integral + error * deltaT;
+      float integralLimit = MAX_PWM / Ki;
+      nextIntegral = constrain(nextIntegral, -integralLimit, integralLimit);
+
+      float trial = Kp * error + Ki * nextIntegral + Kd * derivative;
+      if ((trial >= -MAX_PWM && trial <= MAX_PWM) ||
+          (trial > MAX_PWM && error < 0.0f) ||
+          (trial < -MAX_PWM && error > 0.0f)) {
+        integral = nextIntegral;
+      }
+    } else {
+      integral = 0.0f;
+    }
+
+    float output = Kp * error + Ki * integral + Kd * derivative;
+    output = constrain(output, -float(MAX_PWM), float(MAX_PWM));
+
+    driveMotor(output);
+    previousError = error;
   }
-
-  float output = Kp * error + Ki * integral + Kd * derivative;
-  output = constrain(output, -float(MAX_PWM), float(MAX_PWM));
-
-  driveMotor(output);
-  previousError = error;
 
   unsigned long nowMs = millis();
   if (nowMs - previousPrintMs >= PRINT_INTERVAL_MS) {
