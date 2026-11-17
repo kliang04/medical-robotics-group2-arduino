@@ -2,7 +2,7 @@
   "date": "2026-11-17",
   "scope": "CAD and Project Progress files copied byte-for-byte from the project workspace; repository README and Git settings are not part of this manifest.",
   "files": 162,
-  "total_bytes": 55389537,
+  "total_bytes": 55391902,
   "exclusions": [
     "__pycache__",
     ".mplconfig",
@@ -354,8 +354,8 @@
     },
     {
       "path": "Project Progress/Progress Log.md",
-      "bytes": 59141,
-      "sha256": "ccff600bf11904edef6ebb2e02a3ccf3a85143985a5e3868996fa5f2658da7d3"
+      "bytes": 61506,
+      "sha256": "f74c52f80b46b6856d463b0ce75c6a708fddb8c7f6d0f01d264e299518b2123d"
     },
     {
       "path": "Project Progress/Rack Pinion Review-2026-11-16/assembly_before.json",
