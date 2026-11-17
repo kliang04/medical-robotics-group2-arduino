@@ -1,0 +1,1236 @@
+{
+  "name": "Assembled Robot V3 Redone",
+  "file": {
+    "name": "Assembled Robot V3 Redone",
+    "id": "urn:adsk.wipprod:dm.lineage:8x7h0e3pSD-xEBMJdair7g",
+    "version": 4,
+    "latest_version": 4,
+    "folder": "Medical Robot V3 Redone",
+    "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+    "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOjh4N2gwZTNwU0QteEVCTUpkYWlyN2c"
+  },
+  "modified": true,
+  "timeline_count": 45,
+  "occurrences": [
+    {
+      "name": "Empty Stand:1",
+      "component": "Empty Stand",
+      "path": "Empty Stand:1",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        2.499999955255598,
+        0.0,
+        0.9999999999999997,
+        0.0,
+        2.4999999254942002,
+        0.0,
+        0.0,
+        0.9999999999999997,
+        2.6645352591003757e-15,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "referenced": true,
+      "features": [
+        {
+          "name": "Extrude1",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude3",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude4",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude5",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        }
+      ],
+      "sketches": 3,
+      "bodies": [
+        {
+          "name": "\u5b9e\u4f531",
+          "volume_mm3": 35324.999909056394,
+          "min_mm": [
+            49.99999955255598,
+            49.999999254942,
+            2.6645352591003757e-14
+          ],
+          "max_mm": [
+            99.99999955255598,
+            99.99999925494197,
+            74.0
+          ],
+          "faces": 30
+        }
+      ],
+      "reference": {
+        "name": "Empty Stand",
+        "id": "urn:adsk.wipprod:dm.lineage:t_kFUD0gQTGCCVxZBYuRVg",
+        "version": 1,
+        "latest_version": 1,
+        "folder": "Medical Robot V3 Redone",
+        "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+        "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOnRfa0ZVRDBnUVRHQ0NWeFpCWXVSVmc"
+      }
+    },
+    {
+      "name": "Motor Case V2:1",
+      "component": "Motor Case V2",
+      "path": "Motor Case V2:1",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.020000000000000462,
+        0.0,
+        1.0,
+        0.0,
+        0.02000000000000135,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "referenced": true,
+      "features": [
+        {
+          "name": "Extrude1",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude2",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude3",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude4",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude5",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude6",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude7",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude8",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude9",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        }
+      ],
+      "sketches": 9,
+      "bodies": [
+        {
+          "name": "Side case",
+          "volume_mm3": 99786.71076977503,
+          "min_mm": [
+            -97.10000000000001,
+            -97.1,
+            0.0
+          ],
+          "max_mm": [
+            -52.5,
+            97.50000000000001,
+            74.0
+          ],
+          "faces": 147
+        }
+      ],
+      "reference": {
+        "name": "Motor Case V2",
+        "id": "urn:adsk.wipprod:dm.lineage:cW_GEuFhS3u8cv5hgUcRLw",
+        "version": 1,
+        "latest_version": 1,
+        "folder": "Medical Robot V3 Redone",
+        "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+        "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOmNXX0dFdUZoUzN1OGN2NWhnVWNSTHc"
+      }
+    },
+    {
+      "name": "Top Plate V3:1",
+      "component": "Top Plate V3",
+      "path": "Top Plate V3:1",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "referenced": true,
+      "features": [
+        {
+          "name": "Extrude1",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude2",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude3",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude4",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude5",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude6",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude7",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude8",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude9",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude10",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude11",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude12",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude13",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude14",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude15",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude16",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude17",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude18",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude19",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Base insertion depth 5 mm",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        }
+      ],
+      "sketches": 18,
+      "bodies": [
+        {
+          "name": "Top plate",
+          "volume_mm3": 107510.83529953919,
+          "min_mm": [
+            -100.0,
+            -100.0,
+            69.00000000000001
+          ],
+          "max_mm": [
+            100.0,
+            100.0,
+            97.0
+          ],
+          "faces": 66
+        }
+      ],
+      "reference": {
+        "name": "Top Plate V3",
+        "id": "urn:adsk.wipprod:dm.lineage:TDTi4rh_QNirGPZ_e-Lm0g",
+        "version": 3,
+        "latest_version": 3,
+        "folder": "Medical Robot V3 Redone",
+        "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+        "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOlREVGk0cmhfUU5pckdQWl9lLUxtMGc"
+      }
+    },
+    {
+      "name": "Empty Stand:2",
+      "component": "Empty Stand",
+      "path": "Empty Stand:2",
+      "transform": [
+        1.232595164407831e-32,
+        0.9999999999999997,
+        0.0,
+        2.4999999254941994,
+        -1.0,
+        1.232595164407831e-32,
+        0.0,
+        -2.499999925494195,
+        0.0,
+        0.0,
+        0.9999999999999997,
+        2.6645352591003757e-15,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "referenced": true,
+      "features": [
+        {
+          "name": "Extrude1",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude3",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude4",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude5",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        }
+      ],
+      "sketches": 3,
+      "bodies": [
+        {
+          "name": "\u5b9e\u4f531",
+          "volume_mm3": 35324.999909056394,
+          "min_mm": [
+            49.99999925494198,
+            -99.99999925494194,
+            2.6645352591003757e-14
+          ],
+          "max_mm": [
+            99.99999925494197,
+            -49.99999925494195,
+            74.0
+          ],
+          "faces": 30
+        }
+      ],
+      "reference": {
+        "name": "Empty Stand",
+        "id": "urn:adsk.wipprod:dm.lineage:t_kFUD0gQTGCCVxZBYuRVg",
+        "version": 1,
+        "latest_version": 1,
+        "folder": "Medical Robot V3 Redone",
+        "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+        "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOnRfa0ZVRDBnUVRHQ0NWeFpCWXVSVmc"
+      }
+    },
+    {
+      "name": "EMG30:1",
+      "component": "EMG30",
+      "path": "EMG30:1",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        -8.0,
+        0.0,
+        1.0,
+        0.0,
+        -0.5,
+        0.0,
+        0.0,
+        1.0,
+        7.66,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "referenced": true,
+      "features": [
+        {
+          "name": "Base Feature1",
+          "type": "adsk::fusion::BaseFeature",
+          "health": 0
+        }
+      ],
+      "sketches": 6,
+      "bodies": [
+        {
+          "name": "\u5b9e\u4f531",
+          "volume_mm3": 7424.467013366821,
+          "min_mm": [
+            -93.75,
+            -18.75,
+            2.5
+          ],
+          "max_mm": [
+            -66.25,
+            8.75,
+            15.0
+          ],
+          "faces": 3
+        },
+        {
+          "name": "\u5b9e\u4f532",
+          "volume_mm3": 40407.653433838044,
+          "min_mm": [
+            -95.0,
+            -20.0,
+            15.0
+          ],
+          "max_mm": [
+            -65.0,
+            10.0,
+            89.1
+          ],
+          "faces": 29
+        }
+      ],
+      "reference": {
+        "name": "EMG30",
+        "id": "urn:adsk.wipprod:dm.lineage:doRL91kRRay61fL7uL7uLA",
+        "version": 1,
+        "latest_version": 1,
+        "folder": "Medical Robot V3 Redone",
+        "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+        "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOmRvUkw5MWtSUmF5NjFmTDd1TDd1TEE"
+      }
+    },
+    {
+      "name": "Pinion:1",
+      "component": "Pinion",
+      "path": "Pinion:1",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        -8.0,
+        0.0,
+        1.0,
+        0.0,
+        0.04999999999999993,
+        0.0,
+        0.0,
+        1.0,
+        8.31,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "referenced": true,
+      "features": [
+        {
+          "name": "Extrude1",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude2",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "C-Pattern1",
+          "type": "adsk::fusion::CircularPatternFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude3",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        }
+      ],
+      "sketches": 4,
+      "bodies": [
+        {
+          "name": "Spur Gear (14 teeth)",
+          "volume_mm3": 1894.5182758168353,
+          "min_mm": [
+            -92.0,
+            -11.289462504156557,
+            83.10000000000001
+          ],
+          "max_mm": [
+            -68.0,
+            12.289462504156559,
+            89.1
+          ],
+          "faces": 88
+        }
+      ],
+      "reference": {
+        "name": "Pinion",
+        "id": "urn:adsk.wipprod:dm.lineage:rS3710mtT2aXR6HJ6CL6kA",
+        "version": 1,
+        "latest_version": 1,
+        "folder": "Medical Robot V3 Redone",
+        "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+        "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOnJTMzcxMG10VDJhWFI2SEo2Q0w2a0E"
+      }
+    },
+    {
+      "name": "Guide Rail:1",
+      "component": "Guide Rail",
+      "path": "Guide Rail:1",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        9.1,
+        0.0,
+        1.0,
+        0.0,
+        -10.0,
+        0.0,
+        0.0,
+        1.0,
+        10.099999999999998,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "referenced": true,
+      "features": [
+        {
+          "name": "Extrude1",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude2",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude3",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        }
+      ],
+      "sketches": 2,
+      "bodies": [
+        {
+          "name": "\u5b9e\u4f531",
+          "volume_mm3": 12584.266829107413,
+          "min_mm": [
+            87.0,
+            -100.0,
+            96.99999999999997
+          ],
+          "max_mm": [
+            95.0,
+            100.0,
+            104.99999999999999
+          ],
+          "faces": 12
+        }
+      ],
+      "reference": {
+        "name": "Guide Rail",
+        "id": "urn:adsk.wipprod:dm.lineage:g1uU6e5MQ4C0STUSrQRBkg",
+        "version": 1,
+        "latest_version": 1,
+        "folder": "Medical Robot V3 Redone",
+        "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+        "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOmcxdVU2ZTVNUTRDMFNUVVNyUVJCa2c"
+      }
+    },
+    {
+      "name": "Guide Rail:2",
+      "component": "Guide Rail",
+      "path": "Guide Rail:2",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        -9.1,
+        0.0,
+        1.0,
+        0.0,
+        -10.00000028461218,
+        0.0,
+        0.0,
+        1.0,
+        10.099999999999998,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "referenced": true,
+      "features": [
+        {
+          "name": "Extrude1",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude2",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude3",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        }
+      ],
+      "sketches": 2,
+      "bodies": [
+        {
+          "name": "\u5b9e\u4f531",
+          "volume_mm3": 12584.266829107413,
+          "min_mm": [
+            -95.0,
+            -100.00000284612179,
+            96.99999999999997
+          ],
+          "max_mm": [
+            -87.0,
+            99.99999715387821,
+            104.99999999999999
+          ],
+          "faces": 12
+        }
+      ],
+      "reference": {
+        "name": "Guide Rail",
+        "id": "urn:adsk.wipprod:dm.lineage:g1uU6e5MQ4C0STUSrQRBkg",
+        "version": 1,
+        "latest_version": 1,
+        "folder": "Medical Robot V3 Redone",
+        "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+        "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOmcxdVU2ZTVNUTRDMFNUVVNyUVJCa2c"
+      }
+    },
+    {
+      "name": "Rack:1",
+      "component": "Rack",
+      "path": "Rack:1",
+      "transform": [
+        0.9999999999999999,
+        3.666048945897657e-16,
+        1.2244772612345797e-16,
+        1.4814538484841933e-15,
+        -3.666048945897657e-16,
+        0.9999999999999999,
+        3.466380842246978e-32,
+        0.7097774794697909,
+        -1.224477261234577e-16,
+        -7.865611420001385e-32,
+        1.0,
+        0.02500000000000213,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "referenced": true,
+      "features": [
+        {
+          "name": "Extrude1",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude2",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude3",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        }
+      ],
+      "sketches": 3,
+      "bodies": [
+        {
+          "name": "Rack 140",
+          "volume_mm3": 19786.93659216968,
+          "min_mm": [
+            -70.69999999999999,
+            -62.90222520530207,
+            85.75000000000003
+          ],
+          "max_mm": [
+            -52.99999999999994,
+            77.09777479469794,
+            94.50000000000003
+          ],
+          "faces": 124
+        }
+      ],
+      "reference": {
+        "name": "Rack",
+        "id": "urn:adsk.wipprod:dm.lineage:8tM7kf_fT5CGQEo22PW6GA",
+        "version": 1,
+        "latest_version": 1,
+        "folder": "Medical Robot V3 Redone",
+        "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+        "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOjh0TTdrZl9mVDVDR1FFbzIyUFc2R0E"
+      }
+    },
+    {
+      "name": "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder:1",
+      "component": "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder",
+      "path": "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder:1",
+      "transform": [
+        6.12323399573689e-17,
+        2.0953933795020839e-16,
+        -1.0000000000000062,
+        0.029999999999997844,
+        -5.2041536651452046e-17,
+        1.000000000000001,
+        3.7801713828721224e-17,
+        0.6797774794697915,
+        1.0000000000000007,
+        -7.826979293989728e-31,
+        4.724144928086963e-15,
+        7.724999999999993,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "referenced": true,
+      "features": [
+        {
+          "name": "Base Feature1",
+          "type": "adsk::fusion::BaseFeature",
+          "health": 0
+        }
+      ],
+      "sketches": 0,
+      "bodies": [
+        {
+          "name": "\u5b9e\u4f531",
+          "volume_mm3": 2725.4691479171997,
+          "min_mm": [
+            -6.500000000000066,
+            1.697774794697906,
+            73.14999999999989
+          ],
+          "max_mm": [
+            7.100000000000026,
+            14.797774794697924,
+            114.75000023670752
+          ],
+          "faces": 2601
+        }
+      ],
+      "reference": {
+        "name": "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder",
+        "id": "urn:adsk.wipprod:dm.lineage:E-Dn9qEnR6mEWx5SPet8ww",
+        "version": 1,
+        "latest_version": 1,
+        "folder": "Medical Robot V3 Redone",
+        "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+        "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOkUtRG45cUVuUjZtRVd4NVNQZXQ4d3c"
+      }
+    },
+    {
+      "name": "Bar V3:1",
+      "component": "Bar V3",
+      "path": "Bar V3:1",
+      "transform": [
+        1.0,
+        2.0953933795020812e-16,
+        6.123233995736751e-17,
+        1.4953316362920077e-15,
+        -2.0953933795020397e-16,
+        1.0,
+        -1.2325951644078257e-32,
+        0.7097774794697917,
+        -6.123233995736679e-17,
+        -1.2325951644076836e-32,
+        1.0,
+        0.02499999999999858,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "referenced": true,
+      "features": [
+        {
+          "name": "Extrude1",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude2",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude3",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude4",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude5",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude6",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude7",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude8",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude9",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude10",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude11",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude12",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude13",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude14",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude15",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude16",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude17",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude18",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude19",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude20",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude21",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        }
+      ],
+      "sketches": 21,
+      "bodies": [
+        {
+          "name": "Y bar",
+          "volume_mm3": 60603.27207218116,
+          "min_mm": [
+            -98.25,
+            -22.902225205302106,
+            94.5
+          ],
+          "max_mm": [
+            110.00000000000003,
+            37.09777479469794,
+            112.25
+          ],
+          "faces": 69
+        }
+      ],
+      "reference": {
+        "name": "Bar V3",
+        "id": "urn:adsk.wipprod:dm.lineage:_r3PjSwUQVOsT3lrfmRNCQ",
+        "version": 1,
+        "latest_version": 1,
+        "folder": "Medical Robot V3 Redone",
+        "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+        "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOl9yM1BqU3dVUVZPc1QzbHJmbVJOQ1E"
+      }
+    },
+    {
+      "name": "Pen Holder V2:1",
+      "component": "Pen Holder V2",
+      "path": "Pen Holder V2:1",
+      "transform": [
+        -1.0,
+        -5.608979529152649e-16,
+        -6.123233995736888e-17,
+        0.03260175052527698,
+        -5.608979529152649e-16,
+        1.0,
+        5.2041536651451985e-17,
+        0.669777479469122,
+        6.123233995736681e-17,
+        5.204153665145127e-17,
+        -1.0,
+        12.124999999999996,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "referenced": true,
+      "features": [
+        {
+          "name": "Extrude10",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude11",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude12",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude13",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude14",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude15",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude16",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude17",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        },
+        {
+          "name": "Extrude18",
+          "type": "adsk::fusion::ExtrudeFeature",
+          "health": 0
+        }
+      ],
+      "sketches": 9,
+      "bodies": [
+        {
+          "name": "Arm",
+          "volume_mm3": 9768.33614706272,
+          "min_mm": [
+            -9.373982494747237,
+            -53.00222520530879,
+            103.24999999999996
+          ],
+          "max_mm": [
+            10.026017505252804,
+            15.697774794691224,
+            121.24999999999997
+          ],
+          "faces": 60
+        }
+      ],
+      "reference": {
+        "name": "Pen Holder V2",
+        "id": "urn:adsk.wipprod:dm.lineage:-eiZFav-SdCCMwx2cDefHg",
+        "version": 1,
+        "latest_version": 1,
+        "folder": "Medical Robot V3 Redone",
+        "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+        "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOi1laVpGYXYtU2RDQ013eDJjRGVmSGc"
+      }
+    },
+    {
+      "name": "Pen:1",
+      "component": "Pen",
+      "path": "Pen:1",
+      "transform": [
+        1.0,
+        1.0061396160665454e-15,
+        6.123233995736766e-17,
+        0.03260175052527905,
+        -1.0061396160665454e-15,
+        1.0,
+        0.0,
+        -4.330222520530877,
+        -6.123233995736766e-17,
+        -6.162975822039155e-32,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "referenced": true,
+      "features": [
+        {
+          "name": "Revolve1",
+          "type": "adsk::fusion::RevolveFeature",
+          "health": 0
+        }
+      ],
+      "sketches": 1,
+      "bodies": [
+        {
+          "name": "Pen UB-150",
+          "volume_mm3": 9627.126634589747,
+          "min_mm": [
+            -4.673982494747215,
+            -48.30222520530878,
+            -3.061616997868386e-16
+          ],
+          "max_mm": [
+            5.3260175052528025,
+            -38.302225205308766,
+            134.0
+          ],
+          "faces": 10
+        }
+      ],
+      "reference": {
+        "name": "Pen",
+        "id": "urn:adsk.wipprod:dm.lineage:JOHuL1RMRuKQtmVe6H5SoQ",
+        "version": 1,
+        "latest_version": 1,
+        "folder": "Medical Robot V3 Redone",
+        "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+        "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOkpPSHVMMVJNUnVLUXRtVmU2SDVTb1E"
+      }
+    }
+  ],
+  "references": [
+    {
+      "name": "Guide Rail",
+      "id": "urn:adsk.wipprod:dm.lineage:g1uU6e5MQ4C0STUSrQRBkg",
+      "version": 1,
+      "latest_version": 1,
+      "folder": "Medical Robot V3 Redone",
+      "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+      "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOmcxdVU2ZTVNUTRDMFNUVVNyUVJCa2c"
+    },
+    {
+      "name": "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder",
+      "id": "urn:adsk.wipprod:dm.lineage:E-Dn9qEnR6mEWx5SPet8ww",
+      "version": 1,
+      "latest_version": 1,
+      "folder": "Medical Robot V3 Redone",
+      "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+      "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOkUtRG45cUVuUjZtRVd4NVNQZXQ4d3c"
+    },
+    {
+      "name": "Pinion",
+      "id": "urn:adsk.wipprod:dm.lineage:rS3710mtT2aXR6HJ6CL6kA",
+      "version": 1,
+      "latest_version": 1,
+      "folder": "Medical Robot V3 Redone",
+      "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+      "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOnJTMzcxMG10VDJhWFI2SEo2Q0w2a0E"
+    },
+    {
+      "name": "Empty Stand",
+      "id": "urn:adsk.wipprod:dm.lineage:t_kFUD0gQTGCCVxZBYuRVg",
+      "version": 1,
+      "latest_version": 1,
+      "folder": "Medical Robot V3 Redone",
+      "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+      "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOnRfa0ZVRDBnUVRHQ0NWeFpCWXVSVmc"
+    },
+    {
+      "name": "Motor Case V2",
+      "id": "urn:adsk.wipprod:dm.lineage:cW_GEuFhS3u8cv5hgUcRLw",
+      "version": 1,
+      "latest_version": 1,
+      "folder": "Medical Robot V3 Redone",
+      "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+      "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOmNXX0dFdUZoUzN1OGN2NWhnVWNSTHc"
+    },
+    {
+      "name": "EMG30",
+      "id": "urn:adsk.wipprod:dm.lineage:doRL91kRRay61fL7uL7uLA",
+      "version": 1,
+      "latest_version": 1,
+      "folder": "Medical Robot V3 Redone",
+      "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+      "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOmRvUkw5MWtSUmF5NjFmTDd1TDd1TEE"
+    },
+    {
+      "name": "Rack",
+      "id": "urn:adsk.wipprod:dm.lineage:8tM7kf_fT5CGQEo22PW6GA",
+      "version": 1,
+      "latest_version": 1,
+      "folder": "Medical Robot V3 Redone",
+      "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+      "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOjh0TTdrZl9mVDVDR1FFbzIyUFc2R0E"
+    },
+    {
+      "name": "Bar V3",
+      "id": "urn:adsk.wipprod:dm.lineage:_r3PjSwUQVOsT3lrfmRNCQ",
+      "version": 1,
+      "latest_version": 1,
+      "folder": "Medical Robot V3 Redone",
+      "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+      "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOl9yM1BqU3dVUVZPc1QzbHJmbVJOQ1E"
+    },
+    {
+      "name": "Pen Holder V2",
+      "id": "urn:adsk.wipprod:dm.lineage:-eiZFav-SdCCMwx2cDefHg",
+      "version": 1,
+      "latest_version": 1,
+      "folder": "Medical Robot V3 Redone",
+      "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+      "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOi1laVpGYXYtU2RDQ013eDJjRGVmSGc"
+    },
+    {
+      "name": "Pen",
+      "id": "urn:adsk.wipprod:dm.lineage:JOHuL1RMRuKQtmVe6H5SoQ",
+      "version": 1,
+      "latest_version": 1,
+      "folder": "Medical Robot V3 Redone",
+      "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+      "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOkpPSHVMMVJNUnVLUXRtVmU2SDVTb1E"
+    },
+    {
+      "name": "Top Plate V3",
+      "id": "urn:adsk.wipprod:dm.lineage:TDTi4rh_QNirGPZ_e-Lm0g",
+      "version": 3,
+      "latest_version": 3,
+      "folder": "Medical Robot V3 Redone",
+      "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+      "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOlREVGk0cmhfUU5pckdQWl9lLUxtMGc"
+    }
+  ]
+}

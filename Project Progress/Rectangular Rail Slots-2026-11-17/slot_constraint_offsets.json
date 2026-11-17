@@ -1,0 +1,23 @@
+{
+  "method": "Replace only the three obsolete rail-slot relationships at timeline end; no rolled-back face mutation.",
+  "parameters": {
+    "\u7ea6\u675f 25": [
+      {
+        "name": "d39",
+        "expression": "0.25 mm"
+      }
+    ],
+    "\u7ea6\u675f 26": [
+      {
+        "name": "d40",
+        "expression": "0.25 mm"
+      }
+    ],
+    "\u7ea6\u675f 27": [
+      {
+        "name": "d41",
+        "expression": "0 deg"
+      }
+    ]
+  }
+}

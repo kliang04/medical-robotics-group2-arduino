@@ -1,0 +1,33 @@
+{
+  "file": {
+    "name": "Top Plate V3",
+    "id": "urn:adsk.wipprod:dm.lineage:TDTi4rh_QNirGPZ_e-Lm0g",
+    "version": 3,
+    "latest_version": 3,
+    "folder": "Medical Robot V3 Redone",
+    "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+    "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOlREVGk0cmhfUU5pckdQWl9lLUxtMGc"
+  },
+  "depth_mm": 4.999999999999986,
+  "volume_mm3": 107510.83529953919,
+  "added_mm3": 534.3750000002213,
+  "removed_mm3": 0.0,
+  "added_bbox_mm": {
+    "min": [
+      -100.0,
+      -100.0,
+      69.00000000000001
+    ],
+    "max": [
+      100.0,
+      100.0,
+      69.25
+    ]
+  },
+  "other_parameters_unchanged": true,
+  "feature_count_unchanged": true,
+  "healthy": true,
+  "solid": true,
+  "originals_unchanged": true,
+  "verified": true
+}

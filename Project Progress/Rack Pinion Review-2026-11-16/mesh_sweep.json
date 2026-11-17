@@ -1,0 +1,699 @@
+{
+  "method": "Temporary BRep transforms only; no occurrence transforms or CAD edits.",
+  "current_intersection_mm3": 4.36324849381838,
+  "phase_scan": [
+    {
+      "angle_deg": -12.857142857142858,
+      "intersection_mm3": 26.871509715780707
+    },
+    {
+      "angle_deg": -12.5,
+      "intersection_mm3": 26.111311664003242
+    },
+    {
+      "angle_deg": -12.142857142857144,
+      "intersection_mm3": 25.29099234353045
+    },
+    {
+      "angle_deg": -11.785714285714286,
+      "intersection_mm3": 24.41316470267489
+    },
+    {
+      "angle_deg": -11.428571428571429,
+      "intersection_mm3": 23.484102337361985
+    },
+    {
+      "angle_deg": -11.071428571428571,
+      "intersection_mm3": 22.526268829194283
+    },
+    {
+      "angle_deg": -10.714285714285715,
+      "intersection_mm3": 21.57068010801771
+    },
+    {
+      "angle_deg": -10.357142857142858,
+      "intersection_mm3": 20.619004192866957
+    },
+    {
+      "angle_deg": -10.0,
+      "intersection_mm3": 19.636409442322776
+    },
+    {
+      "angle_deg": -9.642857142857142,
+      "intersection_mm3": 18.617462634645488
+    },
+    {
+      "angle_deg": -9.285714285714286,
+      "intersection_mm3": 17.56229146713372
+    },
+    {
+      "angle_deg": -8.928571428571429,
+      "intersection_mm3": 16.475468452069126
+    },
+    {
+      "angle_deg": -8.571428571428573,
+      "intersection_mm3": 15.362051573141574
+    },
+    {
+      "angle_deg": -8.214285714285715,
+      "intersection_mm3": 14.222242942999685
+    },
+    {
+      "angle_deg": -7.857142857142858,
+      "intersection_mm3": 13.056240028190505
+    },
+    {
+      "angle_deg": -7.5,
+      "intersection_mm3": 11.864238527504217
+    },
+    {
+      "angle_deg": -7.142857142857143,
+      "intersection_mm3": 10.653341681060004
+    },
+    {
+      "angle_deg": -6.785714285714286,
+      "intersection_mm3": 9.43892778662011
+    },
+    {
+      "angle_deg": -6.428571428571429,
+      "intersection_mm3": 8.2605666672396
+    },
+    {
+      "angle_deg": -6.071428571428571,
+      "intersection_mm3": 7.133406050154261
+    },
+    {
+      "angle_deg": -5.714285714285714,
+      "intersection_mm3": 6.059961289676958
+    },
+    {
+      "angle_deg": -5.357142857142858,
+      "intersection_mm3": 5.0466883759716845
+    },
+    {
+      "angle_deg": -5.0,
+      "intersection_mm3": 4.112740423680605
+    },
+    {
+      "angle_deg": -4.642857142857142,
+      "intersection_mm3": 3.2449804523590604
+    },
+    {
+      "angle_deg": -4.2857142857142865,
+      "intersection_mm3": 2.4356318489489164
+    },
+    {
+      "angle_deg": -3.928571428571429,
+      "intersection_mm3": 1.6893288108413715
+    },
+    {
+      "angle_deg": -3.571428571428573,
+      "intersection_mm3": 1.017330784198877
+    },
+    {
+      "angle_deg": -3.2142857142857135,
+      "intersection_mm3": 0.43470153910413084
+    },
+    {
+      "angle_deg": -2.8571428571428577,
+      "intersection_mm3": 0.03623255275501921
+    },
+    {
+      "angle_deg": -2.5,
+      "intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": -2.1428571428571423,
+      "intersection_mm3": 0.10476835988831591
+    },
+    {
+      "angle_deg": -1.7857142857142847,
+      "intersection_mm3": 0.4768946924268651
+    },
+    {
+      "angle_deg": -1.4285714285714288,
+      "intersection_mm3": 1.016336709620278
+    },
+    {
+      "angle_deg": -1.071428571428573,
+      "intersection_mm3": 1.700858879395205
+    },
+    {
+      "angle_deg": -0.7142857142857135,
+      "intersection_mm3": 2.4938143349353306
+    },
+    {
+      "angle_deg": -0.35714285714285765,
+      "intersection_mm3": 3.3837348606034583
+    },
+    {
+      "angle_deg": 0.0,
+      "intersection_mm3": 4.36324849381838
+    },
+    {
+      "angle_deg": 0.35714285714285765,
+      "intersection_mm3": 5.411655423713996
+    },
+    {
+      "angle_deg": 0.7142857142857153,
+      "intersection_mm3": 6.517194271072452
+    },
+    {
+      "angle_deg": 1.0714285714285712,
+      "intersection_mm3": 7.676830731361549
+    },
+    {
+      "angle_deg": 1.4285714285714288,
+      "intersection_mm3": 8.887807716086577
+    },
+    {
+      "angle_deg": 1.7857142857142847,
+      "intersection_mm3": 10.131691368030468
+    },
+    {
+      "angle_deg": 2.1428571428571423,
+      "intersection_mm3": 11.397191026838584
+    },
+    {
+      "angle_deg": 2.5,
+      "intersection_mm3": 12.68372158444048
+    },
+    {
+      "angle_deg": 2.8571428571428577,
+      "intersection_mm3": 13.989713013831324
+    },
+    {
+      "angle_deg": 3.2142857142857117,
+      "intersection_mm3": 15.281903063051606
+    },
+    {
+      "angle_deg": 3.571428571428573,
+      "intersection_mm3": 16.539274729215272
+    },
+    {
+      "angle_deg": 3.9285714285714306,
+      "intersection_mm3": 17.761655010404045
+    },
+    {
+      "angle_deg": 4.285714285714285,
+      "intersection_mm3": 18.948907725612106
+    },
+    {
+      "angle_deg": 4.642857142857142,
+      "intersection_mm3": 20.10089411558861
+    },
+    {
+      "angle_deg": 5.0,
+      "intersection_mm3": 21.217472541303454
+    },
+    {
+      "angle_deg": 5.357142857142858,
+      "intersection_mm3": 22.298498173708104
+    },
+    {
+      "angle_deg": 5.714285714285712,
+      "intersection_mm3": 23.3438225066205
+    },
+    {
+      "angle_deg": 6.071428571428573,
+      "intersection_mm3": 24.35282504492408
+    },
+    {
+      "angle_deg": 6.428571428571431,
+      "intersection_mm3": 25.311130167841924
+    },
+    {
+      "angle_deg": 6.785714285714288,
+      "intersection_mm3": 26.211487168985933
+    },
+    {
+      "angle_deg": 7.142857142857142,
+      "intersection_mm3": 27.050935380879803
+    },
+    {
+      "angle_deg": 7.5,
+      "intersection_mm3": 27.808467862515958
+    },
+    {
+      "angle_deg": 7.857142857142858,
+      "intersection_mm3": 28.480825409293093
+    },
+    {
+      "angle_deg": 8.214285714285712,
+      "intersection_mm3": 29.06890162679384
+    },
+    {
+      "angle_deg": 8.571428571428573,
+      "intersection_mm3": 29.57229005726977
+    },
+    {
+      "angle_deg": 8.92857142857143,
+      "intersection_mm3": 29.962145296893894
+    },
+    {
+      "angle_deg": 9.285714285714288,
+      "intersection_mm3": 30.204848427385528
+    },
+    {
+      "angle_deg": 9.642857142857142,
+      "intersection_mm3": 30.3238983366001
+    },
+    {
+      "angle_deg": 10.0,
+      "intersection_mm3": 30.323374216032615
+    },
+    {
+      "angle_deg": 10.357142857142858,
+      "intersection_mm3": 30.18957169525988
+    },
+    {
+      "angle_deg": 10.714285714285712,
+      "intersection_mm3": 29.9678689195742
+    },
+    {
+      "angle_deg": 11.071428571428573,
+      "intersection_mm3": 29.664787716453645
+    },
+    {
+      "angle_deg": 11.42857142857143,
+      "intersection_mm3": 29.27362475833581
+    },
+    {
+      "angle_deg": 11.785714285714288,
+      "intersection_mm3": 28.782062499764553
+    },
+    {
+      "angle_deg": 12.142857142857142,
+      "intersection_mm3": 28.205383996037416
+    },
+    {
+      "angle_deg": 12.5,
+      "intersection_mm3": 27.569187470954418
+    },
+    {
+      "angle_deg": 12.857142857142858,
+      "intersection_mm3": 26.871509715780626
+    }
+  ],
+  "phase_correction_candidate_deg": -2.5688983203061424,
+  "fine_phase_scan": [
+    {
+      "angle_deg": -2.8688983203061422,
+      "intersection_mm3": 0.044424411031667776
+    },
+    {
+      "angle_deg": -2.8438983203061423,
+      "intersection_mm3": 0.027771658535545814
+    },
+    {
+      "angle_deg": -2.8188983203061424,
+      "intersection_mm3": 0.01423598459026948
+    },
+    {
+      "angle_deg": -2.7938983203061425,
+      "intersection_mm3": 0.004364513411265878
+    },
+    {
+      "angle_deg": -2.7688983203061426,
+      "intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": -2.7438983203061422,
+      "intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": -2.7188983203061423,
+      "intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": -2.6938983203061424,
+      "intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": -2.6688983203061425,
+      "intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": -2.6438983203061426,
+      "intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": -2.6188983203061422,
+      "intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": -2.5938983203061423,
+      "intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": -2.5688983203061424,
+      "intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": -2.5438983203061425,
+      "intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": -2.5188983203061426,
+      "intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": -2.4938983203061422,
+      "intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": -2.4688983203061423,
+      "intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": -2.4438983203061424,
+      "intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": -2.4188983203061425,
+      "intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": -2.3938983203061426,
+      "intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": -2.3688983203061422,
+      "intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": -2.3438983203061423,
+      "intersection_mm3": 0.002714155265945867
+    },
+    {
+      "angle_deg": -2.3188983203061424,
+      "intersection_mm3": 0.009020000785494057
+    },
+    {
+      "angle_deg": -2.2938983203061425,
+      "intersection_mm3": 0.017492291104210026
+    },
+    {
+      "angle_deg": -2.2688983203061426,
+      "intersection_mm3": 0.027961756673213687
+    }
+  ],
+  "one_pitch_rolling_scan": [
+    {
+      "travel_mm": 0.0,
+      "angle_deg": -2.5688983203061424,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 0.09817477042468103,
+      "angle_deg": -2.033184034591857,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 0.19634954084936207,
+      "angle_deg": -1.497469748877571,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 0.2945243112740431,
+      "angle_deg": -0.9617554631632852,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 0.39269908169872414,
+      "angle_deg": -0.4260411774489996,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 0.4908738521234051,
+      "angle_deg": 0.10967310826528598,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 0.5890486225480862,
+      "angle_deg": 0.645387393979572,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 0.6872233929727672,
+      "angle_deg": 1.1811016796938572,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 0.7853981633974483,
+      "angle_deg": 1.7168159654081432,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 0.8835729338221293,
+      "angle_deg": 2.2525302511224288,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 0.9817477042468102,
+      "angle_deg": 2.7882445368367144,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 1.0799224746714915,
+      "angle_deg": 3.323958822551001,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 1.1780972450961724,
+      "angle_deg": 3.8596731082652864,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 1.2762720155208533,
+      "angle_deg": 4.395387393979572,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 1.3744467859455345,
+      "angle_deg": 4.931101679693857,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 1.4726215563702156,
+      "angle_deg": 5.466815965408144,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 1.5707963267948966,
+      "angle_deg": 6.002530251122429,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 1.6689710972195775,
+      "angle_deg": 6.5382445368367135,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 1.7671458676442586,
+      "angle_deg": 7.073958822551,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 1.8653206380689396,
+      "angle_deg": 7.609673108265285,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 1.9634954084936205,
+      "angle_deg": 8.145387393979572,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 2.061670178918302,
+      "angle_deg": 8.681101679693857,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 2.159844949342983,
+      "angle_deg": 9.216815965408145,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 2.2580197197676637,
+      "angle_deg": 9.75253025112243,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 2.356194490192345,
+      "angle_deg": 10.288244536836714,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 2.454369260617026,
+      "angle_deg": 10.823958822551003,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 2.5525440310417067,
+      "angle_deg": 11.359673108265287,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 2.650718801466388,
+      "angle_deg": 11.895387393979572,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 2.748893571891069,
+      "angle_deg": 12.431101679693857,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 2.8470683423157497,
+      "angle_deg": 12.966815965408141,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 2.9452431127404313,
+      "angle_deg": 13.50253025112243,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 3.043417883165112,
+      "angle_deg": 14.038244536836714,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 3.141592653589793,
+      "angle_deg": 14.573958822550999,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 3.2397674240144743,
+      "angle_deg": 15.109673108265284,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 3.337942194439155,
+      "angle_deg": 15.645387393979568,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 3.4361169648638366,
+      "angle_deg": 16.181101679693857,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 3.5342917352885173,
+      "angle_deg": 16.71681596540814,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 3.6324665057131984,
+      "angle_deg": 17.25253025112243,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 3.730641276137879,
+      "angle_deg": 17.78824453683671,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 3.8288160465625602,
+      "angle_deg": 18.323958822551,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 3.926990816987241,
+      "angle_deg": 18.859673108265284,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 4.025165587411922,
+      "angle_deg": 19.39538739397957,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 4.123340357836604,
+      "angle_deg": 19.931101679693857,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 4.221515128261284,
+      "angle_deg": 20.46681596540814,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 4.319689898685966,
+      "angle_deg": 21.00253025112243,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 4.417864669110647,
+      "angle_deg": 21.538244536836714,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 4.516039439535327,
+      "angle_deg": 22.073958822551,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 4.614214209960008,
+      "angle_deg": 22.609673108265284,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 4.71238898038469,
+      "angle_deg": 23.145387393979572,
+      "current_width_intersection_mm3": 0.0,
+      "full_width_intersection_mm3": 0.0
+    }
+  ],
+  "current_width_max_intersection_mm3": 0.0,
+  "full_width_max_intersection_mm3": 0.0
+}

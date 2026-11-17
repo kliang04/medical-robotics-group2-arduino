@@ -1,0 +1,259 @@
+{
+  "issues": [],
+  "contacts": [
+    {
+      "other": "Motor Case V2:1",
+      "before_mm3": 0.0,
+      "after_mm3": 0.0
+    },
+    {
+      "other": "Empty Stand:1",
+      "before_mm3": 0.0,
+      "after_mm3": 0.0
+    },
+    {
+      "other": "Top Plate V3:1",
+      "before_mm3": 0.0,
+      "after_mm3": 0.0
+    },
+    {
+      "other": "Empty Stand:2",
+      "before_mm3": 0.0,
+      "after_mm3": 0.0
+    },
+    {
+      "other": "EMG30:1",
+      "before_mm3": 0.0,
+      "after_mm3": 0.0
+    },
+    {
+      "other": "Pinion:1",
+      "before_mm3": 0.0,
+      "after_mm3": 0.0
+    },
+    {
+      "other": "Guide Rail:1",
+      "before_mm3": 0.0,
+      "after_mm3": 0.0
+    },
+    {
+      "other": "Guide Rail:2",
+      "before_mm3": 0.0,
+      "after_mm3": 0.0
+    },
+    {
+      "other": "Rack:1",
+      "before_mm3": 0.0,
+      "after_mm3": 0.0
+    },
+    {
+      "other": "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder:1",
+      "before_mm3": 0.0,
+      "after_mm3": 0.0
+    },
+    {
+      "other": "Pen Holder V2:1",
+      "before_mm3": 0.17012987753520667,
+      "after_mm3": 0.17012987753520667
+    },
+    {
+      "other": "Pen:1",
+      "before_mm3": 0.0,
+      "after_mm3": 0.0
+    },
+    {
+      "other": "Rack Bar Spacer 4mm:1",
+      "before_mm3": 0.0,
+      "after_mm3": 0.0
+    }
+  ],
+  "rail_clearances": [
+    {
+      "rail": "Guide Rail:1",
+      "left_right_bottom_top_mm": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "rail": "Guide Rail:2",
+      "left_right_bottom_top_mm": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ]
+    }
+  ],
+  "slot_and_rack_offsets": {
+    "d39": "0.25 mm",
+    "d40": "0.25 mm",
+    "d41": "0 deg",
+    "d29": "-4 mm"
+  },
+  "constraints": [
+    {
+      "name": "\u7ea6\u675f 1",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 2",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 3",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 4",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 5",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 6",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 7",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 8",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 9",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 10",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 11",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 12",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 13",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 14",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 15",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 16",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 17",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 28",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 29",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 30",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 31",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 32",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 33",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 34",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 35",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 36",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 37",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 25",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 26",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 27",
+      "health": 0,
+      "suppressed": false
+    }
+  ],
+  "spacer_joint": [
+    {
+      "name": "Spacer rigid to Rack",
+      "valid": true,
+      "suppressed": false,
+      "motion": 0
+    }
+  ],
+  "originals_unchanged": true,
+  "all_references_in_copy_folder": true,
+  "verified": true
+}

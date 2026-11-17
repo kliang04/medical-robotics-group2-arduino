@@ -1,0 +1,663 @@
+{
+  "linear": [
+    {
+      "low": -63.6015625,
+      "high": -63.59765625,
+      "low_colliding": true,
+      "high_colliding": false,
+      "low_contacts": [
+        {
+          "a": "Bar V3:1",
+          "b": "Top Plate V3:1",
+          "volume_mm3": 0.10321496948121545
+        }
+      ],
+      "high_contacts": []
+    },
+    {
+      "low": 49.3984375,
+      "high": 49.40234375,
+      "low_colliding": false,
+      "high_colliding": true,
+      "low_contacts": [],
+      "high_contacts": [
+        {
+          "a": "Bar V3:1",
+          "b": "Top Plate V3:1",
+          "volume_mm3": 0.0032303430196920432
+        }
+      ]
+    }
+  ],
+  "internal_rotation": [
+    {
+      "low": -107.8203125,
+      "high": -107.81640625,
+      "low_colliding": false,
+      "high_colliding": true,
+      "low_contacts": [],
+      "high_contacts": [
+        {
+          "a": "Pen:1",
+          "b": "Bar V3:1",
+          "volume_mm3": 0.002707447722481525
+        }
+      ]
+    },
+    {
+      "low": -72.90625,
+      "high": -72.90234375,
+      "low_colliding": true,
+      "high_colliding": false,
+      "low_contacts": [
+        {
+          "a": "Pen:1",
+          "b": "Bar V3:1",
+          "volume_mm3": 0.0076205119574831075
+        }
+      ],
+      "high_contacts": []
+    },
+    {
+      "low": 72.90234375,
+      "high": 72.90625,
+      "low_colliding": false,
+      "high_colliding": true,
+      "low_contacts": [],
+      "high_contacts": [
+        {
+          "a": "Pen:1",
+          "b": "Bar V3:1",
+          "volume_mm3": 0.007620511957509753
+        }
+      ]
+    },
+    {
+      "low": 107.81640625,
+      "high": 107.8203125,
+      "low_colliding": true,
+      "high_colliding": false,
+      "low_contacts": [
+        {
+          "a": "Pen:1",
+          "b": "Bar V3:1",
+          "volume_mm3": 0.00270744772245189
+        }
+      ],
+      "high_contacts": []
+    }
+  ],
+  "external_by_angle": [
+    {
+      "theta_deg": -60,
+      "changes": []
+    },
+    {
+      "theta_deg": -55,
+      "changes": [
+        {
+          "low": -63.125,
+          "high": -63.1201171875,
+          "low_colliding": true,
+          "high_colliding": false,
+          "low_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.00991156776634847
+            }
+          ],
+          "high_contacts": []
+        }
+      ]
+    },
+    {
+      "theta_deg": -50,
+      "changes": [
+        {
+          "low": -59.6630859375,
+          "high": -59.658203125,
+          "low_colliding": true,
+          "high_colliding": false,
+          "low_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.006773807310645554
+            }
+          ],
+          "high_contacts": []
+        }
+      ]
+    },
+    {
+      "theta_deg": -45,
+      "changes": [
+        {
+          "low": -56.4453125,
+          "high": -56.4404296875,
+          "low_colliding": true,
+          "high_colliding": false,
+          "low_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.003252578238437579
+            }
+          ],
+          "high_contacts": []
+        }
+      ]
+    },
+    {
+      "theta_deg": -40,
+      "changes": [
+        {
+          "low": -53.5009765625,
+          "high": -53.49609375,
+          "low_colliding": true,
+          "high_colliding": false,
+          "low_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.008419928903212373
+            }
+          ],
+          "high_contacts": []
+        }
+      ]
+    },
+    {
+      "theta_deg": -35,
+      "changes": [
+        {
+          "low": -50.8447265625,
+          "high": -50.83984375,
+          "low_colliding": true,
+          "high_colliding": false,
+          "low_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.006477932219236352
+            }
+          ],
+          "high_contacts": []
+        }
+      ]
+    },
+    {
+      "theta_deg": -30,
+      "changes": [
+        {
+          "low": -48.5009765625,
+          "high": -48.49609375,
+          "low_colliding": true,
+          "high_colliding": false,
+          "low_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.006303719790880949
+            }
+          ],
+          "high_contacts": []
+        }
+      ]
+    },
+    {
+      "theta_deg": -25,
+      "changes": [
+        {
+          "low": -46.484375,
+          "high": -46.4794921875,
+          "low_colliding": true,
+          "high_colliding": false,
+          "low_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.0018707572661838265
+            }
+          ],
+          "high_contacts": []
+        }
+      ]
+    },
+    {
+      "theta_deg": -20,
+      "changes": [
+        {
+          "low": -64.814453125,
+          "high": -64.8095703125,
+          "low_colliding": false,
+          "high_colliding": true,
+          "low_contacts": [],
+          "high_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.004502901515853001
+            }
+          ]
+        },
+        {
+          "low": -44.8193359375,
+          "high": -44.814453125,
+          "low_colliding": true,
+          "high_colliding": false,
+          "low_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.01027054823985968
+            }
+          ],
+          "high_contacts": []
+        }
+      ]
+    },
+    {
+      "theta_deg": -15,
+      "changes": [
+        {
+          "low": -63.5009765625,
+          "high": -63.49609375,
+          "low_colliding": false,
+          "high_colliding": true,
+          "low_contacts": [],
+          "high_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.008340441692874932
+            }
+          ]
+        },
+        {
+          "low": -43.505859375,
+          "high": -43.5009765625,
+          "low_colliding": true,
+          "high_colliding": false,
+          "low_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.006101716456019394
+            }
+          ],
+          "high_contacts": []
+        }
+      ]
+    },
+    {
+      "theta_deg": -10,
+      "changes": [
+        {
+          "low": -62.55859375,
+          "high": -62.5537109375,
+          "low_colliding": false,
+          "high_colliding": true,
+          "low_contacts": [],
+          "high_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.004698515911019818
+            }
+          ]
+        },
+        {
+          "low": -42.5634765625,
+          "high": -42.55859375,
+          "low_colliding": true,
+          "high_colliding": false,
+          "low_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.010015972215708295
+            }
+          ],
+          "high_contacts": []
+        }
+      ]
+    },
+    {
+      "theta_deg": -5,
+      "changes": [
+        {
+          "low": -61.9873046875,
+          "high": -61.982421875,
+          "low_colliding": false,
+          "high_colliding": true,
+          "low_contacts": [],
+          "high_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.008875848601526602
+            }
+          ]
+        },
+        {
+          "low": -41.9921875,
+          "high": -41.9873046875,
+          "low_colliding": true,
+          "high_colliding": false,
+          "low_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.005630559433402112
+            }
+          ],
+          "high_contacts": []
+        }
+      ]
+    },
+    {
+      "theta_deg": 0,
+      "changes": [
+        {
+          "low": -61.796875,
+          "high": -61.7919921875,
+          "low_colliding": false,
+          "high_colliding": true,
+          "low_contacts": [],
+          "high_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.009268702115260034
+            }
+          ]
+        },
+        {
+          "low": -41.8017578125,
+          "high": -41.796875,
+          "low_colliding": true,
+          "high_colliding": false,
+          "low_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.005298771738652401
+            }
+          ],
+          "high_contacts": []
+        }
+      ]
+    },
+    {
+      "theta_deg": 5,
+      "changes": [
+        {
+          "low": -61.9873046875,
+          "high": -61.982421875,
+          "low_colliding": false,
+          "high_colliding": true,
+          "low_contacts": [],
+          "high_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.008875848601527308
+            }
+          ]
+        },
+        {
+          "low": -41.9921875,
+          "high": -41.9873046875,
+          "low_colliding": true,
+          "high_colliding": false,
+          "low_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.005630559433402256
+            }
+          ],
+          "high_contacts": []
+        }
+      ]
+    },
+    {
+      "theta_deg": 10,
+      "changes": [
+        {
+          "low": -62.55859375,
+          "high": -62.5537109375,
+          "low_colliding": false,
+          "high_colliding": true,
+          "low_contacts": [],
+          "high_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.004698515911020557
+            }
+          ]
+        },
+        {
+          "low": -42.5634765625,
+          "high": -42.55859375,
+          "low_colliding": true,
+          "high_colliding": false,
+          "low_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.010015972215709436
+            }
+          ],
+          "high_contacts": []
+        }
+      ]
+    },
+    {
+      "theta_deg": 15,
+      "changes": [
+        {
+          "low": -63.5009765625,
+          "high": -63.49609375,
+          "low_colliding": false,
+          "high_colliding": true,
+          "low_contacts": [],
+          "high_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.0083404416928741
+            }
+          ]
+        },
+        {
+          "low": -43.505859375,
+          "high": -43.5009765625,
+          "low_colliding": true,
+          "high_colliding": false,
+          "low_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.006101716456018411
+            }
+          ],
+          "high_contacts": []
+        }
+      ]
+    },
+    {
+      "theta_deg": 20,
+      "changes": [
+        {
+          "low": -64.814453125,
+          "high": -64.8095703125,
+          "low_colliding": false,
+          "high_colliding": true,
+          "low_contacts": [],
+          "high_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.0045029015158529586
+            }
+          ]
+        },
+        {
+          "low": -44.8193359375,
+          "high": -44.814453125,
+          "low_colliding": true,
+          "high_colliding": false,
+          "low_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.010270548239859376
+            }
+          ],
+          "high_contacts": []
+        }
+      ]
+    },
+    {
+      "theta_deg": 25,
+      "changes": [
+        {
+          "low": -46.484375,
+          "high": -46.4794921875,
+          "low_colliding": true,
+          "high_colliding": false,
+          "low_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.0018707572661841587
+            }
+          ],
+          "high_contacts": []
+        }
+      ]
+    },
+    {
+      "theta_deg": 30,
+      "changes": [
+        {
+          "low": -48.5009765625,
+          "high": -48.49609375,
+          "low_colliding": true,
+          "high_colliding": false,
+          "low_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.006303719790881855
+            }
+          ],
+          "high_contacts": []
+        }
+      ]
+    },
+    {
+      "theta_deg": 35,
+      "changes": [
+        {
+          "low": -50.8447265625,
+          "high": -50.83984375,
+          "low_colliding": true,
+          "high_colliding": false,
+          "low_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.006477932219236866
+            }
+          ],
+          "high_contacts": []
+        }
+      ]
+    },
+    {
+      "theta_deg": 40,
+      "changes": [
+        {
+          "low": -53.5009765625,
+          "high": -53.49609375,
+          "low_colliding": true,
+          "high_colliding": false,
+          "low_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.008419928903212495
+            }
+          ],
+          "high_contacts": []
+        }
+      ]
+    },
+    {
+      "theta_deg": 45,
+      "changes": [
+        {
+          "low": -56.4453125,
+          "high": -56.4404296875,
+          "low_colliding": true,
+          "high_colliding": false,
+          "low_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.0032525782384073645
+            }
+          ],
+          "high_contacts": []
+        }
+      ]
+    },
+    {
+      "theta_deg": 50,
+      "changes": [
+        {
+          "low": -59.6630859375,
+          "high": -59.658203125,
+          "low_colliding": true,
+          "high_colliding": false,
+          "low_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.006773807310645748
+            }
+          ],
+          "high_contacts": []
+        }
+      ]
+    },
+    {
+      "theta_deg": 55,
+      "changes": [
+        {
+          "low": -63.125,
+          "high": -63.1201171875,
+          "low_colliding": true,
+          "high_colliding": false,
+          "low_contacts": [
+            {
+              "a": "Pen:1",
+              "b": "Top Plate V3:1",
+              "volume_mm3": 0.009911567766348524
+            }
+          ],
+          "high_contacts": []
+        }
+      ]
+    },
+    {
+      "theta_deg": 60,
+      "changes": []
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "verified": true,
+  "modified_after_compute": true,
+  "has_pending_snapshot": false,
+  "note": "Recomputed v7 geometry and all expected poses passed; no edit performed after reopening."
+}

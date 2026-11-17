@@ -1,0 +1,2146 @@
+[
+  {
+    "theta_deg": -180,
+    "contacts": []
+  },
+  {
+    "theta_deg": -179,
+    "contacts": []
+  },
+  {
+    "theta_deg": -178,
+    "contacts": []
+  },
+  {
+    "theta_deg": -177,
+    "contacts": []
+  },
+  {
+    "theta_deg": -176,
+    "contacts": []
+  },
+  {
+    "theta_deg": -175,
+    "contacts": []
+  },
+  {
+    "theta_deg": -174,
+    "contacts": []
+  },
+  {
+    "theta_deg": -173,
+    "contacts": []
+  },
+  {
+    "theta_deg": -172,
+    "contacts": []
+  },
+  {
+    "theta_deg": -171,
+    "contacts": []
+  },
+  {
+    "theta_deg": -170,
+    "contacts": []
+  },
+  {
+    "theta_deg": -169,
+    "contacts": []
+  },
+  {
+    "theta_deg": -168,
+    "contacts": []
+  },
+  {
+    "theta_deg": -167,
+    "contacts": []
+  },
+  {
+    "theta_deg": -166,
+    "contacts": []
+  },
+  {
+    "theta_deg": -165,
+    "contacts": []
+  },
+  {
+    "theta_deg": -164,
+    "contacts": []
+  },
+  {
+    "theta_deg": -163,
+    "contacts": []
+  },
+  {
+    "theta_deg": -162,
+    "contacts": []
+  },
+  {
+    "theta_deg": -161,
+    "contacts": []
+  },
+  {
+    "theta_deg": -160,
+    "contacts": []
+  },
+  {
+    "theta_deg": -159,
+    "contacts": []
+  },
+  {
+    "theta_deg": -158,
+    "contacts": []
+  },
+  {
+    "theta_deg": -157,
+    "contacts": []
+  },
+  {
+    "theta_deg": -156,
+    "contacts": []
+  },
+  {
+    "theta_deg": -155,
+    "contacts": []
+  },
+  {
+    "theta_deg": -154,
+    "contacts": []
+  },
+  {
+    "theta_deg": -153,
+    "contacts": []
+  },
+  {
+    "theta_deg": -152,
+    "contacts": []
+  },
+  {
+    "theta_deg": -151,
+    "contacts": []
+  },
+  {
+    "theta_deg": -150,
+    "contacts": []
+  },
+  {
+    "theta_deg": -149,
+    "contacts": []
+  },
+  {
+    "theta_deg": -148,
+    "contacts": []
+  },
+  {
+    "theta_deg": -147,
+    "contacts": []
+  },
+  {
+    "theta_deg": -146,
+    "contacts": []
+  },
+  {
+    "theta_deg": -145,
+    "contacts": []
+  },
+  {
+    "theta_deg": -144,
+    "contacts": []
+  },
+  {
+    "theta_deg": -143,
+    "contacts": []
+  },
+  {
+    "theta_deg": -142,
+    "contacts": []
+  },
+  {
+    "theta_deg": -141,
+    "contacts": []
+  },
+  {
+    "theta_deg": -140,
+    "contacts": []
+  },
+  {
+    "theta_deg": -139,
+    "contacts": []
+  },
+  {
+    "theta_deg": -138,
+    "contacts": []
+  },
+  {
+    "theta_deg": -137,
+    "contacts": []
+  },
+  {
+    "theta_deg": -136,
+    "contacts": []
+  },
+  {
+    "theta_deg": -135,
+    "contacts": []
+  },
+  {
+    "theta_deg": -134,
+    "contacts": []
+  },
+  {
+    "theta_deg": -133,
+    "contacts": []
+  },
+  {
+    "theta_deg": -132,
+    "contacts": []
+  },
+  {
+    "theta_deg": -131,
+    "contacts": []
+  },
+  {
+    "theta_deg": -130,
+    "contacts": []
+  },
+  {
+    "theta_deg": -129,
+    "contacts": []
+  },
+  {
+    "theta_deg": -128,
+    "contacts": []
+  },
+  {
+    "theta_deg": -127,
+    "contacts": []
+  },
+  {
+    "theta_deg": -126,
+    "contacts": []
+  },
+  {
+    "theta_deg": -125,
+    "contacts": []
+  },
+  {
+    "theta_deg": -124,
+    "contacts": []
+  },
+  {
+    "theta_deg": -123,
+    "contacts": []
+  },
+  {
+    "theta_deg": -122,
+    "contacts": []
+  },
+  {
+    "theta_deg": -121,
+    "contacts": []
+  },
+  {
+    "theta_deg": -120,
+    "contacts": []
+  },
+  {
+    "theta_deg": -119,
+    "contacts": []
+  },
+  {
+    "theta_deg": -118,
+    "contacts": []
+  },
+  {
+    "theta_deg": -117,
+    "contacts": []
+  },
+  {
+    "theta_deg": -116,
+    "contacts": []
+  },
+  {
+    "theta_deg": -115,
+    "contacts": []
+  },
+  {
+    "theta_deg": -114,
+    "contacts": []
+  },
+  {
+    "theta_deg": -113,
+    "contacts": []
+  },
+  {
+    "theta_deg": -112,
+    "contacts": []
+  },
+  {
+    "theta_deg": -111,
+    "contacts": []
+  },
+  {
+    "theta_deg": -110,
+    "contacts": []
+  },
+  {
+    "theta_deg": -109,
+    "contacts": []
+  },
+  {
+    "theta_deg": -108,
+    "contacts": []
+  },
+  {
+    "theta_deg": -107,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 23.225906726994193
+      }
+    ]
+  },
+  {
+    "theta_deg": -106,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 75.17282057324203
+      }
+    ]
+  },
+  {
+    "theta_deg": -105,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 141.45701032290327
+      }
+    ]
+  },
+  {
+    "theta_deg": -104,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 217.03079825411933
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 3.64870147458321
+      }
+    ]
+  },
+  {
+    "theta_deg": -103,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 298.51408268858523
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 9.862021440466206
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 0.7820153450198742
+      }
+    ]
+  },
+  {
+    "theta_deg": -102,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 383.1412098411968
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 17.142002623336566
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 3.686063906638843
+      }
+    ]
+  },
+  {
+    "theta_deg": -101,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 468.3609537733935
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 24.8754740272659
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 8.001118586329618
+      }
+    ]
+  },
+  {
+    "theta_deg": -100,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 551.590420718645
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 32.678262062825866
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 12.980413353195386
+      }
+    ]
+  },
+  {
+    "theta_deg": -99,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 629.967948246893
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 40.27932028830431
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 17.844882169922425
+      }
+    ]
+  },
+  {
+    "theta_deg": -98,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 699.9535703770562
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 47.476305156963136
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 21.703453786035134
+      }
+    ]
+  },
+  {
+    "theta_deg": -97,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 756.3168315842902
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 54.113594500512264
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 24.737643200229083
+      }
+    ]
+  },
+  {
+    "theta_deg": -96,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 60.06972071412221
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 27.460443755022272
+      }
+    ]
+  },
+  {
+    "theta_deg": -95,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563502
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.82833940828546
+      }
+    ]
+  },
+  {
+    "theta_deg": -94,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974821
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 69.57874879953792
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 31.807428022640998
+      }
+    ]
+  },
+  {
+    "theta_deg": -93,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974817
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 73.00073639907664
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 33.371765211002156
+      }
+    ]
+  },
+  {
+    "theta_deg": -92,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974818
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 75.47357044815739
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 34.50220363343925
+      }
+    ]
+  },
+  {
+    "theta_deg": -91,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974819
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 76.968474528196
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 35.18558835574275
+      }
+    ]
+  },
+  {
+    "theta_deg": -90,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.398163397482
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 77.46862171357526
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 35.41422706905906
+      }
+    ]
+  },
+  {
+    "theta_deg": -89,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974823
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 76.9684745281949
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 35.185588355742425
+      }
+    ]
+  },
+  {
+    "theta_deg": -88,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974819
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 75.47357044815695
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 34.502203633439244
+      }
+    ]
+  },
+  {
+    "theta_deg": -87,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974824
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 73.00073639907511
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 33.37176521100182
+      }
+    ]
+  },
+  {
+    "theta_deg": -86,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974822
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 69.57874879953633
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 31.807428022641282
+      }
+    ]
+  },
+  {
+    "theta_deg": -85,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563222
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.828339408285185
+      }
+    ]
+  },
+  {
+    "theta_deg": -84,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 769.5506577870236
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 60.069720714118866
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 27.46044375502202
+      }
+    ]
+  },
+  {
+    "theta_deg": -83,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 719.0179108557497
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 54.113594500508015
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 24.737643200228774
+      }
+    ]
+  },
+  {
+    "theta_deg": -82,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 652.4019495521084
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 47.47630515695881
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 21.27083097164359
+      }
+    ]
+  },
+  {
+    "theta_deg": -81,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 576.0105705486517
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 40.27932028829991
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 16.450805758858614
+      }
+    ]
+  },
+  {
+    "theta_deg": -80,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 493.75129162710255
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 32.678262062820664
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 11.155657173422977
+      }
+    ]
+  },
+  {
+    "theta_deg": -79,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 408.65139669910366
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 24.875474027260918
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 6.183945157753133
+      }
+    ]
+  },
+  {
+    "theta_deg": -78,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 323.36565025172564
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 17.142002623335056
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 2.273239900689048
+      }
+    ]
+  },
+  {
+    "theta_deg": -77,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 240.4514320943452
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 9.862021440465252
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 0.16507745194449103
+      }
+    ]
+  },
+  {
+    "theta_deg": -76,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 162.60586107217827
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 3.6487014745819875
+      }
+    ]
+  },
+  {
+    "theta_deg": -75,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 93.0019319228836
+      }
+    ]
+  },
+  {
+    "theta_deg": -74,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 36.05431593106657
+      }
+    ]
+  },
+  {
+    "theta_deg": -73,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 0.9770794969761938
+      }
+    ]
+  },
+  {
+    "theta_deg": -72,
+    "contacts": []
+  },
+  {
+    "theta_deg": -71,
+    "contacts": []
+  },
+  {
+    "theta_deg": -70,
+    "contacts": []
+  },
+  {
+    "theta_deg": -69,
+    "contacts": []
+  },
+  {
+    "theta_deg": -68,
+    "contacts": []
+  },
+  {
+    "theta_deg": -67,
+    "contacts": []
+  },
+  {
+    "theta_deg": -66,
+    "contacts": []
+  },
+  {
+    "theta_deg": -65,
+    "contacts": []
+  },
+  {
+    "theta_deg": -64,
+    "contacts": []
+  },
+  {
+    "theta_deg": -63,
+    "contacts": []
+  },
+  {
+    "theta_deg": -62,
+    "contacts": []
+  },
+  {
+    "theta_deg": -61,
+    "contacts": []
+  },
+  {
+    "theta_deg": -60,
+    "contacts": []
+  },
+  {
+    "theta_deg": -59,
+    "contacts": []
+  },
+  {
+    "theta_deg": -58,
+    "contacts": []
+  },
+  {
+    "theta_deg": -57,
+    "contacts": []
+  },
+  {
+    "theta_deg": -56,
+    "contacts": []
+  },
+  {
+    "theta_deg": -55,
+    "contacts": []
+  },
+  {
+    "theta_deg": -54,
+    "contacts": []
+  },
+  {
+    "theta_deg": -53,
+    "contacts": []
+  },
+  {
+    "theta_deg": -52,
+    "contacts": []
+  },
+  {
+    "theta_deg": -51,
+    "contacts": []
+  },
+  {
+    "theta_deg": -50,
+    "contacts": []
+  },
+  {
+    "theta_deg": -49,
+    "contacts": []
+  },
+  {
+    "theta_deg": -48,
+    "contacts": []
+  },
+  {
+    "theta_deg": -47,
+    "contacts": []
+  },
+  {
+    "theta_deg": -46,
+    "contacts": []
+  },
+  {
+    "theta_deg": -45,
+    "contacts": []
+  },
+  {
+    "theta_deg": -44,
+    "contacts": []
+  },
+  {
+    "theta_deg": -43,
+    "contacts": []
+  },
+  {
+    "theta_deg": -42,
+    "contacts": []
+  },
+  {
+    "theta_deg": -41,
+    "contacts": []
+  },
+  {
+    "theta_deg": -40,
+    "contacts": []
+  },
+  {
+    "theta_deg": -39,
+    "contacts": []
+  },
+  {
+    "theta_deg": -38,
+    "contacts": []
+  },
+  {
+    "theta_deg": -37,
+    "contacts": []
+  },
+  {
+    "theta_deg": -36,
+    "contacts": []
+  },
+  {
+    "theta_deg": -35,
+    "contacts": []
+  },
+  {
+    "theta_deg": -34,
+    "contacts": []
+  },
+  {
+    "theta_deg": -33,
+    "contacts": []
+  },
+  {
+    "theta_deg": -32,
+    "contacts": []
+  },
+  {
+    "theta_deg": -31,
+    "contacts": []
+  },
+  {
+    "theta_deg": -30,
+    "contacts": []
+  },
+  {
+    "theta_deg": -29,
+    "contacts": []
+  },
+  {
+    "theta_deg": -28,
+    "contacts": []
+  },
+  {
+    "theta_deg": -27,
+    "contacts": []
+  },
+  {
+    "theta_deg": -26,
+    "contacts": []
+  },
+  {
+    "theta_deg": -25,
+    "contacts": []
+  },
+  {
+    "theta_deg": -24,
+    "contacts": []
+  },
+  {
+    "theta_deg": -23,
+    "contacts": []
+  },
+  {
+    "theta_deg": -22,
+    "contacts": []
+  },
+  {
+    "theta_deg": -21,
+    "contacts": []
+  },
+  {
+    "theta_deg": -20,
+    "contacts": []
+  },
+  {
+    "theta_deg": -19,
+    "contacts": []
+  },
+  {
+    "theta_deg": -18,
+    "contacts": []
+  },
+  {
+    "theta_deg": -17,
+    "contacts": []
+  },
+  {
+    "theta_deg": -16,
+    "contacts": []
+  },
+  {
+    "theta_deg": -15,
+    "contacts": []
+  },
+  {
+    "theta_deg": -14,
+    "contacts": []
+  },
+  {
+    "theta_deg": -13,
+    "contacts": []
+  },
+  {
+    "theta_deg": -12,
+    "contacts": []
+  },
+  {
+    "theta_deg": -11,
+    "contacts": []
+  },
+  {
+    "theta_deg": -10,
+    "contacts": []
+  },
+  {
+    "theta_deg": -9,
+    "contacts": []
+  },
+  {
+    "theta_deg": -8,
+    "contacts": []
+  },
+  {
+    "theta_deg": -7,
+    "contacts": []
+  },
+  {
+    "theta_deg": -6,
+    "contacts": []
+  },
+  {
+    "theta_deg": -5,
+    "contacts": []
+  },
+  {
+    "theta_deg": -4,
+    "contacts": []
+  },
+  {
+    "theta_deg": -3,
+    "contacts": []
+  },
+  {
+    "theta_deg": -2,
+    "contacts": []
+  },
+  {
+    "theta_deg": -1,
+    "contacts": []
+  },
+  {
+    "theta_deg": 0,
+    "contacts": []
+  },
+  {
+    "theta_deg": 1,
+    "contacts": []
+  },
+  {
+    "theta_deg": 2,
+    "contacts": []
+  },
+  {
+    "theta_deg": 3,
+    "contacts": []
+  },
+  {
+    "theta_deg": 4,
+    "contacts": []
+  },
+  {
+    "theta_deg": 5,
+    "contacts": []
+  },
+  {
+    "theta_deg": 6,
+    "contacts": []
+  },
+  {
+    "theta_deg": 7,
+    "contacts": []
+  },
+  {
+    "theta_deg": 8,
+    "contacts": []
+  },
+  {
+    "theta_deg": 9,
+    "contacts": []
+  },
+  {
+    "theta_deg": 10,
+    "contacts": []
+  },
+  {
+    "theta_deg": 11,
+    "contacts": []
+  },
+  {
+    "theta_deg": 12,
+    "contacts": []
+  },
+  {
+    "theta_deg": 13,
+    "contacts": []
+  },
+  {
+    "theta_deg": 14,
+    "contacts": []
+  },
+  {
+    "theta_deg": 15,
+    "contacts": []
+  },
+  {
+    "theta_deg": 16,
+    "contacts": []
+  },
+  {
+    "theta_deg": 17,
+    "contacts": []
+  },
+  {
+    "theta_deg": 18,
+    "contacts": []
+  },
+  {
+    "theta_deg": 19,
+    "contacts": []
+  },
+  {
+    "theta_deg": 20,
+    "contacts": []
+  },
+  {
+    "theta_deg": 21,
+    "contacts": []
+  },
+  {
+    "theta_deg": 22,
+    "contacts": []
+  },
+  {
+    "theta_deg": 23,
+    "contacts": []
+  },
+  {
+    "theta_deg": 24,
+    "contacts": []
+  },
+  {
+    "theta_deg": 25,
+    "contacts": []
+  },
+  {
+    "theta_deg": 26,
+    "contacts": []
+  },
+  {
+    "theta_deg": 27,
+    "contacts": []
+  },
+  {
+    "theta_deg": 28,
+    "contacts": []
+  },
+  {
+    "theta_deg": 29,
+    "contacts": []
+  },
+  {
+    "theta_deg": 30,
+    "contacts": []
+  },
+  {
+    "theta_deg": 31,
+    "contacts": []
+  },
+  {
+    "theta_deg": 32,
+    "contacts": []
+  },
+  {
+    "theta_deg": 33,
+    "contacts": []
+  },
+  {
+    "theta_deg": 34,
+    "contacts": []
+  },
+  {
+    "theta_deg": 35,
+    "contacts": []
+  },
+  {
+    "theta_deg": 36,
+    "contacts": []
+  },
+  {
+    "theta_deg": 37,
+    "contacts": []
+  },
+  {
+    "theta_deg": 38,
+    "contacts": []
+  },
+  {
+    "theta_deg": 39,
+    "contacts": []
+  },
+  {
+    "theta_deg": 40,
+    "contacts": []
+  },
+  {
+    "theta_deg": 41,
+    "contacts": []
+  },
+  {
+    "theta_deg": 42,
+    "contacts": []
+  },
+  {
+    "theta_deg": 43,
+    "contacts": []
+  },
+  {
+    "theta_deg": 44,
+    "contacts": []
+  },
+  {
+    "theta_deg": 45,
+    "contacts": []
+  },
+  {
+    "theta_deg": 46,
+    "contacts": []
+  },
+  {
+    "theta_deg": 47,
+    "contacts": []
+  },
+  {
+    "theta_deg": 48,
+    "contacts": []
+  },
+  {
+    "theta_deg": 49,
+    "contacts": []
+  },
+  {
+    "theta_deg": 50,
+    "contacts": []
+  },
+  {
+    "theta_deg": 51,
+    "contacts": []
+  },
+  {
+    "theta_deg": 52,
+    "contacts": []
+  },
+  {
+    "theta_deg": 53,
+    "contacts": []
+  },
+  {
+    "theta_deg": 54,
+    "contacts": []
+  },
+  {
+    "theta_deg": 55,
+    "contacts": []
+  },
+  {
+    "theta_deg": 56,
+    "contacts": []
+  },
+  {
+    "theta_deg": 57,
+    "contacts": []
+  },
+  {
+    "theta_deg": 58,
+    "contacts": []
+  },
+  {
+    "theta_deg": 59,
+    "contacts": []
+  },
+  {
+    "theta_deg": 60,
+    "contacts": []
+  },
+  {
+    "theta_deg": 61,
+    "contacts": []
+  },
+  {
+    "theta_deg": 62,
+    "contacts": []
+  },
+  {
+    "theta_deg": 63,
+    "contacts": []
+  },
+  {
+    "theta_deg": 64,
+    "contacts": []
+  },
+  {
+    "theta_deg": 65,
+    "contacts": []
+  },
+  {
+    "theta_deg": 66,
+    "contacts": []
+  },
+  {
+    "theta_deg": 67,
+    "contacts": []
+  },
+  {
+    "theta_deg": 68,
+    "contacts": []
+  },
+  {
+    "theta_deg": 69,
+    "contacts": []
+  },
+  {
+    "theta_deg": 70,
+    "contacts": []
+  },
+  {
+    "theta_deg": 71,
+    "contacts": []
+  },
+  {
+    "theta_deg": 72,
+    "contacts": []
+  },
+  {
+    "theta_deg": 73,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 0.9770794969764722
+      }
+    ]
+  },
+  {
+    "theta_deg": 74,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 36.05431593107052
+      }
+    ]
+  },
+  {
+    "theta_deg": 75,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 93.00193192288657
+      }
+    ]
+  },
+  {
+    "theta_deg": 76,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 162.60586107218367
+      }
+    ]
+  },
+  {
+    "theta_deg": 77,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 240.45143209435082
+      }
+    ]
+  },
+  {
+    "theta_deg": 78,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 323.3656502517323
+      }
+    ]
+  },
+  {
+    "theta_deg": 79,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 408.65139669910974
+      }
+    ]
+  },
+  {
+    "theta_deg": 80,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 493.751291627109
+      }
+    ]
+  },
+  {
+    "theta_deg": 81,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 576.0105705486578
+      }
+    ]
+  },
+  {
+    "theta_deg": 82,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 652.4019495521173
+      }
+    ]
+  },
+  {
+    "theta_deg": 83,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 719.0179108557558
+      }
+    ]
+  },
+  {
+    "theta_deg": 84,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 769.5506577870308
+      }
+    ]
+  },
+  {
+    "theta_deg": 85,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.2834728410434
+      }
+    ]
+  },
+  {
+    "theta_deg": 86,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 782.7418442888431
+      }
+    ]
+  },
+  {
+    "theta_deg": 87,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 775.3204066974951
+      }
+    ]
+  },
+  {
+    "theta_deg": 88,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 761.7577778231357
+      }
+    ]
+  },
+  {
+    "theta_deg": 89,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 743.3326866272296
+      }
+    ]
+  },
+  {
+    "theta_deg": 90,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 725.6315135639817
+      }
+    ]
+  },
+  {
+    "theta_deg": 91,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 711.6964087597709
+      }
+    ]
+  },
+  {
+    "theta_deg": 92,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 703.2531618625474
+      }
+    ]
+  },
+  {
+    "theta_deg": 93,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 699.1469321689859
+      }
+    ]
+  },
+  {
+    "theta_deg": 94,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 698.2769254885732
+      }
+    ]
+  },
+  {
+    "theta_deg": 95,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 700.4861046472237
+      }
+    ]
+  },
+  {
+    "theta_deg": 96,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 706.1731287741853
+      }
+    ]
+  },
+  {
+    "theta_deg": 97,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 687.8633678329995
+      }
+    ]
+  },
+  {
+    "theta_deg": 98,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 647.142386329473
+      }
+    ]
+  },
+  {
+    "theta_deg": 99,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 595.432665864848
+      }
+    ]
+  },
+  {
+    "theta_deg": 100,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 533.9846353716208
+      }
+    ]
+  },
+  {
+    "theta_deg": 101,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 461.7025522667444
+      }
+    ]
+  },
+  {
+    "theta_deg": 102,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 381.85501071237127
+      }
+    ]
+  },
+  {
+    "theta_deg": 103,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 298.5130214391069
+      }
+    ]
+  },
+  {
+    "theta_deg": 104,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 217.03079825411814
+      }
+    ]
+  },
+  {
+    "theta_deg": 105,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 141.45701032290242
+      }
+    ]
+  },
+  {
+    "theta_deg": 106,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 75.17282057324225
+      }
+    ]
+  },
+  {
+    "theta_deg": 107,
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 23.225906726993426
+      }
+    ]
+  },
+  {
+    "theta_deg": 108,
+    "contacts": []
+  },
+  {
+    "theta_deg": 109,
+    "contacts": []
+  },
+  {
+    "theta_deg": 110,
+    "contacts": []
+  },
+  {
+    "theta_deg": 111,
+    "contacts": []
+  },
+  {
+    "theta_deg": 112,
+    "contacts": []
+  },
+  {
+    "theta_deg": 113,
+    "contacts": []
+  },
+  {
+    "theta_deg": 114,
+    "contacts": []
+  },
+  {
+    "theta_deg": 115,
+    "contacts": []
+  },
+  {
+    "theta_deg": 116,
+    "contacts": []
+  },
+  {
+    "theta_deg": 117,
+    "contacts": []
+  },
+  {
+    "theta_deg": 118,
+    "contacts": []
+  },
+  {
+    "theta_deg": 119,
+    "contacts": []
+  },
+  {
+    "theta_deg": 120,
+    "contacts": []
+  },
+  {
+    "theta_deg": 121,
+    "contacts": []
+  },
+  {
+    "theta_deg": 122,
+    "contacts": []
+  },
+  {
+    "theta_deg": 123,
+    "contacts": []
+  },
+  {
+    "theta_deg": 124,
+    "contacts": []
+  },
+  {
+    "theta_deg": 125,
+    "contacts": []
+  },
+  {
+    "theta_deg": 126,
+    "contacts": []
+  },
+  {
+    "theta_deg": 127,
+    "contacts": []
+  },
+  {
+    "theta_deg": 128,
+    "contacts": []
+  },
+  {
+    "theta_deg": 129,
+    "contacts": []
+  },
+  {
+    "theta_deg": 130,
+    "contacts": []
+  },
+  {
+    "theta_deg": 131,
+    "contacts": []
+  },
+  {
+    "theta_deg": 132,
+    "contacts": []
+  },
+  {
+    "theta_deg": 133,
+    "contacts": []
+  },
+  {
+    "theta_deg": 134,
+    "contacts": []
+  },
+  {
+    "theta_deg": 135,
+    "contacts": []
+  },
+  {
+    "theta_deg": 136,
+    "contacts": []
+  },
+  {
+    "theta_deg": 137,
+    "contacts": []
+  },
+  {
+    "theta_deg": 138,
+    "contacts": []
+  },
+  {
+    "theta_deg": 139,
+    "contacts": []
+  },
+  {
+    "theta_deg": 140,
+    "contacts": []
+  },
+  {
+    "theta_deg": 141,
+    "contacts": []
+  },
+  {
+    "theta_deg": 142,
+    "contacts": []
+  },
+  {
+    "theta_deg": 143,
+    "contacts": []
+  },
+  {
+    "theta_deg": 144,
+    "contacts": []
+  },
+  {
+    "theta_deg": 145,
+    "contacts": []
+  },
+  {
+    "theta_deg": 146,
+    "contacts": []
+  },
+  {
+    "theta_deg": 147,
+    "contacts": []
+  },
+  {
+    "theta_deg": 148,
+    "contacts": []
+  },
+  {
+    "theta_deg": 149,
+    "contacts": []
+  },
+  {
+    "theta_deg": 150,
+    "contacts": []
+  },
+  {
+    "theta_deg": 151,
+    "contacts": []
+  },
+  {
+    "theta_deg": 152,
+    "contacts": []
+  },
+  {
+    "theta_deg": 153,
+    "contacts": []
+  },
+  {
+    "theta_deg": 154,
+    "contacts": []
+  },
+  {
+    "theta_deg": 155,
+    "contacts": []
+  },
+  {
+    "theta_deg": 156,
+    "contacts": []
+  },
+  {
+    "theta_deg": 157,
+    "contacts": []
+  },
+  {
+    "theta_deg": 158,
+    "contacts": []
+  },
+  {
+    "theta_deg": 159,
+    "contacts": []
+  },
+  {
+    "theta_deg": 160,
+    "contacts": []
+  },
+  {
+    "theta_deg": 161,
+    "contacts": []
+  },
+  {
+    "theta_deg": 162,
+    "contacts": []
+  },
+  {
+    "theta_deg": 163,
+    "contacts": []
+  },
+  {
+    "theta_deg": 164,
+    "contacts": []
+  },
+  {
+    "theta_deg": 165,
+    "contacts": []
+  },
+  {
+    "theta_deg": 166,
+    "contacts": []
+  },
+  {
+    "theta_deg": 167,
+    "contacts": []
+  },
+  {
+    "theta_deg": 168,
+    "contacts": []
+  },
+  {
+    "theta_deg": 169,
+    "contacts": []
+  },
+  {
+    "theta_deg": 170,
+    "contacts": []
+  },
+  {
+    "theta_deg": 171,
+    "contacts": []
+  },
+  {
+    "theta_deg": 172,
+    "contacts": []
+  },
+  {
+    "theta_deg": 173,
+    "contacts": []
+  },
+  {
+    "theta_deg": 174,
+    "contacts": []
+  },
+  {
+    "theta_deg": 175,
+    "contacts": []
+  },
+  {
+    "theta_deg": 176,
+    "contacts": []
+  },
+  {
+    "theta_deg": 177,
+    "contacts": []
+  },
+  {
+    "theta_deg": 178,
+    "contacts": []
+  },
+  {
+    "theta_deg": 179,
+    "contacts": []
+  },
+  {
+    "theta_deg": 180,
+    "contacts": []
+  }
+]

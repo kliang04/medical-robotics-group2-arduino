@@ -1,0 +1,440 @@
+{
+  "method": "Temporary BRep candidate only. Holder/pen translate together to motor axis; only lower boss is shortened.",
+  "shift_mm": [
+    -0.02601750525279136,
+    0.10000000000669473,
+    0
+  ],
+  "boss_bottom_z_mm": 106.0,
+  "boss_removed_height_mm": 2.75,
+  "shaft_D_start_z_mm": 105.75,
+  "shaft_tip_z_mm": 114.75,
+  "full_D_engagement_mm": 8.7,
+  "removed_mm3": 196.26307751029515,
+  "static_collisions": [],
+  "distances": {
+    "motor": {
+      "distance_mm": 0.04730345612676704,
+      "one": [
+        1.453282,
+        7.829322,
+        106.0
+      ],
+      "two": [
+        1.418034,
+        7.797775,
+        106.0
+      ]
+    },
+    "motor_housing": {
+      "distance_mm": 0.5300000002200278,
+      "one": [
+        -1.7,
+        6.797775,
+        106.0
+      ],
+      "two": [
+        -1.7,
+        6.797775,
+        105.47
+      ]
+    },
+    "bar": {
+      "distance_mm": 3.552713678800501e-14,
+      "one": [
+        -0.2,
+        -7.102225,
+        109.25
+      ],
+      "two": [
+        -0.2,
+        -7.102225,
+        109.25
+      ]
+    }
+  },
+  "rotation_samples": [
+    {
+      "angle_deg": 0,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 5,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 10,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 15,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 20,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 25,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 30,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 35,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 40,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 45,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 50,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 55,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 60,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 65,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 70,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 75,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 80,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 85,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 90,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 95,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 100,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 105,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 110,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 115,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 120,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 125,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 130,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 135,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 140,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 145,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 150,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 155,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 160,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 165,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 170,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 175,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 180,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 185,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 190,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 195,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 200,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 205,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 210,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 215,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 220,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 225,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 230,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 235,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 240,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 245,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 250,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 255,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 260,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 265,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 270,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 275,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 280,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 285,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 290,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 295,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 300,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 305,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 310,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 315,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 320,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 325,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 330,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 335,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 340,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 345,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 350,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 355,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    },
+    {
+      "angle_deg": 360,
+      "bar_intersection_mm3": 0.0,
+      "housing_intersection_mm3": 0.0
+    }
+  ],
+  "shape": {
+    "name": "",
+    "bbox": {
+      "min_mm": [
+        -9.7,
+        -59.7,
+        0.0
+      ],
+      "max_mm": [
+        9.7,
+        9.0,
+        15.25
+      ]
+    },
+    "volume_mm3": 9572.073069552425,
+    "solid": true
+  }
+}

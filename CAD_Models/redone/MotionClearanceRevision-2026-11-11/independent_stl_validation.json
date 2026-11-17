@@ -1,0 +1,112 @@
+[
+  {
+    "file": "F:\\MEng\\7MRI0060 Applied Medical Robotics (26~27 SEM1)\\CAD_Models\\redone\\MotionClearanceRevision-2026-11-11\\Top_Plate_Redone_10mm_Depth_Slider_Reliefs.stl",
+    "declared_triangles": 2256,
+    "binary_size_valid": true,
+    "parts": [
+      {
+        "name": "entire_export_welded_at_0.00001_mm",
+        "triangles": 2256,
+        "vertices": 1128,
+        "edges": 3384,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "duplicate_triangles": 0,
+        "degenerate_triangles": 0,
+        "winding_mismatches": 0,
+        "connected_components": 1,
+        "min_mm": [
+          -100.0,
+          -100.0,
+          -9.5
+        ],
+        "max_mm": [
+          100.0,
+          100.0,
+          23.5
+        ],
+        "signed_volume_mm3": 91079.39843176407,
+        "zero_z_area_mm2": 4000.0
+      }
+    ]
+  },
+  {
+    "file": "F:\\MEng\\7MRI0060 Applied Medical Robotics (26~27 SEM1)\\CAD_Models\\redone\\MotionClearanceRevision-2026-11-11\\Redone_Bar_Matched_Rectangular_Rail_Openings.stl",
+    "declared_triangles": 4308,
+    "binary_size_valid": true,
+    "parts": [
+      {
+        "name": "entire_export_welded_at_0.00001_mm",
+        "triangles": 4308,
+        "vertices": 2136,
+        "edges": 6462,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "duplicate_triangles": 0,
+        "degenerate_triangles": 0,
+        "winding_mismatches": 0,
+        "connected_components": 2,
+        "min_mm": [
+          0.0,
+          0.0,
+          -20.100000381469727
+        ],
+        "max_mm": [
+          208.25,
+          30.0,
+          16.75
+        ],
+        "signed_volume_mm3": 56750.22513756929,
+        "zero_z_area_mm2": 4525.281602782626
+      },
+      {
+        "name": "main_bar_Z_nonnegative_including_downward_Z0_faces",
+        "triangles": 2448,
+        "vertices": 1210,
+        "edges": 3672,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "duplicate_triangles": 0,
+        "degenerate_triangles": 0,
+        "winding_mismatches": 0,
+        "connected_components": 1,
+        "min_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_mm": [
+          208.25,
+          30.0,
+          16.75
+        ],
+        "signed_volume_mm3": 51656.425623318966,
+        "zero_z_area_mm2": 4262.272352324831
+      },
+      {
+        "name": "belt_clamp_Z_nonpositive_including_upward_Z0_faces",
+        "triangles": 1860,
+        "vertices": 928,
+        "edges": 2790,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "duplicate_triangles": 0,
+        "degenerate_triangles": 0,
+        "winding_mismatches": 0,
+        "connected_components": 1,
+        "min_mm": [
+          14.369999885559082,
+          0.0,
+          -20.100000381469727
+        ],
+        "max_mm": [
+          24.3700008392334,
+          30.0,
+          0.0
+        ],
+        "signed_volume_mm3": 5093.799514250257,
+        "zero_z_area_mm2": 263.0092504577923
+      }
+    ]
+  }
+]

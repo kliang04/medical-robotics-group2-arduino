@@ -1,0 +1,2480 @@
+{
+  "verified": true,
+  "travel_mm": [
+    -38.0,
+    44.0
+  ],
+  "angle_deg": [
+    -55.0,
+    55.0
+  ],
+  "manual_pen_lift_sensitivity_mm": [
+    0,
+    5,
+    10
+  ],
+  "method": "Conservative enclosing solids cover the entire angular/translation rectangle. Sliding-body intervals certified with min distance > half interval motion. Rail swept prisms checked separately. Mesh motion remains the previously sampled nominal tooth pair; existing D-bore and support contacts are intentional.",
+  "linear_pairs": [
+    {
+      "a": "Rack:1",
+      "b": "Motor Case V2:1",
+      "ai": 0,
+      "bi": 0,
+      "result": {
+        "clear": true,
+        "method": "subdivided translation interval",
+        "children": [
+          {
+            "clear": true,
+            "method": "subdivided translation interval",
+            "children": [
+              {
+                "clear": true,
+                "method": "subdivided translation interval",
+                "children": [
+                  {
+                    "clear": true,
+                    "method": "bounding-box distance bound",
+                    "clearance_lower_bound_mm": 2.624999999999986,
+                    "interval": [
+                      -38.0,
+                      -27.75
+                    ]
+                  },
+                  {
+                    "clear": true,
+                    "method": "bounding-box distance bound",
+                    "clearance_lower_bound_mm": 2.624999999999986,
+                    "interval": [
+                      -27.75,
+                      -17.5
+                    ]
+                  }
+                ]
+              },
+              {
+                "clear": true,
+                "method": "subdivided translation interval",
+                "children": [
+                  {
+                    "clear": true,
+                    "method": "bounding-box distance bound",
+                    "clearance_lower_bound_mm": 2.624999999999986,
+                    "interval": [
+                      -17.5,
+                      -7.25
+                    ]
+                  },
+                  {
+                    "clear": true,
+                    "method": "bounding-box distance bound",
+                    "clearance_lower_bound_mm": 2.624999999999986,
+                    "interval": [
+                      -7.25,
+                      3.0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "clear": true,
+            "method": "subdivided translation interval",
+            "children": [
+              {
+                "clear": true,
+                "method": "subdivided translation interval",
+                "children": [
+                  {
+                    "clear": true,
+                    "method": "bounding-box distance bound",
+                    "clearance_lower_bound_mm": 2.624999999999986,
+                    "interval": [
+                      3.0,
+                      13.25
+                    ]
+                  },
+                  {
+                    "clear": true,
+                    "method": "bounding-box distance bound",
+                    "clearance_lower_bound_mm": 2.624999999999986,
+                    "interval": [
+                      13.25,
+                      23.5
+                    ]
+                  }
+                ]
+              },
+              {
+                "clear": true,
+                "method": "subdivided translation interval",
+                "children": [
+                  {
+                    "clear": true,
+                    "method": "bounding-box distance bound",
+                    "clearance_lower_bound_mm": 2.624999999999986,
+                    "interval": [
+                      23.5,
+                      33.75
+                    ]
+                  },
+                  {
+                    "clear": true,
+                    "method": "bounding-box distance bound",
+                    "clearance_lower_bound_mm": 2.624999999999986,
+                    "interval": [
+                      33.75,
+                      44.0
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "a": "Rack:1",
+      "b": "Empty Stand:1",
+      "ai": 0,
+      "bi": 0,
+      "result": {
+        "clear": true,
+        "method": "bounding-box distance bound",
+        "clearance_lower_bound_mm": 62.291153579706474,
+        "interval": [
+          -38.0,
+          44.0
+        ]
+      }
+    },
+    {
+      "a": "Rack:1",
+      "b": "Top Plate V3:1",
+      "ai": 0,
+      "bi": 0,
+      "result": {
+        "clear": true,
+        "method": "subdivided translation interval",
+        "children": [
+          {
+            "clear": true,
+            "method": "subdivided translation interval",
+            "children": [
+              {
+                "clear": true,
+                "method": "subdivided translation interval",
+                "children": [
+                  {
+                    "clear": true,
+                    "method": "subdivided translation interval",
+                    "children": [
+                      {
+                        "clear": true,
+                        "method": "minimum-distance translation bound",
+                        "clearance_lower_bound_mm": 0.1874999999999858,
+                        "interval": [
+                          -38.0,
+                          -32.875
+                        ]
+                      },
+                      {
+                        "clear": true,
+                        "method": "minimum-distance translation bound",
+                        "clearance_lower_bound_mm": 0.1874999999999858,
+                        "interval": [
+                          -32.875,
+                          -27.75
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "clear": true,
+                    "method": "subdivided translation interval",
+                    "children": [
+                      {
+                        "clear": true,
+                        "method": "minimum-distance translation bound",
+                        "clearance_lower_bound_mm": 0.1874999999999858,
+                        "interval": [
+                          -27.75,
+                          -22.625
+                        ]
+                      },
+                      {
+                        "clear": true,
+                        "method": "minimum-distance translation bound",
+                        "clearance_lower_bound_mm": 0.1874999999999858,
+                        "interval": [
+                          -22.625,
+                          -17.5
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "clear": true,
+                "method": "subdivided translation interval",
+                "children": [
+                  {
+                    "clear": true,
+                    "method": "subdivided translation interval",
+                    "children": [
+                      {
+                        "clear": true,
+                        "method": "minimum-distance translation bound",
+                        "clearance_lower_bound_mm": 0.1874999999999858,
+                        "interval": [
+                          -17.5,
+                          -12.375
+                        ]
+                      },
+                      {
+                        "clear": true,
+                        "method": "minimum-distance translation bound",
+                        "clearance_lower_bound_mm": 0.1874999999999858,
+                        "interval": [
+                          -12.375,
+                          -7.25
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "clear": true,
+                    "method": "subdivided translation interval",
+                    "children": [
+                      {
+                        "clear": true,
+                        "method": "minimum-distance translation bound",
+                        "clearance_lower_bound_mm": 0.1874999999999858,
+                        "interval": [
+                          -7.25,
+                          -2.125
+                        ]
+                      },
+                      {
+                        "clear": true,
+                        "method": "minimum-distance translation bound",
+                        "clearance_lower_bound_mm": 0.1874999999999858,
+                        "interval": [
+                          -2.125,
+                          3.0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "clear": true,
+            "method": "subdivided translation interval",
+            "children": [
+              {
+                "clear": true,
+                "method": "subdivided translation interval",
+                "children": [
+                  {
+                    "clear": true,
+                    "method": "subdivided translation interval",
+                    "children": [
+                      {
+                        "clear": true,
+                        "method": "minimum-distance translation bound",
+                        "clearance_lower_bound_mm": 0.1874999999999858,
+                        "interval": [
+                          3.0,
+                          8.125
+                        ]
+                      },
+                      {
+                        "clear": true,
+                        "method": "minimum-distance translation bound",
+                        "clearance_lower_bound_mm": 0.1874999999999858,
+                        "interval": [
+                          8.125,
+                          13.25
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "clear": true,
+                    "method": "subdivided translation interval",
+                    "children": [
+                      {
+                        "clear": true,
+                        "method": "minimum-distance translation bound",
+                        "clearance_lower_bound_mm": 0.1874999999999858,
+                        "interval": [
+                          13.25,
+                          18.375
+                        ]
+                      },
+                      {
+                        "clear": true,
+                        "method": "minimum-distance translation bound",
+                        "clearance_lower_bound_mm": 0.1874999999999858,
+                        "interval": [
+                          18.375,
+                          23.5
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "clear": true,
+                "method": "subdivided translation interval",
+                "children": [
+                  {
+                    "clear": true,
+                    "method": "subdivided translation interval",
+                    "children": [
+                      {
+                        "clear": true,
+                        "method": "minimum-distance translation bound",
+                        "clearance_lower_bound_mm": 0.1874999999999858,
+                        "interval": [
+                          23.5,
+                          28.625
+                        ]
+                      },
+                      {
+                        "clear": true,
+                        "method": "minimum-distance translation bound",
+                        "clearance_lower_bound_mm": 0.1874999999999858,
+                        "interval": [
+                          28.625,
+                          33.75
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "clear": true,
+                    "method": "subdivided translation interval",
+                    "children": [
+                      {
+                        "clear": true,
+                        "method": "minimum-distance translation bound",
+                        "clearance_lower_bound_mm": 0.1874999999999858,
+                        "interval": [
+                          33.75,
+                          38.875
+                        ]
+                      },
+                      {
+                        "clear": true,
+                        "method": "minimum-distance translation bound",
+                        "clearance_lower_bound_mm": 0.1874999999999858,
+                        "interval": [
+                          38.875,
+                          44.0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "a": "Rack:1",
+      "b": "Empty Stand:2",
+      "ai": 0,
+      "bi": 0,
+      "result": {
+        "clear": true,
+        "method": "bounding-box distance bound",
+        "clearance_lower_bound_mm": 62.29115328293139,
+        "interval": [
+          -38.0,
+          44.0
+        ]
+      }
+    },
+    {
+      "a": "Rack:1",
+      "b": "EMG30:1",
+      "ai": 0,
+      "bi": 0,
+      "result": {
+        "clear": true,
+        "method": "bounding-box distance bound",
+        "clearance_lower_bound_mm": 25.749999999999986,
+        "interval": [
+          -38.0,
+          44.0
+        ]
+      }
+    },
+    {
+      "a": "Rack:1",
+      "b": "EMG30:1",
+      "ai": 0,
+      "bi": 1,
+      "result": {
+        "clear": true,
+        "method": "subdivided translation interval",
+        "children": [
+          {
+            "clear": true,
+            "method": "subdivided translation interval",
+            "children": [
+              {
+                "clear": true,
+                "method": "subdivided translation interval",
+                "children": [
+                  {
+                    "clear": true,
+                    "method": "subdivided translation interval",
+                    "children": [
+                      {
+                        "clear": true,
+                        "method": "minimum-distance translation bound",
+                        "clearance_lower_bound_mm": 2.4884900019699474,
+                        "interval": [
+                          -38.0,
+                          -32.875
+                        ]
+                      },
+                      {
+                        "clear": true,
+                        "method": "minimum-distance translation bound",
+                        "clearance_lower_bound_mm": 2.4884900019699314,
+                        "interval": [
+                          -32.875,
+                          -27.75
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "clear": true,
+                    "method": "subdivided translation interval",
+                    "children": [
+                      {
+                        "clear": true,
+                        "method": "minimum-distance translation bound",
+                        "clearance_lower_bound_mm": 2.4884900019699314,
+                        "interval": [
+                          -27.75,
+                          -22.625
+                        ]
+                      },
+                      {
+                        "clear": true,
+                        "method": "minimum-distance translation bound",
+                        "clearance_lower_bound_mm": 2.488490001969917,
+                        "interval": [
+                          -22.625,
+                          -17.5
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "clear": true,
+                "method": "subdivided translation interval",
+                "children": [
+                  {
+                    "clear": true,
+                    "method": "subdivided translation interval",
+                    "children": [
+                      {
+                        "clear": true,
+                        "method": "minimum-distance translation bound",
+                        "clearance_lower_bound_mm": 2.493895233573957,
+                        "interval": [
+                          -17.5,
+                          -12.375
+                        ]
+                      },
+                      {
+                        "clear": true,
+                        "method": "minimum-distance translation bound",
+                        "clearance_lower_bound_mm": 2.5146574356813556,
+                        "interval": [
+                          -12.375,
+                          -7.25
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "clear": true,
+                    "method": "subdivided translation interval",
+                    "children": [
+                      {
+                        "clear": true,
+                        "method": "minimum-distance translation bound",
+                        "clearance_lower_bound_mm": 2.5509335561381903,
+                        "interval": [
+                          -7.25,
+                          -2.125
+                        ]
+                      },
+                      {
+                        "clear": true,
+                        "method": "minimum-distance translation bound",
+                        "clearance_lower_bound_mm": 2.587499999999988,
+                        "interval": [
+                          -2.125,
+                          3.0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "clear": true,
+            "method": "subdivided translation interval",
+            "children": [
+              {
+                "clear": true,
+                "method": "subdivided translation interval",
+                "children": [
+                  {
+                    "clear": true,
+                    "method": "subdivided translation interval",
+                    "children": [
+                      {
+                        "clear": true,
+                        "method": "minimum-distance translation bound",
+                        "clearance_lower_bound_mm": 2.5582324876577855,
+                        "interval": [
+                          3.0,
+                          8.125
+                        ]
+                      },
+                      {
+                        "clear": true,
+                        "method": "minimum-distance translation bound",
+                        "clearance_lower_bound_mm": 2.5194609030474453,
+                        "interval": [
+                          8.125,
+                          13.25
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "clear": true,
+                    "method": "subdivided translation interval",
+                    "children": [
+                      {
+                        "clear": true,
+                        "method": "minimum-distance translation bound",
+                        "clearance_lower_bound_mm": 2.496194595752814,
+                        "interval": [
+                          13.25,
+                          18.375
+                        ]
+                      },
+                      {
+                        "clear": true,
+                        "method": "minimum-distance translation bound",
+                        "clearance_lower_bound_mm": 2.488490238814414,
+                        "interval": [
+                          18.375,
+                          23.5
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "clear": true,
+                "method": "subdivided translation interval",
+                "children": [
+                  {
+                    "clear": true,
+                    "method": "minimum-distance translation bound",
+                    "clearance_lower_bound_mm": 0.02499999999998792,
+                    "interval": [
+                      23.5,
+                      33.75
+                    ]
+                  },
+                  {
+                    "clear": true,
+                    "method": "subdivided translation interval",
+                    "children": [
+                      {
+                        "clear": true,
+                        "method": "minimum-distance translation bound",
+                        "clearance_lower_bound_mm": 2.4884900019698257,
+                        "interval": [
+                          33.75,
+                          38.875
+                        ]
+                      },
+                      {
+                        "clear": true,
+                        "method": "minimum-distance translation bound",
+                        "clearance_lower_bound_mm": 2.4898138685398807,
+                        "interval": [
+                          38.875,
+                          44.0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "a": "Rack:1",
+      "b": "Guide Rail:1",
+      "ai": 0,
+      "bi": 0,
+      "result": {
+        "clear": true,
+        "method": "bounding-box distance bound",
+        "clearance_lower_bound_mm": 99.15081162804577,
+        "interval": [
+          -38.0,
+          44.0
+        ]
+      }
+    },
+    {
+      "a": "Rack:1",
+      "b": "Guide Rail:2",
+      "ai": 0,
+      "bi": 0,
+      "result": {
+        "clear": true,
+        "method": "subdivided translation interval",
+        "children": [
+          {
+            "clear": true,
+            "method": "subdivided translation interval",
+            "children": [
+              {
+                "clear": true,
+                "method": "bounding-box distance bound",
+                "clearance_lower_bound_mm": 7.298219282878691,
+                "interval": [
+                  -38.0,
+                  -17.5
+                ]
+              },
+              {
+                "clear": true,
+                "method": "bounding-box distance bound",
+                "clearance_lower_bound_mm": 7.298219282878691,
+                "interval": [
+                  -17.5,
+                  3.0
+                ]
+              }
+            ]
+          },
+          {
+            "clear": true,
+            "method": "subdivided translation interval",
+            "children": [
+              {
+                "clear": true,
+                "method": "bounding-box distance bound",
+                "clearance_lower_bound_mm": 7.298219282878691,
+                "interval": [
+                  3.0,
+                  23.5
+                ]
+              },
+              {
+                "clear": true,
+                "method": "bounding-box distance bound",
+                "clearance_lower_bound_mm": 7.298219282878691,
+                "interval": [
+                  23.5,
+                  44.0
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "a": "Bar V3:1",
+      "b": "Motor Case V2:1",
+      "ai": 0,
+      "bi": 0,
+      "result": {
+        "clear": true,
+        "method": "subdivided translation interval",
+        "children": [
+          {
+            "clear": true,
+            "method": "subdivided translation interval",
+            "children": [
+              {
+                "clear": true,
+                "method": "bounding-box distance bound",
+                "clearance_lower_bound_mm": 10.24999999999999,
+                "interval": [
+                  -38.0,
+                  -17.5
+                ]
+              },
+              {
+                "clear": true,
+                "method": "bounding-box distance bound",
+                "clearance_lower_bound_mm": 10.24999999999999,
+                "interval": [
+                  -17.5,
+                  3.0
+                ]
+              }
+            ]
+          },
+          {
+            "clear": true,
+            "method": "subdivided translation interval",
+            "children": [
+              {
+                "clear": true,
+                "method": "bounding-box distance bound",
+                "clearance_lower_bound_mm": 10.24999999999999,
+                "interval": [
+                  3.0,
+                  23.5
+                ]
+              },
+              {
+                "clear": true,
+                "method": "bounding-box distance bound",
+                "clearance_lower_bound_mm": 10.24999999999999,
+                "interval": [
+                  23.5,
+                  44.0
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "a": "Bar V3:1",
+      "b": "Empty Stand:1",
+      "ai": 0,
+      "bi": 0,
+      "result": {
+        "clear": true,
+        "method": "subdivided translation interval",
+        "children": [
+          {
+            "clear": true,
+            "method": "bounding-box distance bound",
+            "clearance_lower_bound_mm": 16.168041291171534,
+            "interval": [
+              -38.0,
+              3.0
+            ]
+          },
+          {
+            "clear": true,
+            "method": "minimum-distance translation bound",
+            "clearance_lower_bound_mm": 3.2047034328153607,
+            "interval": [
+              3.0,
+              44.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "a": "Bar V3:1",
+      "b": "Top Plate V3:1",
+      "ai": 0,
+      "bi": 0,
+      "result": {
+        "clear": true,
+        "method": "subdivided translation interval",
+        "children": [
+          {
+            "clear": true,
+            "method": "subdivided translation interval",
+            "children": [
+              {
+                "clear": true,
+                "method": "minimum-distance translation bound",
+                "clearance_lower_bound_mm": 5.249999999999989,
+                "interval": [
+                  -38.0,
+                  -17.5
+                ]
+              },
+              {
+                "clear": true,
+                "method": "minimum-distance translation bound",
+                "clearance_lower_bound_mm": 5.249999999999989,
+                "interval": [
+                  -17.5,
+                  3.0
+                ]
+              }
+            ]
+          },
+          {
+            "clear": true,
+            "method": "subdivided translation interval",
+            "children": [
+              {
+                "clear": true,
+                "method": "minimum-distance translation bound",
+                "clearance_lower_bound_mm": 5.249999999999989,
+                "interval": [
+                  3.0,
+                  23.5
+                ]
+              },
+              {
+                "clear": true,
+                "method": "minimum-distance translation bound",
+                "clearance_lower_bound_mm": 5.249999999999989,
+                "interval": [
+                  23.5,
+                  44.0
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "a": "Bar V3:1",
+      "b": "Empty Stand:2",
+      "ai": 0,
+      "bi": 0,
+      "result": {
+        "clear": true,
+        "method": "minimum-distance translation bound",
+        "clearance_lower_bound_mm": 15.451535969836613,
+        "interval": [
+          -38.0,
+          44.0
+        ]
+      }
+    },
+    {
+      "a": "Bar V3:1",
+      "b": "EMG30:1",
+      "ai": 0,
+      "bi": 0,
+      "result": {
+        "clear": true,
+        "method": "bounding-box distance bound",
+        "clearance_lower_bound_mm": 38.5,
+        "interval": [
+          -38.0,
+          44.0
+        ]
+      }
+    },
+    {
+      "a": "Bar V3:1",
+      "b": "EMG30:1",
+      "ai": 0,
+      "bi": 1,
+      "result": {
+        "clear": true,
+        "method": "subdivided translation interval",
+        "children": [
+          {
+            "clear": true,
+            "method": "subdivided translation interval",
+            "children": [
+              {
+                "clear": true,
+                "method": "subdivided translation interval",
+                "children": [
+                  {
+                    "clear": true,
+                    "method": "bounding-box distance bound",
+                    "clearance_lower_bound_mm": 0.2749999999999915,
+                    "interval": [
+                      -38.0,
+                      -27.75
+                    ]
+                  },
+                  {
+                    "clear": true,
+                    "method": "bounding-box distance bound",
+                    "clearance_lower_bound_mm": 0.2749999999999915,
+                    "interval": [
+                      -27.75,
+                      -17.5
+                    ]
+                  }
+                ]
+              },
+              {
+                "clear": true,
+                "method": "subdivided translation interval",
+                "children": [
+                  {
+                    "clear": true,
+                    "method": "bounding-box distance bound",
+                    "clearance_lower_bound_mm": 0.2749999999999915,
+                    "interval": [
+                      -17.5,
+                      -7.25
+                    ]
+                  },
+                  {
+                    "clear": true,
+                    "method": "bounding-box distance bound",
+                    "clearance_lower_bound_mm": 0.2749999999999915,
+                    "interval": [
+                      -7.25,
+                      3.0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "clear": true,
+            "method": "subdivided translation interval",
+            "children": [
+              {
+                "clear": true,
+                "method": "subdivided translation interval",
+                "children": [
+                  {
+                    "clear": true,
+                    "method": "bounding-box distance bound",
+                    "clearance_lower_bound_mm": 0.2749999999999915,
+                    "interval": [
+                      3.0,
+                      13.25
+                    ]
+                  },
+                  {
+                    "clear": true,
+                    "method": "bounding-box distance bound",
+                    "clearance_lower_bound_mm": 0.2749999999999915,
+                    "interval": [
+                      13.25,
+                      23.5
+                    ]
+                  }
+                ]
+              },
+              {
+                "clear": true,
+                "method": "minimum-distance translation bound",
+                "clearance_lower_bound_mm": 0.11547725952317478,
+                "interval": [
+                  23.5,
+                  44.0
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "a": "Bar V3:1",
+      "b": "Guide Rail:1",
+      "ai": 0,
+      "bi": 0,
+      "result": {
+        "clear": true,
+        "method": "entire rail prism swept relative to Bar",
+        "clearance_mm": 0.2499999999999858
+      }
+    },
+    {
+      "a": "Bar V3:1",
+      "b": "Guide Rail:2",
+      "ai": 0,
+      "bi": 0,
+      "result": {
+        "clear": true,
+        "method": "entire rail prism swept relative to Bar",
+        "clearance_mm": 0.2499999999999858
+      }
+    },
+    {
+      "a": "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder:1",
+      "b": "Motor Case V2:1",
+      "ai": 0,
+      "bi": 0,
+      "result": {
+        "clear": true,
+        "method": "bounding-box distance bound",
+        "clearance_lower_bound_mm": 4.999999999999979,
+        "interval": [
+          -38.0,
+          44.0
+        ]
+      }
+    },
+    {
+      "a": "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder:1",
+      "b": "Empty Stand:1",
+      "ai": 0,
+      "bi": 0,
+      "result": {
+        "clear": true,
+        "method": "bounding-box distance bound",
+        "clearance_lower_bound_mm": 12.641338739793277,
+        "interval": [
+          -38.0,
+          44.0
+        ]
+      }
+    },
+    {
+      "a": "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder:1",
+      "b": "Top Plate V3:1",
+      "ai": 0,
+      "bi": 0,
+      "result": {
+        "clear": true,
+        "method": "minimum-distance translation bound",
+        "clearance_lower_bound_mm": 2.4999999999999787,
+        "interval": [
+          -38.0,
+          44.0
+        ]
+      }
+    },
+    {
+      "a": "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder:1",
+      "b": "Empty Stand:2",
+      "ai": 0,
+      "bi": 0,
+      "result": {
+        "clear": true,
+        "method": "bounding-box distance bound",
+        "clearance_lower_bound_mm": 28.514433192391635,
+        "interval": [
+          -38.0,
+          44.0
+        ]
+      }
+    },
+    {
+      "a": "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder:1",
+      "b": "EMG30:1",
+      "ai": 0,
+      "bi": 0,
+      "result": {
+        "clear": true,
+        "method": "bounding-box distance bound",
+        "clearance_lower_bound_mm": 42.37556596509549,
+        "interval": [
+          -38.0,
+          44.0
+        ]
+      }
+    },
+    {
+      "a": "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder:1",
+      "b": "EMG30:1",
+      "ai": 0,
+      "bi": 1,
+      "result": {
+        "clear": true,
+        "method": "bounding-box distance bound",
+        "clearance_lower_bound_mm": 17.49999999999998,
+        "interval": [
+          -38.0,
+          44.0
+        ]
+      }
+    },
+    {
+      "a": "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder:1",
+      "b": "Guide Rail:1",
+      "ai": 0,
+      "bi": 0,
+      "result": {
+        "clear": true,
+        "method": "bounding-box distance bound",
+        "clearance_lower_bound_mm": 38.900000000000006,
+        "interval": [
+          -38.0,
+          44.0
+        ]
+      }
+    },
+    {
+      "a": "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder:1",
+      "b": "Guide Rail:2",
+      "ai": 0,
+      "bi": 0,
+      "result": {
+        "clear": true,
+        "method": "bounding-box distance bound",
+        "clearance_lower_bound_mm": 39.49999999999997,
+        "interval": [
+          -38.0,
+          44.0
+        ]
+      }
+    },
+    {
+      "a": "Rack Bar Spacer 4mm:1",
+      "b": "Motor Case V2:1",
+      "ai": 0,
+      "bi": 0,
+      "result": {
+        "clear": true,
+        "method": "subdivided translation interval",
+        "children": [
+          {
+            "clear": true,
+            "method": "subdivided translation interval",
+            "children": [
+              {
+                "clear": true,
+                "method": "bounding-box distance bound",
+                "clearance_lower_bound_mm": 6.2500000000000036,
+                "interval": [
+                  -38.0,
+                  -17.5
+                ]
+              },
+              {
+                "clear": true,
+                "method": "bounding-box distance bound",
+                "clearance_lower_bound_mm": 6.2500000000000036,
+                "interval": [
+                  -17.5,
+                  3.0
+                ]
+              }
+            ]
+          },
+          {
+            "clear": true,
+            "method": "subdivided translation interval",
+            "children": [
+              {
+                "clear": true,
+                "method": "bounding-box distance bound",
+                "clearance_lower_bound_mm": 6.2500000000000036,
+                "interval": [
+                  3.0,
+                  23.5
+                ]
+              },
+              {
+                "clear": true,
+                "method": "bounding-box distance bound",
+                "clearance_lower_bound_mm": 6.2500000000000036,
+                "interval": [
+                  23.5,
+                  44.0
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "a": "Rack Bar Spacer 4mm:1",
+      "b": "Empty Stand:1",
+      "ai": 0,
+      "bi": 0,
+      "result": {
+        "clear": true,
+        "method": "bounding-box distance bound",
+        "clearance_lower_bound_mm": 67.51448260714953,
+        "interval": [
+          -38.0,
+          44.0
+        ]
+      }
+    },
+    {
+      "a": "Rack Bar Spacer 4mm:1",
+      "b": "Top Plate V3:1",
+      "ai": 0,
+      "bi": 0,
+      "result": {
+        "clear": true,
+        "method": "subdivided translation interval",
+        "children": [
+          {
+            "clear": true,
+            "method": "subdivided translation interval",
+            "children": [
+              {
+                "clear": true,
+                "method": "minimum-distance translation bound",
+                "clearance_lower_bound_mm": 1.2500000000000036,
+                "interval": [
+                  -38.0,
+                  -17.5
+                ]
+              },
+              {
+                "clear": true,
+                "method": "minimum-distance translation bound",
+                "clearance_lower_bound_mm": 1.2500000000000036,
+                "interval": [
+                  -17.5,
+                  3.0
+                ]
+              }
+            ]
+          },
+          {
+            "clear": true,
+            "method": "subdivided translation interval",
+            "children": [
+              {
+                "clear": true,
+                "method": "minimum-distance translation bound",
+                "clearance_lower_bound_mm": 1.2500000000000036,
+                "interval": [
+                  3.0,
+                  23.5
+                ]
+              },
+              {
+                "clear": true,
+                "method": "minimum-distance translation bound",
+                "clearance_lower_bound_mm": 1.2500000000000036,
+                "interval": [
+                  23.5,
+                  44.0
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "a": "Rack Bar Spacer 4mm:1",
+      "b": "Empty Stand:2",
+      "ai": 0,
+      "bi": 0,
+      "result": {
+        "clear": true,
+        "method": "bounding-box distance bound",
+        "clearance_lower_bound_mm": 74.71964747287647,
+        "interval": [
+          -38.0,
+          44.0
+        ]
+      }
+    },
+    {
+      "a": "Rack Bar Spacer 4mm:1",
+      "b": "EMG30:1",
+      "ai": 0,
+      "bi": 0,
+      "result": {
+        "clear": true,
+        "method": "bounding-box distance bound",
+        "clearance_lower_bound_mm": 34.5,
+        "interval": [
+          -38.0,
+          44.0
+        ]
+      }
+    },
+    {
+      "a": "Rack Bar Spacer 4mm:1",
+      "b": "EMG30:1",
+      "ai": 0,
+      "bi": 1,
+      "result": {
+        "clear": true,
+        "method": "subdivided translation interval",
+        "children": [
+          {
+            "clear": true,
+            "method": "subdivided translation interval",
+            "children": [
+              {
+                "clear": true,
+                "method": "minimum-distance translation bound",
+                "clearance_lower_bound_mm": 3.6500000000000057,
+                "interval": [
+                  -38.0,
+                  -17.5
+                ]
+              },
+              {
+                "clear": true,
+                "method": "subdivided translation interval",
+                "children": [
+                  {
+                    "clear": true,
+                    "method": "minimum-distance translation bound",
+                    "clearance_lower_bound_mm": 4.848746788444149,
+                    "interval": [
+                      -17.5,
+                      -7.25
+                    ]
+                  },
+                  {
+                    "clear": true,
+                    "method": "minimum-distance translation bound",
+                    "clearance_lower_bound_mm": 4.848746788444149,
+                    "interval": [
+                      -7.25,
+                      3.0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "clear": true,
+            "method": "subdivided translation interval",
+            "children": [
+              {
+                "clear": true,
+                "method": "minimum-distance translation bound",
+                "clearance_lower_bound_mm": 3.13977105939426,
+                "interval": [
+                  3.0,
+                  23.5
+                ]
+              },
+              {
+                "clear": true,
+                "method": "bounding-box distance bound",
+                "clearance_lower_bound_mm": 10.644729332787197,
+                "interval": [
+                  23.5,
+                  44.0
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "a": "Rack Bar Spacer 4mm:1",
+      "b": "Guide Rail:1",
+      "ai": 0,
+      "bi": 0,
+      "result": {
+        "clear": true,
+        "method": "bounding-box distance bound",
+        "clearance_lower_bound_mm": 99.02231964940447,
+        "interval": [
+          -38.0,
+          44.0
+        ]
+      }
+    },
+    {
+      "a": "Rack Bar Spacer 4mm:1",
+      "b": "Guide Rail:2",
+      "ai": 0,
+      "bi": 0,
+      "result": {
+        "clear": true,
+        "method": "subdivided translation interval",
+        "children": [
+          {
+            "clear": true,
+            "method": "subdivided translation interval",
+            "children": [
+              {
+                "clear": true,
+                "method": "bounding-box distance bound",
+                "clearance_lower_bound_mm": 9.285624510109717,
+                "interval": [
+                  -38.0,
+                  -17.5
+                ]
+              },
+              {
+                "clear": true,
+                "method": "bounding-box distance bound",
+                "clearance_lower_bound_mm": 9.285624510109717,
+                "interval": [
+                  -17.5,
+                  3.0
+                ]
+              }
+            ]
+          },
+          {
+            "clear": true,
+            "method": "subdivided translation interval",
+            "children": [
+              {
+                "clear": true,
+                "method": "bounding-box distance bound",
+                "clearance_lower_bound_mm": 9.285624510109717,
+                "interval": [
+                  3.0,
+                  23.5
+                ]
+              },
+              {
+                "clear": true,
+                "method": "bounding-box distance bound",
+                "clearance_lower_bound_mm": 9.285624510109717,
+                "interval": [
+                  23.5,
+                  44.0
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "rotation_envelopes": [
+    {
+      "envelope": "pen",
+      "against": "Bar V3:1",
+      "frame": "carriage",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 8.978821817552312,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "pen",
+      "against": "Rack:1",
+      "frame": "carriage",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 7.34239778555029,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "pen",
+      "against": "Rack Bar Spacer 4mm:1",
+      "frame": "carriage",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 15.789815218935557,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "pen",
+      "against": "Pololu stationary housing",
+      "frame": "carriage",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 18.578821817552306,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "pen",
+      "against": "Motor Case V2:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 6.842397785550407,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "pen",
+      "against": "Empty Stand:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 23.185077455184963,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "pen",
+      "against": "Top Plate V3:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 3.74239778555042,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "pen",
+      "against": "Empty Stand:2",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 3.7423970404924134,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "pen",
+      "against": "EMG30:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 20.592397785550407,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "pen",
+      "against": "EMG30:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 19.342397785550407,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "pen",
+      "against": "Pinion:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 22.342397785550403,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "pen",
+      "against": "Guide Rail:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 40.74239778555041,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "pen",
+      "against": "Guide Rail:2",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 41.3423977855504,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "lower boss cylinder",
+      "against": "Bar V3:1",
+      "frame": "carriage",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 1.2500399993600557,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "lower boss cylinder",
+      "against": "Rack:1",
+      "frame": "carriage",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 50.735649202508384,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "lower boss cylinder",
+      "against": "Rack Bar Spacer 4mm:1",
+      "frame": "carriage",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 49.659904349485004,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "lower boss cylinder",
+      "against": "Pololu stationary housing",
+      "frame": "carriage",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 0.5300000002200811,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "lower boss cylinder",
+      "against": "Motor Case V2:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 57.53082738845323,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "lower boss cylinder",
+      "against": "Empty Stand:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 54.98167021826051,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "lower boss cylinder",
+      "against": "Top Plate V3:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 9.000000000000021,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "lower boss cylinder",
+      "against": "Empty Stand:2",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 56.688964160432675,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "lower boss cylinder",
+      "against": "EMG30:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 109.86643527483724,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "lower boss cylinder",
+      "against": "EMG30:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 62.63310706008445,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "lower boss cylinder",
+      "against": "Pinion:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 65.52683496095321,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "lower boss cylinder",
+      "against": "Guide Rail:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 81.71611897294193,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "lower boss cylinder",
+      "against": "Guide Rail:2",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 82.31607437189896,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "bearing flange cylinder",
+      "against": "Bar V3:1",
+      "frame": "carriage",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 2.8507359312880816,
+      "declared_support_contact": true
+    },
+    {
+      "envelope": "bearing flange cylinder",
+      "against": "Rack:1",
+      "frame": "carriage",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 50.46548325340786,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "bearing flange cylinder",
+      "against": "Rack Bar Spacer 4mm:1",
+      "frame": "carriage",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 49.16060414600292,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "bearing flange cylinder",
+      "against": "Pololu stationary housing",
+      "frame": "carriage",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 3.280000000220067,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "bearing flange cylinder",
+      "against": "Motor Case V2:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 58.09014546375315,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "bearing flange cylinder",
+      "against": "Empty Stand:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 55.636902871359695,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "bearing flange cylinder",
+      "against": "Top Plate V3:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 11.750000000000007,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "bearing flange cylinder",
+      "against": "Empty Stand:2",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 57.03430168639986,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "bearing flange cylinder",
+      "against": "EMG30:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 111.46816810192944,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "bearing flange cylinder",
+      "against": "EMG30:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 62.23363238635521,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "bearing flange cylinder",
+      "against": "Pinion:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 65.08705708510718,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "bearing flange cylinder",
+      "against": "Guide Rail:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 80.53735158297671,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "bearing flange cylinder",
+      "against": "Guide Rail:2",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 81.13670562698486,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "upper arm box",
+      "against": "Bar V3:1",
+      "frame": "carriage",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 0.0,
+      "declared_support_contact": true
+    },
+    {
+      "envelope": "upper arm box",
+      "against": "Rack:1",
+      "frame": "carriage",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 18.750000000000018,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "upper arm box",
+      "against": "Rack Bar Spacer 4mm:1",
+      "frame": "carriage",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 14.749999999999996,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "upper arm box",
+      "against": "Pololu stationary housing",
+      "frame": "carriage",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 3.780000000220074,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "upper arm box",
+      "against": "Motor Case V2:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 35.25,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "upper arm box",
+      "against": "Empty Stand:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 35.24999999999998,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "upper arm box",
+      "against": "Top Plate V3:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 12.250000000000014,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "upper arm box",
+      "against": "Empty Stand:2",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 35.24999999999998,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "upper arm box",
+      "against": "EMG30:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 94.44397810342383,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "upper arm box",
+      "against": "EMG30:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 20.713823886477364,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "upper arm box",
+      "against": "Pinion:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 21.607001180173064,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "upper arm box",
+      "against": "Guide Rail:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 26.542465974358908,
+      "declared_support_contact": false
+    },
+    {
+      "envelope": "upper arm box",
+      "against": "Guide Rail:2",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 27.134894508731737,
+      "declared_support_contact": false
+    }
+  ],
+  "holder_outside_envelopes_mm3": 0.0,
+  "holder_xy_radius_bound_mm": 60.48289014258496,
+  "pen_outside_radius_5_cylinder_mm3": 0.0,
+  "pen_lift_envelope_holder_intersection_mm3": 0.0,
+  "gear_nonmesh_pairs": [
+    {
+      "other": "Bar V3:1",
+      "frame": "carriage",
+      "result": {
+        "clear": true,
+        "method": "subdivided translation interval",
+        "children": [
+          {
+            "clear": true,
+            "method": "subdivided translation interval",
+            "children": [
+              {
+                "clear": true,
+                "method": "subdivided translation interval",
+                "children": [
+                  {
+                    "clear": true,
+                    "method": "bounding-box distance bound",
+                    "clearance_lower_bound_mm": 0.2749999999999915,
+                    "interval": [
+                      -38.0,
+                      -27.75
+                    ]
+                  },
+                  {
+                    "clear": true,
+                    "method": "bounding-box distance bound",
+                    "clearance_lower_bound_mm": 0.2749999999999915,
+                    "interval": [
+                      -27.75,
+                      -17.5
+                    ]
+                  }
+                ]
+              },
+              {
+                "clear": true,
+                "method": "subdivided translation interval",
+                "children": [
+                  {
+                    "clear": true,
+                    "method": "bounding-box distance bound",
+                    "clearance_lower_bound_mm": 0.2749999999999915,
+                    "interval": [
+                      -17.5,
+                      -7.25
+                    ]
+                  },
+                  {
+                    "clear": true,
+                    "method": "bounding-box distance bound",
+                    "clearance_lower_bound_mm": 0.2749999999999915,
+                    "interval": [
+                      -7.25,
+                      3.0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "clear": true,
+            "method": "subdivided translation interval",
+            "children": [
+              {
+                "clear": true,
+                "method": "subdivided translation interval",
+                "children": [
+                  {
+                    "clear": true,
+                    "method": "bounding-box distance bound",
+                    "clearance_lower_bound_mm": 0.2749999999999915,
+                    "interval": [
+                      3.0,
+                      13.25
+                    ]
+                  },
+                  {
+                    "clear": true,
+                    "method": "bounding-box distance bound",
+                    "clearance_lower_bound_mm": 0.2749999999999915,
+                    "interval": [
+                      13.25,
+                      23.5
+                    ]
+                  }
+                ]
+              },
+              {
+                "clear": true,
+                "method": "subdivided translation interval",
+                "children": [
+                  {
+                    "clear": true,
+                    "method": "bounding-box distance bound",
+                    "clearance_lower_bound_mm": 0.2749999999999915,
+                    "interval": [
+                      23.5,
+                      33.75
+                    ]
+                  },
+                  {
+                    "clear": true,
+                    "method": "bounding-box distance bound",
+                    "clearance_lower_bound_mm": 1.2952932000563058,
+                    "interval": [
+                      33.75,
+                      44.0
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "other": "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder:1",
+      "frame": "carriage",
+      "result": {
+        "clear": true,
+        "method": "bounding-box distance bound",
+        "clearance_lower_bound_mm": 20.49999999999998,
+        "interval": [
+          -38.0,
+          44.0
+        ]
+      }
+    },
+    {
+      "other": "Rack Bar Spacer 4mm:1",
+      "frame": "carriage",
+      "result": {
+        "clear": true,
+        "method": "subdivided translation interval",
+        "children": [
+          {
+            "clear": true,
+            "method": "subdivided translation interval",
+            "children": [
+              {
+                "clear": true,
+                "method": "subdivided translation interval",
+                "children": [
+                  {
+                    "clear": true,
+                    "method": "subdivided translation interval",
+                    "children": [
+                      {
+                        "clear": true,
+                        "method": "bounding-box distance bound",
+                        "clearance_lower_bound_mm": 4.4290996656020045,
+                        "interval": [
+                          -38.0,
+                          -32.875
+                        ]
+                      },
+                      {
+                        "clear": true,
+                        "method": "subdivided translation interval",
+                        "children": [
+                          {
+                            "clear": true,
+                            "method": "bounding-box distance bound",
+                            "clearance_lower_bound_mm": 2.0468864801921023,
+                            "interval": [
+                              -32.875,
+                              -30.3125
+                            ]
+                          },
+                          {
+                            "clear": true,
+                            "method": "bounding-box distance bound",
+                            "clearance_lower_bound_mm": 0.23153741190287103,
+                            "interval": [
+                              -30.3125,
+                              -27.75
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "clear": true,
+                    "method": "subdivided translation interval",
+                    "children": [
+                      {
+                        "clear": true,
+                        "method": "subdivided translation interval",
+                        "children": [
+                          {
+                            "clear": true,
+                            "method": "bounding-box distance bound",
+                            "clearance_lower_bound_mm": 0.1681033040635791,
+                            "interval": [
+                              -27.75,
+                              -25.1875
+                            ]
+                          },
+                          {
+                            "clear": true,
+                            "method": "bounding-box distance bound",
+                            "clearance_lower_bound_mm": 0.1681033040635791,
+                            "interval": [
+                              -25.1875,
+                              -22.625
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "clear": true,
+                        "method": "subdivided translation interval",
+                        "children": [
+                          {
+                            "clear": true,
+                            "method": "bounding-box distance bound",
+                            "clearance_lower_bound_mm": 0.1681033040635791,
+                            "interval": [
+                              -22.625,
+                              -20.0625
+                            ]
+                          },
+                          {
+                            "clear": true,
+                            "method": "bounding-box distance bound",
+                            "clearance_lower_bound_mm": 0.1681033040635791,
+                            "interval": [
+                              -20.0625,
+                              -17.5
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "clear": true,
+                "method": "subdivided translation interval",
+                "children": [
+                  {
+                    "clear": true,
+                    "method": "subdivided translation interval",
+                    "children": [
+                      {
+                        "clear": true,
+                        "method": "subdivided translation interval",
+                        "children": [
+                          {
+                            "clear": true,
+                            "method": "bounding-box distance bound",
+                            "clearance_lower_bound_mm": 0.1681033040635791,
+                            "interval": [
+                              -17.5,
+                              -14.9375
+                            ]
+                          },
+                          {
+                            "clear": true,
+                            "method": "bounding-box distance bound",
+                            "clearance_lower_bound_mm": 0.1681033040635791,
+                            "interval": [
+                              -14.9375,
+                              -12.375
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "clear": true,
+                        "method": "subdivided translation interval",
+                        "children": [
+                          {
+                            "clear": true,
+                            "method": "bounding-box distance bound",
+                            "clearance_lower_bound_mm": 0.1681033040635791,
+                            "interval": [
+                              -12.375,
+                              -9.8125
+                            ]
+                          },
+                          {
+                            "clear": true,
+                            "method": "bounding-box distance bound",
+                            "clearance_lower_bound_mm": 0.1681033040635791,
+                            "interval": [
+                              -9.8125,
+                              -7.25
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "clear": true,
+                    "method": "subdivided translation interval",
+                    "children": [
+                      {
+                        "clear": true,
+                        "method": "subdivided translation interval",
+                        "children": [
+                          {
+                            "clear": true,
+                            "method": "bounding-box distance bound",
+                            "clearance_lower_bound_mm": 0.1681033040635791,
+                            "interval": [
+                              -7.25,
+                              -4.6875
+                            ]
+                          },
+                          {
+                            "clear": true,
+                            "method": "bounding-box distance bound",
+                            "clearance_lower_bound_mm": 0.1681033040635791,
+                            "interval": [
+                              -4.6875,
+                              -2.125
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "clear": true,
+                        "method": "subdivided translation interval",
+                        "children": [
+                          {
+                            "clear": true,
+                            "method": "bounding-box distance bound",
+                            "clearance_lower_bound_mm": 0.1681033040635791,
+                            "interval": [
+                              -2.125,
+                              0.4375
+                            ]
+                          },
+                          {
+                            "clear": true,
+                            "method": "bounding-box distance bound",
+                            "clearance_lower_bound_mm": 0.1681033040635791,
+                            "interval": [
+                              0.4375,
+                              3.0
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "clear": true,
+            "method": "subdivided translation interval",
+            "children": [
+              {
+                "clear": true,
+                "method": "subdivided translation interval",
+                "children": [
+                  {
+                    "clear": true,
+                    "method": "subdivided translation interval",
+                    "children": [
+                      {
+                        "clear": true,
+                        "method": "subdivided translation interval",
+                        "children": [
+                          {
+                            "clear": true,
+                            "method": "bounding-box distance bound",
+                            "clearance_lower_bound_mm": 0.1681033040635791,
+                            "interval": [
+                              3.0,
+                              5.5625
+                            ]
+                          },
+                          {
+                            "clear": true,
+                            "method": "bounding-box distance bound",
+                            "clearance_lower_bound_mm": 0.1681033040635791,
+                            "interval": [
+                              5.5625,
+                              8.125
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "clear": true,
+                        "method": "subdivided translation interval",
+                        "children": [
+                          {
+                            "clear": true,
+                            "method": "bounding-box distance bound",
+                            "clearance_lower_bound_mm": 0.1681033040635791,
+                            "interval": [
+                              8.125,
+                              10.6875
+                            ]
+                          },
+                          {
+                            "clear": true,
+                            "method": "bounding-box distance bound",
+                            "clearance_lower_bound_mm": 0.1681033040635791,
+                            "interval": [
+                              10.6875,
+                              13.25
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "clear": true,
+                    "method": "subdivided translation interval",
+                    "children": [
+                      {
+                        "clear": true,
+                        "method": "subdivided translation interval",
+                        "children": [
+                          {
+                            "clear": true,
+                            "method": "bounding-box distance bound",
+                            "clearance_lower_bound_mm": 0.1681033040635791,
+                            "interval": [
+                              13.25,
+                              15.8125
+                            ]
+                          },
+                          {
+                            "clear": true,
+                            "method": "bounding-box distance bound",
+                            "clearance_lower_bound_mm": 0.9462780314908503,
+                            "interval": [
+                              15.8125,
+                              18.375
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "clear": true,
+                        "method": "bounding-box distance bound",
+                        "clearance_lower_bound_mm": 3.1593783675308016,
+                        "interval": [
+                          18.375,
+                          23.5
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "clear": true,
+                "method": "bounding-box distance bound",
+                "clearance_lower_bound_mm": 8.154930451293438,
+                "interval": [
+                  23.5,
+                  44.0
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "other": "Motor Case V2:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 9.099999999999984
+    },
+    {
+      "other": "Empty Stand:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 124.14934489768305
+    },
+    {
+      "other": "Top Plate V3:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 0.0
+    },
+    {
+      "other": "Empty Stand:2",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 124.45505119036687
+    },
+    {
+      "other": "EMG30:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 68.1
+    },
+    {
+      "other": "EMG30:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 3.999999999999986
+    },
+    {
+      "other": "Guide Rail:1",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 155.2011920057317
+    },
+    {
+      "other": "Guide Rail:2",
+      "frame": "fixed",
+      "intersection_mm3": 0.0,
+      "distance_lower_bound_mm": 7.899999999999974
+    }
+  ],
+  "emg_upper_outside_co_rotating_shaft_mm3": [
+    0.0,
+    0.0
+  ],
+  "lift_sensitivity": [
+    {
+      "h_mm": 0,
+      "holder_intersection_mm3": 0.0,
+      "initial_pose_external": [],
+      "negative_collision_example": [
+        {
+          "a": "Pen:1",
+          "b": "Top Plate V3:1",
+          "volume_mm3": 108.43701059625069
+        }
+      ],
+      "internal_example": [
+        {
+          "a": "Pen:1",
+          "b": "Bar V3:1",
+          "volume_mm3": 725.6315135639817
+        }
+      ]
+    },
+    {
+      "h_mm": 5,
+      "holder_intersection_mm3": 0.0,
+      "initial_pose_external": [],
+      "negative_collision_example": [
+        {
+          "a": "Pen:1",
+          "b": "Top Plate V3:1",
+          "volume_mm3": 108.43701059625069
+        }
+      ],
+      "internal_example": [
+        {
+          "a": "Pen:1",
+          "b": "Bar V3:1",
+          "volume_mm3": 725.6315135639817
+        }
+      ]
+    },
+    {
+      "h_mm": 10,
+      "holder_intersection_mm3": 0.0,
+      "initial_pose_external": [],
+      "negative_collision_example": [
+        {
+          "a": "Pen:1",
+          "b": "Top Plate V3:1",
+          "volume_mm3": 108.43701059625069
+        }
+      ],
+      "internal_example": [
+        {
+          "a": "Pen:1",
+          "b": "Bar V3:1",
+          "volume_mm3": 725.6315135639819
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Not physical stopping-distance or printing validation.",
+    "Does not certify continuous gear-tooth contact, friction, cables or fasteners absent from CAD.",
+    "Existing holder/Bar support contact and shaft fits are retained."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "verified": true,
+  "assembly": {
+    "name": "Assembled Robot V3 Redone",
+    "id": "urn:adsk.wipprod:dm.lineage:8x7h0e3pSD-xEBMJdair7g",
+    "version": 8,
+    "latest_version": 8,
+    "folder": "Medical Robot V3 Redone",
+    "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+    "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOjh4N2gwZTNwU0QteEVCTUpkYWlyN2c"
+  },
+  "reference": {
+    "name": "Manual Zero Guide - REFERENCE ONLY",
+    "id": "urn:adsk.wipprod:dm.lineage:ATl6uJ17TLuQkAzX-cxEgA",
+    "version": 1,
+    "latest_version": 1,
+    "folder": "Medical Robot V3 Redone",
+    "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+    "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOkFUbDZ1SjE3VEx1UWtBelgtY3hFZ0E"
+  },
+  "existing_geometry_and_poses_unchanged": true,
+  "original_files_count": 13,
+  "originals_unchanged": true,
+  "reference_only": true,
+  "no_switches": true,
+  "no_firmware_changes": true,
+  "test_travel_mm": [
+    -5,
+    5
+  ],
+  "test_angle_deg": [
+    -5,
+    5
+  ],
+  "actual_speed_unverified": true
+}

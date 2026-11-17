@@ -1,0 +1,203 @@
+{
+  "verified": true,
+  "method": "Outer ZIP CRC; 14 embedded F3D presence and directory readability; every lineage/version compared with saved v8 assembly snapshot. Proprietary nested compression was not decoded. Archive not reimported.",
+  "assembly_version": 8,
+  "embedded_documents": 14,
+  "external_references": 13,
+  "objects": [
+    {
+      "name": "Pinion",
+      "version": 2,
+      "lineage": "urn:adsk.wipprod:dm.lineage:rS3710mtT2aXR6HJ6CL6kA",
+      "entry": "c59471cd-d60d-4b90-8c11-ce55890a2376.f3d",
+      "bytes": 286897,
+      "sha256": "dff817abd37b922fd8ae617af6d4e298a24ee6b2a80f171bbab745c4978d1347",
+      "nested_entry_count": 32,
+      "nested_compression_methods": [
+        0,
+        93
+      ]
+    },
+    {
+      "name": "Manual Zero Guide - REFERENCE ONLY",
+      "version": 1,
+      "lineage": "urn:adsk.wipprod:dm.lineage:ATl6uJ17TLuQkAzX-cxEgA",
+      "entry": "ef230771-0486-4111-badb-3dc698f14982.f3d",
+      "bytes": 153688,
+      "sha256": "2c2987882291eea66b8dac1bc29509da76f94f1df92910ac4206d7096dfa0d06",
+      "nested_entry_count": 30,
+      "nested_compression_methods": [
+        0,
+        93
+      ]
+    },
+    {
+      "name": "Rack Bar Spacer 4mm",
+      "version": 1,
+      "lineage": "urn:adsk.wipprod:dm.lineage:LfX98YafRTGXvE2e51SsEA",
+      "entry": "6fb1f9fa-f983-4080-8537-3de226e00200.f3d",
+      "bytes": 82023,
+      "sha256": "677d7f21a2d4448e2cfe5595f132edad60c10ab352bc4cdaffb333746a4d8f07",
+      "nested_entry_count": 32,
+      "nested_compression_methods": [
+        0,
+        93
+      ]
+    },
+    {
+      "name": "Guide Rail",
+      "version": 1,
+      "lineage": "urn:adsk.wipprod:dm.lineage:g1uU6e5MQ4C0STUSrQRBkg",
+      "entry": "5dca3166-2ea5-437b-a0c4-318f2017747d.f3d",
+      "bytes": 94103,
+      "sha256": "63888a2ea0023616f7180816fa96ee070bf0a2b95c8280ca7963a5d6fbf37569",
+      "nested_entry_count": 33,
+      "nested_compression_methods": [
+        0,
+        93
+      ]
+    },
+    {
+      "name": "Bar V3",
+      "version": 2,
+      "lineage": "urn:adsk.wipprod:dm.lineage:_r3PjSwUQVOsT3lrfmRNCQ",
+      "entry": "4f0f71be-34a5-4a99-879a-0edf54de26c2.f3d",
+      "bytes": 264636,
+      "sha256": "baa44973fdb16ea4e5d8d58fc8194639d9e4d6c589f727b1a471e34a0d1490db",
+      "nested_entry_count": 32,
+      "nested_compression_methods": [
+        0,
+        93
+      ]
+    },
+    {
+      "name": "EMG30",
+      "version": 1,
+      "lineage": "urn:adsk.wipprod:dm.lineage:doRL91kRRay61fL7uL7uLA",
+      "entry": "aef93e2e-b6bd-40f7-aa95-e6f2900aa26e.f3d",
+      "bytes": 152891,
+      "sha256": "daf50b2df3c8377fa601e8e13f74b79a059e3ec81d14936e63a9db101e656161",
+      "nested_entry_count": 33,
+      "nested_compression_methods": [
+        0,
+        93
+      ]
+    },
+    {
+      "name": "Top Plate V3",
+      "version": 3,
+      "lineage": "urn:adsk.wipprod:dm.lineage:TDTi4rh_QNirGPZ_e-Lm0g",
+      "entry": "d93da318-a872-484f-a015-1f5822547296.f3d",
+      "bytes": 255127,
+      "sha256": "b49424010339c6d573f1ae8e06438e4c609cd769f7df189f69abcfa4de36f9f8",
+      "nested_entry_count": 32,
+      "nested_compression_methods": [
+        0,
+        93
+      ]
+    },
+    {
+      "name": "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder",
+      "version": 1,
+      "lineage": "urn:adsk.wipprod:dm.lineage:E-Dn9qEnR6mEWx5SPet8ww",
+      "entry": "7368cf7a-b4e6-4b8d-aba5-968b51b84388.f3d",
+      "bytes": 4143987,
+      "sha256": "59a32d47ab1623c79bc7ba90d8a4298078730e7f7911ab47737eb08d1f221eac",
+      "nested_entry_count": 33,
+      "nested_compression_methods": [
+        0,
+        93
+      ]
+    },
+    {
+      "name": "Empty Stand",
+      "version": 1,
+      "lineage": "urn:adsk.wipprod:dm.lineage:t_kFUD0gQTGCCVxZBYuRVg",
+      "entry": "962a7712-74b2-4c3b-aa4d-5a7fa50fa59b.f3d",
+      "bytes": 143633,
+      "sha256": "b5cffe3659042e517e1ce901a999f476344b1778d6cdde52e847f7d465cee75f",
+      "nested_entry_count": 33,
+      "nested_compression_methods": [
+        0,
+        93
+      ]
+    },
+    {
+      "name": "Rack",
+      "version": 1,
+      "lineage": "urn:adsk.wipprod:dm.lineage:8tM7kf_fT5CGQEo22PW6GA",
+      "entry": "f6230008-7348-4350-862a-bf90dadbf22b.f3d",
+      "bytes": 206104,
+      "sha256": "7886921ec37cdd3fee2c3b117375b97b18a530230cbc6ae1df40b924962585fd",
+      "nested_entry_count": 32,
+      "nested_compression_methods": [
+        0,
+        93
+      ]
+    },
+    {
+      "name": "Pen",
+      "version": 1,
+      "lineage": "urn:adsk.wipprod:dm.lineage:JOHuL1RMRuKQtmVe6H5SoQ",
+      "entry": "dfcf5f06-f8ab-4419-9f2e-a490fbef763b.f3d",
+      "bytes": 85991,
+      "sha256": "e426e489ccd6fe889caa1b64bd028b3b5fb635f37ec4035da30c64c6099a962b",
+      "nested_entry_count": 32,
+      "nested_compression_methods": [
+        0,
+        93
+      ]
+    },
+    {
+      "name": "Assembled Robot V3 Redone",
+      "version": 8,
+      "lineage": "urn:adsk.wipprod:dm.lineage:8x7h0e3pSD-xEBMJdair7g",
+      "entry": "561d5790-4dd8-4c8c-9a9f-5114cbd6197a.f3d",
+      "bytes": 401913,
+      "sha256": "923341fe459c34b27e135403488a9322ef8c2d947a3bc8cfd05e0b323c19f662",
+      "nested_entry_count": 31,
+      "nested_compression_methods": [
+        0,
+        93
+      ]
+    },
+    {
+      "name": "Motor Case V2",
+      "version": 1,
+      "lineage": "urn:adsk.wipprod:dm.lineage:cW_GEuFhS3u8cv5hgUcRLw",
+      "entry": "dbbba9fc-77ff-4c7f-9153-2b06eb76dc67.f3d",
+      "bytes": 364635,
+      "sha256": "46662038d5cec2b93a550d1c0b697f0097e04fb5824fa83a0e4de3d155cafecb",
+      "nested_entry_count": 32,
+      "nested_compression_methods": [
+        0,
+        93
+      ]
+    },
+    {
+      "name": "Pen Holder V2",
+      "version": 2,
+      "lineage": "urn:adsk.wipprod:dm.lineage:-eiZFav-SdCCMwx2cDefHg",
+      "entry": "67065c80-f07f-44b0-88c1-62a919b05d02.f3d",
+      "bytes": 211017,
+      "sha256": "916f691599d36ad80da9c101f91001606859c3794caf6eb27c26ba90cc919da6",
+      "nested_entry_count": 32,
+      "nested_compression_methods": [
+        0,
+        93
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "CAD_Models/redone/Medical-Robot-V3-Redone/2026-11-17/Assembled_Robot_V3_Redone_v8.f3z",
+      "bytes": 6722044,
+      "sha256": "ccf66c7275e07f2edbac861ebe3012f4ab19aaded791cbf8d03f4886cec8a3c0"
+    },
+    {
+      "path": "CAD_Models/redone/Medical-Robot-V3-Redone/2026-11-17/Assembled_Robot_V3_Redone_v8.step",
+      "bytes": 6991104,
+      "sha256": "2ec42e905cfd68a7ff256564c81ed24dd61efcc7fcc190b5ea7b7cfad0135f55"
+    }
+  ]
+}

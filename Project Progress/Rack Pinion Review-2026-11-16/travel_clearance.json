@@ -1,0 +1,383 @@
+{
+  "method": "Temporary 5 mm step samples over +/-65 mm; moving group translated together, pinion driven by ideal ratio. Rack -4 mm is hypothetical only; excludes new spacer/screw geometry and internal moving-group interfaces.",
+  "samples": [
+    {
+      "rack_height_change_mm": 0,
+      "carriage_travel_mm": -65,
+      "collisions": [
+        {
+          "moving": "Bar V3:1",
+          "fixed": "Top Plate V3:1",
+          "intersection_mm3": 41.19036540574775
+        }
+      ]
+    },
+    {
+      "rack_height_change_mm": 0,
+      "carriage_travel_mm": -60,
+      "collisions": [
+        {
+          "moving": "Pen:1",
+          "fixed": "Top Plate V3:1",
+          "intersection_mm3": 44.1842195851149
+        }
+      ]
+    },
+    {
+      "rack_height_change_mm": 0,
+      "carriage_travel_mm": -55,
+      "collisions": [
+        {
+          "moving": "Pen:1",
+          "fixed": "Top Plate V3:1",
+          "intersection_mm3": 279.5775931249481
+        }
+      ]
+    },
+    {
+      "rack_height_change_mm": 0,
+      "carriage_travel_mm": -50,
+      "collisions": [
+        {
+          "moving": "Pen:1",
+          "fixed": "Top Plate V3:1",
+          "intersection_mm3": 348.5148621136093
+        }
+      ]
+    },
+    {
+      "rack_height_change_mm": 0,
+      "carriage_travel_mm": -45,
+      "collisions": [
+        {
+          "moving": "Pen:1",
+          "fixed": "Top Plate V3:1",
+          "intersection_mm3": 113.12148857377615
+        }
+      ]
+    },
+    {
+      "rack_height_change_mm": 0,
+      "carriage_travel_mm": -40,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": 0,
+      "carriage_travel_mm": -35,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": 0,
+      "carriage_travel_mm": -30,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": 0,
+      "carriage_travel_mm": -25,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": 0,
+      "carriage_travel_mm": -20,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": 0,
+      "carriage_travel_mm": -15,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": 0,
+      "carriage_travel_mm": -10,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": 0,
+      "carriage_travel_mm": -5,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": 0,
+      "carriage_travel_mm": 0,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": 0,
+      "carriage_travel_mm": 5,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": 0,
+      "carriage_travel_mm": 10,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": 0,
+      "carriage_travel_mm": 15,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": 0,
+      "carriage_travel_mm": 20,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": 0,
+      "carriage_travel_mm": 25,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": 0,
+      "carriage_travel_mm": 30,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": 0,
+      "carriage_travel_mm": 35,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": 0,
+      "carriage_travel_mm": 40,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": 0,
+      "carriage_travel_mm": 45,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": 0,
+      "carriage_travel_mm": 50,
+      "collisions": [
+        {
+          "moving": "Bar V3:1",
+          "fixed": "Top Plate V3:1",
+          "intersection_mm3": 17.559634594252547
+        }
+      ]
+    },
+    {
+      "rack_height_change_mm": 0,
+      "carriage_travel_mm": 55,
+      "collisions": [
+        {
+          "moving": "Bar V3:1",
+          "fixed": "Top Plate V3:1",
+          "intersection_mm3": 150.7947866321579
+        }
+      ]
+    },
+    {
+      "rack_height_change_mm": 0,
+      "carriage_travel_mm": 60,
+      "collisions": [
+        {
+          "moving": "Bar V3:1",
+          "fixed": "Top Plate V3:1",
+          "intersection_mm3": 296.99575306633255
+        }
+      ]
+    },
+    {
+      "rack_height_change_mm": 0,
+      "carriage_travel_mm": 65,
+      "collisions": [
+        {
+          "moving": "Bar V3:1",
+          "fixed": "Top Plate V3:1",
+          "intersection_mm3": 382.2486184720804
+        }
+      ]
+    },
+    {
+      "rack_height_change_mm": -4.0,
+      "carriage_travel_mm": -65,
+      "collisions": [
+        {
+          "moving": "Bar V3:1",
+          "fixed": "Top Plate V3:1",
+          "intersection_mm3": 41.19036540574775
+        }
+      ]
+    },
+    {
+      "rack_height_change_mm": -4.0,
+      "carriage_travel_mm": -60,
+      "collisions": [
+        {
+          "moving": "Pen:1",
+          "fixed": "Top Plate V3:1",
+          "intersection_mm3": 44.1842195851149
+        }
+      ]
+    },
+    {
+      "rack_height_change_mm": -4.0,
+      "carriage_travel_mm": -55,
+      "collisions": [
+        {
+          "moving": "Pen:1",
+          "fixed": "Top Plate V3:1",
+          "intersection_mm3": 279.5775931249481
+        }
+      ]
+    },
+    {
+      "rack_height_change_mm": -4.0,
+      "carriage_travel_mm": -50,
+      "collisions": [
+        {
+          "moving": "Pen:1",
+          "fixed": "Top Plate V3:1",
+          "intersection_mm3": 348.5148621136093
+        }
+      ]
+    },
+    {
+      "rack_height_change_mm": -4.0,
+      "carriage_travel_mm": -45,
+      "collisions": [
+        {
+          "moving": "Pen:1",
+          "fixed": "Top Plate V3:1",
+          "intersection_mm3": 113.12148857377615
+        }
+      ]
+    },
+    {
+      "rack_height_change_mm": -4.0,
+      "carriage_travel_mm": -40,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": -4.0,
+      "carriage_travel_mm": -35,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": -4.0,
+      "carriage_travel_mm": -30,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": -4.0,
+      "carriage_travel_mm": -25,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": -4.0,
+      "carriage_travel_mm": -20,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": -4.0,
+      "carriage_travel_mm": -15,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": -4.0,
+      "carriage_travel_mm": -10,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": -4.0,
+      "carriage_travel_mm": -5,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": -4.0,
+      "carriage_travel_mm": 0,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": -4.0,
+      "carriage_travel_mm": 5,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": -4.0,
+      "carriage_travel_mm": 10,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": -4.0,
+      "carriage_travel_mm": 15,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": -4.0,
+      "carriage_travel_mm": 20,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": -4.0,
+      "carriage_travel_mm": 25,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": -4.0,
+      "carriage_travel_mm": 30,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": -4.0,
+      "carriage_travel_mm": 35,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": -4.0,
+      "carriage_travel_mm": 40,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": -4.0,
+      "carriage_travel_mm": 45,
+      "collisions": []
+    },
+    {
+      "rack_height_change_mm": -4.0,
+      "carriage_travel_mm": 50,
+      "collisions": [
+        {
+          "moving": "Bar V3:1",
+          "fixed": "Top Plate V3:1",
+          "intersection_mm3": 17.559634594252547
+        }
+      ]
+    },
+    {
+      "rack_height_change_mm": -4.0,
+      "carriage_travel_mm": 55,
+      "collisions": [
+        {
+          "moving": "Bar V3:1",
+          "fixed": "Top Plate V3:1",
+          "intersection_mm3": 150.7947866321579
+        }
+      ]
+    },
+    {
+      "rack_height_change_mm": -4.0,
+      "carriage_travel_mm": 60,
+      "collisions": [
+        {
+          "moving": "Bar V3:1",
+          "fixed": "Top Plate V3:1",
+          "intersection_mm3": 296.99575306633255
+        }
+      ]
+    },
+    {
+      "rack_height_change_mm": -4.0,
+      "carriage_travel_mm": 65,
+      "collisions": [
+        {
+          "moving": "Bar V3:1",
+          "fixed": "Top Plate V3:1",
+          "intersection_mm3": 382.2486184720804
+        }
+      ]
+    }
+  ]
+}

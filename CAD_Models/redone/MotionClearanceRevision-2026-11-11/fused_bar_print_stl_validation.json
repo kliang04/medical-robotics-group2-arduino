@@ -1,0 +1,107 @@
+{
+  "file": "F:\\MEng\\7MRI0060 Applied Medical Robotics (26~27 SEM1)\\CAD_Models\\redone\\MotionClearanceRevision-2026-11-11\\Redone_Bar_Rectangular_Rail_Openings_Print.stl",
+  "triangles": 3828,
+  "vertices": 1900,
+  "edges": 5742,
+  "components": 1,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "winding_mismatches": 0,
+  "degenerate_triangles": 0,
+  "duplicate_triangles": 0,
+  "min_mm": [
+    0.0,
+    0.0,
+    -20.100000381469727
+  ],
+  "max_mm": [
+    208.25,
+    30.0,
+    16.75
+  ],
+  "signed_volume_mm3": 56752.30761417703,
+  "topology_passed": true,
+  "dimensions_passed": true,
+  "channels": [
+    {
+      "side": "Left",
+      "width_mm": 8.5,
+      "height_mm": 8.5,
+      "through_y_mm": [
+        0.0,
+        30.0
+      ],
+      "walls": [
+        {
+          "axis": "X",
+          "coordinate_mm": 3.25,
+          "area_mm2": 255.0,
+          "expected_area_mm2": 255.0,
+          "triangles": 2
+        },
+        {
+          "axis": "X",
+          "coordinate_mm": 11.75,
+          "area_mm2": 255.0,
+          "expected_area_mm2": 255.0,
+          "triangles": 2
+        },
+        {
+          "axis": "Z",
+          "coordinate_mm": 1.75,
+          "area_mm2": 255.0,
+          "expected_area_mm2": 255.0,
+          "triangles": 2
+        },
+        {
+          "axis": "Z",
+          "coordinate_mm": 10.25,
+          "area_mm2": 255.0,
+          "expected_area_mm2": 255.0,
+          "triangles": 2
+        }
+      ],
+      "passed": true
+    },
+    {
+      "side": "Right",
+      "width_mm": 8.5,
+      "height_mm": 8.5,
+      "through_y_mm": [
+        5.0,
+        25.0
+      ],
+      "walls": [
+        {
+          "axis": "X",
+          "coordinate_mm": 185.25,
+          "area_mm2": 170.0,
+          "expected_area_mm2": 170.0,
+          "triangles": 2
+        },
+        {
+          "axis": "X",
+          "coordinate_mm": 193.75,
+          "area_mm2": 170.0,
+          "expected_area_mm2": 170.0,
+          "triangles": 2
+        },
+        {
+          "axis": "Z",
+          "coordinate_mm": 1.75,
+          "area_mm2": 170.0,
+          "expected_area_mm2": 170.0,
+          "triangles": 2
+        },
+        {
+          "axis": "Z",
+          "coordinate_mm": 10.25,
+          "area_mm2": 170.0,
+          "expected_area_mm2": 170.0,
+          "triangles": 2
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

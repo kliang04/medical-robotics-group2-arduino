@@ -1,0 +1,8 @@
+*.f3d binary
+*.f3z binary
+*.stl binary
+*.png binary
+*.pdf binary
+*.step -diff -text
+"Project Progress/**" -text
+CAD_Models/** -text

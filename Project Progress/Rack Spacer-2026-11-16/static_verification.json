@@ -1,0 +1,92 @@
+{
+  "baseline_collisions": [
+    {
+      "a": "Pinion:1",
+      "b": "Rack:1",
+      "volume_mm3": 4.36324849381838
+    },
+    {
+      "a": "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder:1",
+      "b": "Pen Holder V2:1",
+      "volume_mm3": 75.26817693373086
+    },
+    {
+      "a": "Bar V3:1",
+      "b": "Pen Holder V2:1",
+      "volume_mm3": 0.17012987753520667
+    }
+  ],
+  "current_collisions": [
+    {
+      "a": "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder:1",
+      "b": "Pen Holder V2:1",
+      "volume_mm3": 75.26817693373086
+    },
+    {
+      "a": "Bar V3:1",
+      "b": "Pen Holder V2:1",
+      "volume_mm3": 0.17012987753520667
+    }
+  ],
+  "new_or_increased_collisions": [],
+  "holes": {
+    "Rack Bar Spacer 4mm:1": [
+      {
+        "x_mm": -60.0,
+        "y_mm": 1.0977747946978156,
+        "r_mm": 1.7000000000000002
+      },
+      {
+        "x_mm": -60.0,
+        "y_mm": 13.097774794697816,
+        "r_mm": 1.7000000000000002
+      }
+    ],
+    "Rack:1": [
+      {
+        "x_mm": -60.0,
+        "y_mm": 13.097774794697926,
+        "r_mm": 1.6999999999999993
+      },
+      {
+        "x_mm": -60.000000000000014,
+        "y_mm": 1.0977747946979255,
+        "r_mm": 1.6999999999999993
+      }
+    ],
+    "Bar V3:1": [
+      {
+        "x_mm": -59.99999999999997,
+        "y_mm": 13.097774794697932,
+        "r_mm": 1.6999999999999993
+      },
+      {
+        "x_mm": -59.99999999999997,
+        "y_mm": 1.0977747946979288,
+        "r_mm": 1.6999999999999993
+      }
+    ]
+  },
+  "holes_aligned": true,
+  "contact_gaps": {
+    "rack_to_spacer_mm": 1.7763568394002505e-14,
+    "spacer_to_bar_mm": -1.7763568394002505e-14
+  },
+  "gear_rack_width_overlap_mm": 5.9999999999999964,
+  "pinion_motor_intersection_mm3": 0.0,
+  "spacer_intersections": [],
+  "as_built_joints": [
+    {
+      "name": "Spacer rigid to Rack",
+      "valid": true,
+      "suppressed": false,
+      "motion": 0,
+      "one": "Rack Bar Spacer 4mm:1",
+      "two": "Rack:1"
+    }
+  ],
+  "offset_expression": "-4 mm",
+  "body_count": 15,
+  "occurrence_count": 14,
+  "verified": true
+}

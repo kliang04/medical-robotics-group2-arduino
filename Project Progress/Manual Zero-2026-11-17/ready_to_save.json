@@ -1,0 +1,23 @@
+{
+  "verified": true,
+  "existing_occurrences": 14,
+  "changed_existing_occurrences": [],
+  "changed_existing_constraints": [],
+  "changed_existing_parameters": [],
+  "original_files_count": 13,
+  "originals_unchanged": true,
+  "reference_occurrences": 1,
+  "reference_solids": 0,
+  "old_external_references_unchanged": true,
+  "file": {
+    "name": "Assembled Robot V3 Redone",
+    "id": "urn:adsk.wipprod:dm.lineage:8x7h0e3pSD-xEBMJdair7g",
+    "version": 7,
+    "latest_version": 7,
+    "folder": "Medical Robot V3 Redone",
+    "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+    "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOjh4N2gwZTNwU0QteEVCTUpkYWlyN2c"
+  },
+  "timeline": 50,
+  "modified": true
+}

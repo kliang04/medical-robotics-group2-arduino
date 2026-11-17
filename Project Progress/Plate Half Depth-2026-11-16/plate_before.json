@@ -1,0 +1,3686 @@
+{
+  "file": {
+    "name": "Top Plate V3",
+    "id": "urn:adsk.wipprod:dm.lineage:TDTi4rh_QNirGPZ_e-Lm0g",
+    "version": 1,
+    "latest_version": 1,
+    "folder": "Medical Robot V3 Redone",
+    "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+    "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOlREVGk0cmhfUU5pckdQWl9lLUxtMGc"
+  },
+  "features": [
+    {
+      "name": "Extrude1",
+      "type": "adsk::fusion::ExtrudeFeature",
+      "health": 0,
+      "operation": 3,
+      "extentType": 2,
+      "isSolid": 1,
+      "extentOne": {
+        "type": "adsk::fusion::SymmetricExtentDefinition",
+        "distance": {
+          "name": "d3",
+          "expression": "5.00 mm",
+          "value": 0.5
+        },
+        "taperAngle": {
+          "name": "d4",
+          "expression": "0.0 deg",
+          "value": 0.0
+        }
+      },
+      "startExtent": {
+        "type": "adsk::fusion::ProfilePlaneStartDefinition"
+      },
+      "startFaces": [
+        {
+          "bbox": {
+            "min": [
+              -50.0,
+              -100.0,
+              74.0
+            ],
+            "max": [
+              50.0,
+              -90.0,
+              74.0
+            ]
+          },
+          "area_mm2": 1000.0,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              90.0,
+              -50.0,
+              74.0
+            ],
+            "max": [
+              100.0,
+              50.0,
+              74.0
+            ]
+          },
+          "area_mm2": 1000.0,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        }
+      ],
+      "endFaces": [
+        {
+          "bbox": {
+            "min": [
+              -100.0,
+              -100.0,
+              79.0
+            ],
+            "max": [
+              100.0,
+              100.0,
+              79.0
+            ]
+          },
+          "area_mm2": 16066.23236497505,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "sideFaces": [],
+      "profile_plane_z_mm": 76.5
+    },
+    {
+      "name": "Extrude2",
+      "type": "adsk::fusion::ExtrudeFeature",
+      "health": 0,
+      "operation": 1,
+      "extentType": 2,
+      "isSolid": 1,
+      "extentOne": {
+        "type": "adsk::fusion::SymmetricExtentDefinition",
+        "distance": {
+          "name": "d7",
+          "expression": "7.00 mm",
+          "value": 0.7000000000000001
+        },
+        "taperAngle": {
+          "name": "d8",
+          "expression": "0.0 deg",
+          "value": 0.0
+        }
+      },
+      "startExtent": {
+        "type": "adsk::fusion::ProfilePlaneStartDefinition"
+      },
+      "startFaces": [],
+      "endFaces": [],
+      "sideFaces": [
+        {
+          "bbox": {
+            "min": [
+              -50.0,
+              90.0,
+              74.0
+            ],
+            "max": [
+              50.0,
+              90.0,
+              79.0
+            ]
+          },
+          "area_mm2": 500.0,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -50.0,
+              -90.0,
+              74.0
+            ],
+            "max": [
+              50.0,
+              -90.0,
+              79.0
+            ]
+          },
+          "area_mm2": 500.0,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              90.0,
+              -50.0,
+              74.0
+            ],
+            "max": [
+              90.0,
+              50.0,
+              79.0
+            ]
+          },
+          "area_mm2": 500.0,
+          "type": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ]
+        }
+      ],
+      "profile_plane_z_mm": 76.5
+    },
+    {
+      "name": "Extrude3",
+      "type": "adsk::fusion::ExtrudeFeature",
+      "health": 0,
+      "operation": 1,
+      "extentType": 2,
+      "isSolid": 1,
+      "extentOne": {
+        "type": "adsk::fusion::SymmetricExtentDefinition",
+        "distance": {
+          "name": "d11",
+          "expression": "7.00 mm",
+          "value": 0.7000000000000001
+        },
+        "taperAngle": {
+          "name": "d12",
+          "expression": "0.0 deg",
+          "value": 0.0
+        }
+      },
+      "startExtent": {
+        "type": "adsk::fusion::ProfilePlaneStartDefinition"
+      },
+      "startFaces": [],
+      "endFaces": [],
+      "sideFaces": [],
+      "profile_plane_z_mm": 76.5
+    },
+    {
+      "name": "Extrude4",
+      "type": "adsk::fusion::ExtrudeFeature",
+      "health": 0,
+      "operation": 0,
+      "extentType": 2,
+      "isSolid": 1,
+      "extentOne": {
+        "type": "adsk::fusion::SymmetricExtentDefinition",
+        "distance": {
+          "name": "d15",
+          "expression": "18.10 mm",
+          "value": 1.8100000000000003
+        },
+        "taperAngle": {
+          "name": "d16",
+          "expression": "0.0 deg",
+          "value": 0.0
+        }
+      },
+      "startExtent": {
+        "type": "adsk::fusion::ProfilePlaneStartDefinition"
+      },
+      "startFaces": [],
+      "endFaces": [
+        {
+          "bbox": {
+            "min": [
+              -100.0,
+              -100.0,
+              97.0
+            ],
+            "max": [
+              -86.5,
+              -86.5,
+              97.0
+            ]
+          },
+          "area_mm2": 176.5244473888325,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "sideFaces": [
+        {
+          "bbox": {
+            "min": [
+              -100.0,
+              -86.49999999999999,
+              79.0
+            ],
+            "max": [
+              -86.5,
+              -86.49999999999999,
+              97.0
+            ]
+          },
+          "area_mm2": 242.9999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            1.0,
+            -0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -86.5,
+              -100.0,
+              79.0
+            ],
+            "max": [
+              -86.5,
+              -86.5,
+              97.0
+            ]
+          },
+          "area_mm2": 242.9999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "profile_plane_z_mm": 87.95
+    },
+    {
+      "name": "Extrude5",
+      "type": "adsk::fusion::ExtrudeFeature",
+      "health": 0,
+      "operation": 0,
+      "extentType": 2,
+      "isSolid": 1,
+      "extentOne": {
+        "type": "adsk::fusion::SymmetricExtentDefinition",
+        "distance": {
+          "name": "d19",
+          "expression": "18.10 mm",
+          "value": 1.8100000000000003
+        },
+        "taperAngle": {
+          "name": "d20",
+          "expression": "0.0 deg",
+          "value": 0.0
+        }
+      },
+      "startExtent": {
+        "type": "adsk::fusion::ProfilePlaneStartDefinition"
+      },
+      "startFaces": [],
+      "endFaces": [
+        {
+          "bbox": {
+            "min": [
+              -100.0,
+              86.5,
+              97.0
+            ],
+            "max": [
+              -86.5,
+              100.0,
+              97.0
+            ]
+          },
+          "area_mm2": 176.5244473888325,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "sideFaces": [
+        {
+          "bbox": {
+            "min": [
+              -86.5,
+              86.5,
+              79.0
+            ],
+            "max": [
+              -86.5,
+              100.0,
+              97.0
+            ]
+          },
+          "area_mm2": 242.9999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -100.0,
+              86.5,
+              79.0
+            ],
+            "max": [
+              -86.5,
+              86.5,
+              97.0
+            ]
+          },
+          "area_mm2": 242.9999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        }
+      ],
+      "profile_plane_z_mm": 87.95
+    },
+    {
+      "name": "Extrude6",
+      "type": "adsk::fusion::ExtrudeFeature",
+      "health": 0,
+      "operation": 0,
+      "extentType": 2,
+      "isSolid": 1,
+      "extentOne": {
+        "type": "adsk::fusion::SymmetricExtentDefinition",
+        "distance": {
+          "name": "d23",
+          "expression": "18.10 mm",
+          "value": 1.8100000000000003
+        },
+        "taperAngle": {
+          "name": "d24",
+          "expression": "0.0 deg",
+          "value": 0.0
+        }
+      },
+      "startExtent": {
+        "type": "adsk::fusion::ProfilePlaneStartDefinition"
+      },
+      "startFaces": [],
+      "endFaces": [
+        {
+          "bbox": {
+            "min": [
+              86.5,
+              -100.0,
+              97.0
+            ],
+            "max": [
+              100.0,
+              -86.5,
+              97.0
+            ]
+          },
+          "area_mm2": 176.5244473888325,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "sideFaces": [
+        {
+          "bbox": {
+            "min": [
+              86.5,
+              -86.5,
+              79.0
+            ],
+            "max": [
+              100.0,
+              -86.5,
+              97.0
+            ]
+          },
+          "area_mm2": 242.9999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            1.0,
+            -0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              86.5,
+              -100.0,
+              79.0
+            ],
+            "max": [
+              86.5,
+              -86.5,
+              97.0
+            ]
+          },
+          "area_mm2": 242.9999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "profile_plane_z_mm": 87.95
+    },
+    {
+      "name": "Extrude7",
+      "type": "adsk::fusion::ExtrudeFeature",
+      "health": 0,
+      "operation": 0,
+      "extentType": 2,
+      "isSolid": 1,
+      "extentOne": {
+        "type": "adsk::fusion::SymmetricExtentDefinition",
+        "distance": {
+          "name": "d27",
+          "expression": "18.10 mm",
+          "value": 1.8100000000000003
+        },
+        "taperAngle": {
+          "name": "d28",
+          "expression": "0.0 deg",
+          "value": 0.0
+        }
+      },
+      "startExtent": {
+        "type": "adsk::fusion::ProfilePlaneStartDefinition"
+      },
+      "startFaces": [],
+      "endFaces": [
+        {
+          "bbox": {
+            "min": [
+              86.5,
+              86.5,
+              97.0
+            ],
+            "max": [
+              100.0,
+              100.0,
+              97.0
+            ]
+          },
+          "area_mm2": 176.5244473888325,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "sideFaces": [
+        {
+          "bbox": {
+            "min": [
+              86.5,
+              86.5,
+              79.0
+            ],
+            "max": [
+              100.0,
+              86.5,
+              97.0
+            ]
+          },
+          "area_mm2": 242.9999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              86.5,
+              86.5,
+              79.0
+            ],
+            "max": [
+              86.5,
+              100.0,
+              97.0
+            ]
+          },
+          "area_mm2": 242.9999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "profile_plane_z_mm": 87.95
+    },
+    {
+      "name": "Extrude8",
+      "type": "adsk::fusion::ExtrudeFeature",
+      "health": 0,
+      "operation": 1,
+      "extentType": 2,
+      "isSolid": 1,
+      "extentOne": {
+        "type": "adsk::fusion::SymmetricExtentDefinition",
+        "distance": {
+          "name": "d31",
+          "expression": "12.50 mm",
+          "value": 1.25
+        },
+        "taperAngle": {
+          "name": "d32",
+          "expression": "0.0 deg",
+          "value": 0.0
+        }
+      },
+      "startExtent": {
+        "type": "adsk::fusion::ProfilePlaneStartDefinition"
+      },
+      "startFaces": [
+        {
+          "bbox": {
+            "min": [
+              -92.35,
+              -92.35,
+              85.0
+            ],
+            "max": [
+              -89.65,
+              -89.65,
+              85.0
+            ]
+          },
+          "area_mm2": 5.725552611167379,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "endFaces": [],
+      "sideFaces": [
+        {
+          "bbox": {
+            "min": [
+              -92.35,
+              -92.35,
+              85.0
+            ],
+            "max": [
+              -89.65,
+              -89.65,
+              97.0
+            ]
+          },
+          "area_mm2": 101.78760197630908,
+          "type": "adsk::core::Cylinder"
+        }
+      ],
+      "profile_plane_z_mm": 91.25
+    },
+    {
+      "name": "Extrude9",
+      "type": "adsk::fusion::ExtrudeFeature",
+      "health": 0,
+      "operation": 1,
+      "extentType": 2,
+      "isSolid": 1,
+      "extentOne": {
+        "type": "adsk::fusion::SymmetricExtentDefinition",
+        "distance": {
+          "name": "d35",
+          "expression": "12.50 mm",
+          "value": 1.25
+        },
+        "taperAngle": {
+          "name": "d36",
+          "expression": "0.0 deg",
+          "value": 0.0
+        }
+      },
+      "startExtent": {
+        "type": "adsk::fusion::ProfilePlaneStartDefinition"
+      },
+      "startFaces": [
+        {
+          "bbox": {
+            "min": [
+              -92.35,
+              89.65,
+              85.0
+            ],
+            "max": [
+              -89.65,
+              92.35,
+              85.0
+            ]
+          },
+          "area_mm2": 5.725552611167379,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "endFaces": [],
+      "sideFaces": [
+        {
+          "bbox": {
+            "min": [
+              -92.35,
+              89.65,
+              85.0
+            ],
+            "max": [
+              -89.65,
+              92.35,
+              97.0
+            ]
+          },
+          "area_mm2": 101.78760197630908,
+          "type": "adsk::core::Cylinder"
+        }
+      ],
+      "profile_plane_z_mm": 91.25
+    },
+    {
+      "name": "Extrude10",
+      "type": "adsk::fusion::ExtrudeFeature",
+      "health": 0,
+      "operation": 1,
+      "extentType": 2,
+      "isSolid": 1,
+      "extentOne": {
+        "type": "adsk::fusion::SymmetricExtentDefinition",
+        "distance": {
+          "name": "d39",
+          "expression": "12.50 mm",
+          "value": 1.25
+        },
+        "taperAngle": {
+          "name": "d40",
+          "expression": "0.0 deg",
+          "value": 0.0
+        }
+      },
+      "startExtent": {
+        "type": "adsk::fusion::ProfilePlaneStartDefinition"
+      },
+      "startFaces": [
+        {
+          "bbox": {
+            "min": [
+              89.65,
+              -92.35,
+              85.0
+            ],
+            "max": [
+              92.35,
+              -89.65,
+              85.0
+            ]
+          },
+          "area_mm2": 5.725552611167379,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "endFaces": [],
+      "sideFaces": [
+        {
+          "bbox": {
+            "min": [
+              89.65,
+              -92.35,
+              85.0
+            ],
+            "max": [
+              92.35,
+              -89.65,
+              97.0
+            ]
+          },
+          "area_mm2": 101.78760197630908,
+          "type": "adsk::core::Cylinder"
+        }
+      ],
+      "profile_plane_z_mm": 91.25
+    },
+    {
+      "name": "Extrude11",
+      "type": "adsk::fusion::ExtrudeFeature",
+      "health": 0,
+      "operation": 1,
+      "extentType": 2,
+      "isSolid": 1,
+      "extentOne": {
+        "type": "adsk::fusion::SymmetricExtentDefinition",
+        "distance": {
+          "name": "d43",
+          "expression": "12.50 mm",
+          "value": 1.25
+        },
+        "taperAngle": {
+          "name": "d44",
+          "expression": "0.0 deg",
+          "value": 0.0
+        }
+      },
+      "startExtent": {
+        "type": "adsk::fusion::ProfilePlaneStartDefinition"
+      },
+      "startFaces": [
+        {
+          "bbox": {
+            "min": [
+              89.65,
+              89.65,
+              85.0
+            ],
+            "max": [
+              92.35,
+              92.35,
+              85.0
+            ]
+          },
+          "area_mm2": 5.725552611167379,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "endFaces": [],
+      "sideFaces": [
+        {
+          "bbox": {
+            "min": [
+              89.65,
+              89.65,
+              85.0
+            ],
+            "max": [
+              92.35,
+              92.35,
+              97.0
+            ]
+          },
+          "area_mm2": 101.78760197630908,
+          "type": "adsk::core::Cylinder"
+        }
+      ],
+      "profile_plane_z_mm": 91.25
+    },
+    {
+      "name": "Extrude12",
+      "type": "adsk::fusion::ExtrudeFeature",
+      "health": 0,
+      "operation": 0,
+      "extentType": 2,
+      "isSolid": 1,
+      "extentOne": {
+        "type": "adsk::fusion::SymmetricExtentDefinition",
+        "distance": {
+          "name": "d47",
+          "expression": "9.55 mm",
+          "value": 0.9550000000000001
+        },
+        "taperAngle": {
+          "name": "d48",
+          "expression": "0.0 deg",
+          "value": 0.0
+        }
+      },
+      "startExtent": {
+        "type": "adsk::fusion::ProfilePlaneStartDefinition"
+      },
+      "startFaces": [
+        {
+          "bbox": {
+            "min": [
+              50.0,
+              50.0,
+              64.50000000000001
+            ],
+            "max": [
+              100.0,
+              100.0,
+              64.50000000000001
+            ]
+          },
+          "area_mm2": 475.0,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        }
+      ],
+      "endFaces": [],
+      "sideFaces": [
+        {
+          "bbox": {
+            "min": [
+              65.0,
+              50.0,
+              64.50000000000001
+            ],
+            "max": [
+              65.0,
+              65.0,
+              79.0
+            ]
+          },
+          "area_mm2": 217.4999999999999,
+          "type": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              50.0,
+              65.0,
+              64.50000000000001
+            ],
+            "max": [
+              50.0,
+              100.0,
+              79.0
+            ]
+          },
+          "area_mm2": 457.4999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              50.0,
+              65.0,
+              64.50000000000001
+            ],
+            "max": [
+              65.0,
+              65.0,
+              79.0
+            ]
+          },
+          "area_mm2": 217.4999999999999,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              65.0,
+              50.0,
+              64.50000000000001
+            ],
+            "max": [
+              100.0,
+              50.0,
+              79.0
+            ]
+          },
+          "area_mm2": 457.4999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      ],
+      "profile_plane_z_mm": 69.275
+    },
+    {
+      "name": "Extrude13",
+      "type": "adsk::fusion::ExtrudeFeature",
+      "health": 0,
+      "operation": 1,
+      "extentType": 2,
+      "isSolid": 1,
+      "extentOne": {
+        "type": "adsk::fusion::SymmetricExtentDefinition",
+        "distance": {
+          "name": "d51",
+          "expression": "10.50 mm",
+          "value": 1.05
+        },
+        "taperAngle": {
+          "name": "d52",
+          "expression": "0.0 deg",
+          "value": 0.0
+        }
+      },
+      "startExtent": {
+        "type": "adsk::fusion::ProfilePlaneStartDefinition"
+      },
+      "startFaces": [],
+      "endFaces": [
+        {
+          "bbox": {
+            "min": [
+              52.5,
+              52.5,
+              74.0
+            ],
+            "max": [
+              97.5,
+              97.5,
+              74.0
+            ]
+          },
+          "area_mm2": 1800.0,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "sideFaces": [
+        {
+          "bbox": {
+            "min": [
+              67.5,
+              52.5,
+              64.50000000000001
+            ],
+            "max": [
+              97.5,
+              52.5,
+              74.0
+            ]
+          },
+          "area_mm2": 284.9999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              97.5,
+              52.5,
+              64.50000000000001
+            ],
+            "max": [
+              97.5,
+              97.5,
+              74.0
+            ]
+          },
+          "area_mm2": 427.49999999999966,
+          "type": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              52.5,
+              67.5,
+              64.50000000000001
+            ],
+            "max": [
+              67.5,
+              67.5,
+              74.0
+            ]
+          },
+          "area_mm2": 142.4999999999999,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              52.5,
+              97.5,
+              64.50000000000001
+            ],
+            "max": [
+              97.5,
+              97.5,
+              74.0
+            ]
+          },
+          "area_mm2": 427.49999999999966,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              52.5,
+              67.5,
+              64.50000000000001
+            ],
+            "max": [
+              52.5,
+              97.5,
+              74.0
+            ]
+          },
+          "area_mm2": 284.9999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              67.5,
+              52.5,
+              64.50000000000001
+            ],
+            "max": [
+              67.5,
+              67.5,
+              74.0
+            ]
+          },
+          "area_mm2": 142.4999999999999,
+          "type": "adsk::core::Plane",
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "profile_plane_z_mm": 68.75
+    },
+    {
+      "name": "Extrude14",
+      "type": "adsk::fusion::ExtrudeFeature",
+      "health": 0,
+      "operation": 0,
+      "extentType": 2,
+      "isSolid": 1,
+      "extentOne": {
+        "type": "adsk::fusion::SymmetricExtentDefinition",
+        "distance": {
+          "name": "d55",
+          "expression": "9.55 mm",
+          "value": 0.9550000000000001
+        },
+        "taperAngle": {
+          "name": "d56",
+          "expression": "0.0 deg",
+          "value": 0.0
+        }
+      },
+      "startExtent": {
+        "type": "adsk::fusion::ProfilePlaneStartDefinition"
+      },
+      "startFaces": [
+        {
+          "bbox": {
+            "min": [
+              50.0,
+              -100.0,
+              64.50000000000001
+            ],
+            "max": [
+              100.0,
+              -50.0,
+              64.50000000000001
+            ]
+          },
+          "area_mm2": 475.0,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        }
+      ],
+      "endFaces": [],
+      "sideFaces": [
+        {
+          "bbox": {
+            "min": [
+              100.0,
+              -100.0,
+              64.50000000000001
+            ],
+            "max": [
+              100.0,
+              100.0,
+              97.0
+            ]
+          },
+          "area_mm2": 2435.999999999999,
+          "type": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              65.0,
+              -50.0,
+              64.50000000000001
+            ],
+            "max": [
+              100.0,
+              -50.0,
+              79.0
+            ]
+          },
+          "area_mm2": 457.4999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              65.0,
+              -65.0,
+              64.50000000000001
+            ],
+            "max": [
+              65.0,
+              -50.0,
+              79.0
+            ]
+          },
+          "area_mm2": 217.4999999999999,
+          "type": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              50.0,
+              -65.0,
+              64.50000000000001
+            ],
+            "max": [
+              65.0,
+              -65.0,
+              79.0
+            ]
+          },
+          "area_mm2": 217.4999999999999,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              50.0,
+              -100.0,
+              64.50000000000001
+            ],
+            "max": [
+              50.0,
+              -65.0,
+              79.0
+            ]
+          },
+          "area_mm2": 457.4999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ]
+        }
+      ],
+      "profile_plane_z_mm": 69.275
+    },
+    {
+      "name": "Extrude15",
+      "type": "adsk::fusion::ExtrudeFeature",
+      "health": 0,
+      "operation": 1,
+      "extentType": 2,
+      "isSolid": 1,
+      "extentOne": {
+        "type": "adsk::fusion::SymmetricExtentDefinition",
+        "distance": {
+          "name": "d59",
+          "expression": "10.50 mm",
+          "value": 1.05
+        },
+        "taperAngle": {
+          "name": "d60",
+          "expression": "0.0 deg",
+          "value": 0.0
+        }
+      },
+      "startExtent": {
+        "type": "adsk::fusion::ProfilePlaneStartDefinition"
+      },
+      "startFaces": [],
+      "endFaces": [
+        {
+          "bbox": {
+            "min": [
+              52.5,
+              -97.5,
+              74.0
+            ],
+            "max": [
+              97.5,
+              -52.5,
+              74.0
+            ]
+          },
+          "area_mm2": 1800.0,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "sideFaces": [
+        {
+          "bbox": {
+            "min": [
+              97.5,
+              -97.5,
+              64.50000000000001
+            ],
+            "max": [
+              97.5,
+              -52.5,
+              74.0
+            ]
+          },
+          "area_mm2": 427.49999999999966,
+          "type": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              67.5,
+              -52.5,
+              64.50000000000001
+            ],
+            "max": [
+              97.5,
+              -52.5,
+              74.0
+            ]
+          },
+          "area_mm2": 284.9999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            1.0,
+            -0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              52.5,
+              -97.5,
+              64.50000000000001
+            ],
+            "max": [
+              97.5,
+              -97.5,
+              74.0
+            ]
+          },
+          "area_mm2": 427.49999999999966,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              52.5,
+              -97.5,
+              64.50000000000001
+            ],
+            "max": [
+              52.5,
+              -67.5,
+              74.0
+            ]
+          },
+          "area_mm2": 284.9999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              67.5,
+              -67.5,
+              64.50000000000001
+            ],
+            "max": [
+              67.5,
+              -52.5,
+              74.0
+            ]
+          },
+          "area_mm2": 142.4999999999999,
+          "type": "adsk::core::Plane",
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              52.5,
+              -67.5,
+              64.50000000000001
+            ],
+            "max": [
+              67.5,
+              -67.5,
+              74.0
+            ]
+          },
+          "area_mm2": 142.4999999999999,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            1.0,
+            -0.0
+          ]
+        }
+      ],
+      "profile_plane_z_mm": 68.75
+    },
+    {
+      "name": "Extrude16",
+      "type": "adsk::fusion::ExtrudeFeature",
+      "health": 0,
+      "operation": 0,
+      "extentType": 2,
+      "isSolid": 1,
+      "extentOne": {
+        "type": "adsk::fusion::SymmetricExtentDefinition",
+        "distance": {
+          "name": "d63",
+          "expression": "9.55 mm",
+          "value": 0.9550000000000001
+        },
+        "taperAngle": {
+          "name": "d64",
+          "expression": "0.0 deg",
+          "value": 0.0
+        }
+      },
+      "startExtent": {
+        "type": "adsk::fusion::ProfilePlaneStartDefinition"
+      },
+      "startFaces": [
+        {
+          "bbox": {
+            "min": [
+              -100.0,
+              -100.0,
+              64.50000000000001
+            ],
+            "max": [
+              -50.0,
+              100.0,
+              64.50000000000001
+            ]
+          },
+          "area_mm2": 1187.5,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        }
+      ],
+      "endFaces": [],
+      "sideFaces": [
+        {
+          "bbox": {
+            "min": [
+              -50.0,
+              -100.0,
+              64.50000000000001
+            ],
+            "max": [
+              -50.0,
+              90.0,
+              79.0
+            ]
+          },
+          "area_mm2": 2609.9999999999986,
+          "type": "adsk::core::Plane",
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -50.0,
+              95.0,
+              64.50000000000001
+            ],
+            "max": [
+              -50.0,
+              100.0,
+              74.0
+            ]
+          },
+          "area_mm2": 47.499999999999964,
+          "type": "adsk::core::Plane",
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -100.0,
+              -100.0,
+              64.50000000000001
+            ],
+            "max": [
+              -100.0,
+              100.0,
+              97.0
+            ]
+          },
+          "area_mm2": 3385.9999999999986,
+          "type": "adsk::core::Plane",
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -100.0,
+              -100.0,
+              64.50000000000001
+            ],
+            "max": [
+              100.0,
+              -100.0,
+              97.0
+            ]
+          },
+          "area_mm2": 2435.999999999999,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -100.0,
+              100.0,
+              64.50000000000001
+            ],
+            "max": [
+              100.0,
+              100.0,
+              97.0
+            ]
+          },
+          "area_mm2": 2435.999999999999,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            1.0,
+            -0.0
+          ]
+        }
+      ],
+      "profile_plane_z_mm": 69.275
+    },
+    {
+      "name": "Extrude17",
+      "type": "adsk::fusion::ExtrudeFeature",
+      "health": 0,
+      "operation": 1,
+      "extentType": 2,
+      "isSolid": 1,
+      "extentOne": {
+        "type": "adsk::fusion::SymmetricExtentDefinition",
+        "distance": {
+          "name": "d67",
+          "expression": "10.50 mm",
+          "value": 1.05
+        },
+        "taperAngle": {
+          "name": "d68",
+          "expression": "0.0 deg",
+          "value": 0.0
+        }
+      },
+      "startExtent": {
+        "type": "adsk::fusion::ProfilePlaneStartDefinition"
+      },
+      "startFaces": [
+        {
+          "bbox": {
+            "min": [
+              -97.5,
+              -97.5,
+              74.0
+            ],
+            "max": [
+              50.0,
+              100.0,
+              74.0
+            ]
+          },
+          "area_mm2": 9057.732364975052,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        }
+      ],
+      "endFaces": [],
+      "sideFaces": [
+        {
+          "bbox": {
+            "min": [
+              -52.5,
+              -97.5,
+              64.50000000000001
+            ],
+            "max": [
+              -52.5,
+              80.0,
+              74.0
+            ]
+          },
+          "area_mm2": 1686.2499999999986,
+          "type": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -52.5,
+              95.0,
+              64.50000000000001
+            ],
+            "max": [
+              -52.5,
+              97.5,
+              74.0
+            ]
+          },
+          "area_mm2": 23.749999999999982,
+          "type": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -97.5,
+              -97.5,
+              64.50000000000001
+            ],
+            "max": [
+              -52.5,
+              -97.5,
+              74.0
+            ]
+          },
+          "area_mm2": 427.49999999999966,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -97.5,
+              97.5,
+              64.50000000000001
+            ],
+            "max": [
+              -52.5,
+              97.5,
+              74.0
+            ]
+          },
+          "area_mm2": 427.49999999999966,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            1.0,
+            -0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -97.5,
+              -97.5,
+              64.50000000000001
+            ],
+            "max": [
+              -97.5,
+              97.5,
+              74.0
+            ]
+          },
+          "area_mm2": 1852.4999999999984,
+          "type": "adsk::core::Plane",
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "profile_plane_z_mm": 68.75
+    },
+    {
+      "name": "Extrude18",
+      "type": "adsk::fusion::ExtrudeFeature",
+      "health": 0,
+      "operation": 1,
+      "extentType": 2,
+      "isSolid": 1,
+      "extentOne": {
+        "type": "adsk::fusion::SymmetricExtentDefinition",
+        "distance": {
+          "name": "d71",
+          "expression": "10.50 mm",
+          "value": 1.05
+        },
+        "taperAngle": {
+          "name": "d72",
+          "expression": "0.0 deg",
+          "value": 0.0
+        }
+      },
+      "startExtent": {
+        "type": "adsk::fusion::ProfilePlaneStartDefinition"
+      },
+      "startFaces": [],
+      "endFaces": [],
+      "sideFaces": [
+        {
+          "bbox": {
+            "min": [
+              -52.5,
+              95.0,
+              64.50000000000001
+            ],
+            "max": [
+              -50.0,
+              95.0,
+              74.0
+            ]
+          },
+          "area_mm2": 23.749999999999982,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            1.0,
+            -0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -52.5,
+              80.0,
+              64.50000000000001
+            ],
+            "max": [
+              -50.0,
+              80.0,
+              74.0
+            ]
+          },
+          "area_mm2": 23.749999999999982,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        }
+      ],
+      "profile_plane_z_mm": 68.75
+    },
+    {
+      "name": "Extrude19",
+      "type": "adsk::fusion::ExtrudeFeature",
+      "health": 0,
+      "operation": 1,
+      "extentType": 0,
+      "isSolid": 1,
+      "extentOne": {
+        "type": "adsk::fusion::DistanceExtentDefinition",
+        "distance": {
+          "name": "d73",
+          "expression": "-80.00 mm",
+          "value": -8.0
+        }
+      },
+      "startExtent": {
+        "type": "adsk::fusion::ProfilePlaneStartDefinition"
+      },
+      "startFaces": [],
+      "endFaces": [],
+      "sideFaces": [
+        {
+          "bbox": {
+            "min": [
+              -95.5,
+              -20.5,
+              74.0
+            ],
+            "max": [
+              -64.5,
+              10.499999999999998,
+              79.0
+            ]
+          },
+          "area_mm2": 486.9468613064179,
+          "type": "adsk::core::Cylinder"
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "d1",
+      "expression": "76.50 mm",
+      "value": 7.65
+    },
+    {
+      "name": "d2",
+      "expression": "0.00 mm",
+      "value": 0.0
+    },
+    {
+      "name": "d3",
+      "expression": "5.00 mm",
+      "value": 0.5
+    },
+    {
+      "name": "d4",
+      "expression": "0.0 deg",
+      "value": 0.0
+    },
+    {
+      "name": "d5",
+      "expression": "76.50 mm",
+      "value": 7.65
+    },
+    {
+      "name": "d6",
+      "expression": "0.00 mm",
+      "value": 0.0
+    },
+    {
+      "name": "d7",
+      "expression": "7.00 mm",
+      "value": 0.7000000000000001
+    },
+    {
+      "name": "d8",
+      "expression": "0.0 deg",
+      "value": 0.0
+    },
+    {
+      "name": "d9",
+      "expression": "76.50 mm",
+      "value": 7.65
+    },
+    {
+      "name": "d10",
+      "expression": "0.00 mm",
+      "value": 0.0
+    },
+    {
+      "name": "d11",
+      "expression": "7.00 mm",
+      "value": 0.7000000000000001
+    },
+    {
+      "name": "d12",
+      "expression": "0.0 deg",
+      "value": 0.0
+    },
+    {
+      "name": "d13",
+      "expression": "87.95 mm",
+      "value": 8.795
+    },
+    {
+      "name": "d14",
+      "expression": "0.00 mm",
+      "value": 0.0
+    },
+    {
+      "name": "d15",
+      "expression": "18.10 mm",
+      "value": 1.8100000000000003
+    },
+    {
+      "name": "d16",
+      "expression": "0.0 deg",
+      "value": 0.0
+    },
+    {
+      "name": "d17",
+      "expression": "87.95 mm",
+      "value": 8.795
+    },
+    {
+      "name": "d18",
+      "expression": "0.00 mm",
+      "value": 0.0
+    },
+    {
+      "name": "d19",
+      "expression": "18.10 mm",
+      "value": 1.8100000000000003
+    },
+    {
+      "name": "d20",
+      "expression": "0.0 deg",
+      "value": 0.0
+    },
+    {
+      "name": "d21",
+      "expression": "87.95 mm",
+      "value": 8.795
+    },
+    {
+      "name": "d22",
+      "expression": "0.00 mm",
+      "value": 0.0
+    },
+    {
+      "name": "d23",
+      "expression": "18.10 mm",
+      "value": 1.8100000000000003
+    },
+    {
+      "name": "d24",
+      "expression": "0.0 deg",
+      "value": 0.0
+    },
+    {
+      "name": "d25",
+      "expression": "87.95 mm",
+      "value": 8.795
+    },
+    {
+      "name": "d26",
+      "expression": "0.00 mm",
+      "value": 0.0
+    },
+    {
+      "name": "d27",
+      "expression": "18.10 mm",
+      "value": 1.8100000000000003
+    },
+    {
+      "name": "d28",
+      "expression": "0.0 deg",
+      "value": 0.0
+    },
+    {
+      "name": "d29",
+      "expression": "91.25 mm",
+      "value": 9.125
+    },
+    {
+      "name": "d30",
+      "expression": "0.00 mm",
+      "value": 0.0
+    },
+    {
+      "name": "d31",
+      "expression": "12.50 mm",
+      "value": 1.25
+    },
+    {
+      "name": "d32",
+      "expression": "0.0 deg",
+      "value": 0.0
+    },
+    {
+      "name": "d33",
+      "expression": "91.25 mm",
+      "value": 9.125
+    },
+    {
+      "name": "d34",
+      "expression": "0.00 mm",
+      "value": 0.0
+    },
+    {
+      "name": "d35",
+      "expression": "12.50 mm",
+      "value": 1.25
+    },
+    {
+      "name": "d36",
+      "expression": "0.0 deg",
+      "value": 0.0
+    },
+    {
+      "name": "d37",
+      "expression": "91.25 mm",
+      "value": 9.125
+    },
+    {
+      "name": "d38",
+      "expression": "0.00 mm",
+      "value": 0.0
+    },
+    {
+      "name": "d39",
+      "expression": "12.50 mm",
+      "value": 1.25
+    },
+    {
+      "name": "d40",
+      "expression": "0.0 deg",
+      "value": 0.0
+    },
+    {
+      "name": "d41",
+      "expression": "91.25 mm",
+      "value": 9.125
+    },
+    {
+      "name": "d42",
+      "expression": "0.00 mm",
+      "value": 0.0
+    },
+    {
+      "name": "d43",
+      "expression": "12.50 mm",
+      "value": 1.25
+    },
+    {
+      "name": "d44",
+      "expression": "0.0 deg",
+      "value": 0.0
+    },
+    {
+      "name": "d45",
+      "expression": "69.275 mm",
+      "value": 6.927500000000001
+    },
+    {
+      "name": "d46",
+      "expression": "0.00 mm",
+      "value": 0.0
+    },
+    {
+      "name": "d47",
+      "expression": "9.55 mm",
+      "value": 0.9550000000000001
+    },
+    {
+      "name": "d48",
+      "expression": "0.0 deg",
+      "value": 0.0
+    },
+    {
+      "name": "d49",
+      "expression": "68.75 mm",
+      "value": 6.875
+    },
+    {
+      "name": "d50",
+      "expression": "0.00 mm",
+      "value": 0.0
+    },
+    {
+      "name": "d51",
+      "expression": "10.50 mm",
+      "value": 1.05
+    },
+    {
+      "name": "d52",
+      "expression": "0.0 deg",
+      "value": 0.0
+    },
+    {
+      "name": "d53",
+      "expression": "69.275 mm",
+      "value": 6.927500000000001
+    },
+    {
+      "name": "d54",
+      "expression": "0.00 mm",
+      "value": 0.0
+    },
+    {
+      "name": "d55",
+      "expression": "9.55 mm",
+      "value": 0.9550000000000001
+    },
+    {
+      "name": "d56",
+      "expression": "0.0 deg",
+      "value": 0.0
+    },
+    {
+      "name": "d57",
+      "expression": "68.75 mm",
+      "value": 6.875
+    },
+    {
+      "name": "d58",
+      "expression": "0.00 mm",
+      "value": 0.0
+    },
+    {
+      "name": "d59",
+      "expression": "10.50 mm",
+      "value": 1.05
+    },
+    {
+      "name": "d60",
+      "expression": "0.0 deg",
+      "value": 0.0
+    },
+    {
+      "name": "d61",
+      "expression": "69.275 mm",
+      "value": 6.927500000000001
+    },
+    {
+      "name": "d62",
+      "expression": "0.00 mm",
+      "value": 0.0
+    },
+    {
+      "name": "d63",
+      "expression": "9.55 mm",
+      "value": 0.9550000000000001
+    },
+    {
+      "name": "d64",
+      "expression": "0.0 deg",
+      "value": 0.0
+    },
+    {
+      "name": "d65",
+      "expression": "68.75 mm",
+      "value": 6.875
+    },
+    {
+      "name": "d66",
+      "expression": "0.00 mm",
+      "value": 0.0
+    },
+    {
+      "name": "d67",
+      "expression": "10.50 mm",
+      "value": 1.05
+    },
+    {
+      "name": "d68",
+      "expression": "0.0 deg",
+      "value": 0.0
+    },
+    {
+      "name": "d69",
+      "expression": "68.75 mm",
+      "value": 6.875
+    },
+    {
+      "name": "d70",
+      "expression": "0.00 mm",
+      "value": 0.0
+    },
+    {
+      "name": "d71",
+      "expression": "10.50 mm",
+      "value": 1.05
+    },
+    {
+      "name": "d72",
+      "expression": "0.0 deg",
+      "value": 0.0
+    },
+    {
+      "name": "d73",
+      "expression": "-80.00 mm",
+      "value": -8.0
+    },
+    {
+      "name": "d74",
+      "expression": "0.0 deg",
+      "value": 0.0
+    }
+  ],
+  "bodies": [
+    {
+      "name": "Top plate",
+      "volume_mm3": 117129.58529953896,
+      "bbox": {
+        "min": [
+          -100.0,
+          -100.0,
+          64.50000000000001
+        ],
+        "max": [
+          100.0,
+          100.0,
+          97.0
+        ]
+      },
+      "faces": [
+        {
+          "bbox": {
+            "min": [
+              -52.5,
+              95.0,
+              64.50000000000001
+            ],
+            "max": [
+              -50.0,
+              95.0,
+              74.0
+            ]
+          },
+          "area_mm2": 23.749999999999982,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            1.0,
+            -0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -52.5,
+              80.0,
+              64.50000000000001
+            ],
+            "max": [
+              -50.0,
+              80.0,
+              74.0
+            ]
+          },
+          "area_mm2": 23.749999999999982,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -50.0,
+              -100.0,
+              64.50000000000001
+            ],
+            "max": [
+              -50.0,
+              90.0,
+              79.0
+            ]
+          },
+          "area_mm2": 2609.9999999999986,
+          "type": "adsk::core::Plane",
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -50.0,
+              95.0,
+              64.50000000000001
+            ],
+            "max": [
+              -50.0,
+              100.0,
+              74.0
+            ]
+          },
+          "area_mm2": 47.499999999999964,
+          "type": "adsk::core::Plane",
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -100.0,
+              -100.0,
+              64.50000000000001
+            ],
+            "max": [
+              -50.0,
+              100.0,
+              64.50000000000001
+            ]
+          },
+          "area_mm2": 1187.5,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -52.5,
+              -97.5,
+              64.50000000000001
+            ],
+            "max": [
+              -52.5,
+              80.0,
+              74.0
+            ]
+          },
+          "area_mm2": 1686.2499999999986,
+          "type": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -52.5,
+              95.0,
+              64.50000000000001
+            ],
+            "max": [
+              -52.5,
+              97.5,
+              74.0
+            ]
+          },
+          "area_mm2": 23.749999999999982,
+          "type": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -97.5,
+              -97.5,
+              64.50000000000001
+            ],
+            "max": [
+              -52.5,
+              -97.5,
+              74.0
+            ]
+          },
+          "area_mm2": 427.49999999999966,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -97.5,
+              97.5,
+              64.50000000000001
+            ],
+            "max": [
+              -52.5,
+              97.5,
+              74.0
+            ]
+          },
+          "area_mm2": 427.49999999999966,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            1.0,
+            -0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -97.5,
+              -97.5,
+              64.50000000000001
+            ],
+            "max": [
+              -97.5,
+              97.5,
+              74.0
+            ]
+          },
+          "area_mm2": 1852.4999999999984,
+          "type": "adsk::core::Plane",
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -100.0,
+              -100.0,
+              64.50000000000001
+            ],
+            "max": [
+              -100.0,
+              100.0,
+              97.0
+            ]
+          },
+          "area_mm2": 3385.9999999999986,
+          "type": "adsk::core::Plane",
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -100.0,
+              -100.0,
+              64.50000000000001
+            ],
+            "max": [
+              100.0,
+              -100.0,
+              97.0
+            ]
+          },
+          "area_mm2": 2435.999999999999,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -50.0,
+              -100.0,
+              74.0
+            ],
+            "max": [
+              50.0,
+              -90.0,
+              74.0
+            ]
+          },
+          "area_mm2": 1000.0,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              97.5,
+              -97.5,
+              64.50000000000001
+            ],
+            "max": [
+              97.5,
+              -52.5,
+              74.0
+            ]
+          },
+          "area_mm2": 427.49999999999966,
+          "type": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              67.5,
+              -52.5,
+              64.50000000000001
+            ],
+            "max": [
+              97.5,
+              -52.5,
+              74.0
+            ]
+          },
+          "area_mm2": 284.9999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            1.0,
+            -0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              67.5,
+              -67.5,
+              64.50000000000001
+            ],
+            "max": [
+              67.5,
+              -52.5,
+              74.0
+            ]
+          },
+          "area_mm2": 142.4999999999999,
+          "type": "adsk::core::Plane",
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              52.5,
+              -67.5,
+              64.50000000000001
+            ],
+            "max": [
+              67.5,
+              -67.5,
+              74.0
+            ]
+          },
+          "area_mm2": 142.4999999999999,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            1.0,
+            -0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              52.5,
+              -97.5,
+              64.50000000000001
+            ],
+            "max": [
+              97.5,
+              -97.5,
+              74.0
+            ]
+          },
+          "area_mm2": 427.49999999999966,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              52.5,
+              -97.5,
+              64.50000000000001
+            ],
+            "max": [
+              52.5,
+              -67.5,
+              74.0
+            ]
+          },
+          "area_mm2": 284.9999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              52.5,
+              -97.5,
+              74.0
+            ],
+            "max": [
+              97.5,
+              -52.5,
+              74.0
+            ]
+          },
+          "area_mm2": 1800.0,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              50.0,
+              -100.0,
+              64.50000000000001
+            ],
+            "max": [
+              100.0,
+              -50.0,
+              64.50000000000001
+            ]
+          },
+          "area_mm2": 475.0,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              65.0,
+              -50.0,
+              64.50000000000001
+            ],
+            "max": [
+              100.0,
+              -50.0,
+              79.0
+            ]
+          },
+          "area_mm2": 457.4999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              65.0,
+              -65.0,
+              64.50000000000001
+            ],
+            "max": [
+              65.0,
+              -50.0,
+              79.0
+            ]
+          },
+          "area_mm2": 217.4999999999999,
+          "type": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              50.0,
+              -65.0,
+              64.50000000000001
+            ],
+            "max": [
+              65.0,
+              -65.0,
+              79.0
+            ]
+          },
+          "area_mm2": 217.4999999999999,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -97.5,
+              -97.5,
+              74.0
+            ],
+            "max": [
+              50.0,
+              100.0,
+              74.0
+            ]
+          },
+          "area_mm2": 9057.732364975052,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              50.0,
+              -100.0,
+              64.50000000000001
+            ],
+            "max": [
+              50.0,
+              -65.0,
+              79.0
+            ]
+          },
+          "area_mm2": 457.4999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              67.5,
+              52.5,
+              64.50000000000001
+            ],
+            "max": [
+              97.5,
+              52.5,
+              74.0
+            ]
+          },
+          "area_mm2": 284.9999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              97.5,
+              52.5,
+              64.50000000000001
+            ],
+            "max": [
+              97.5,
+              97.5,
+              74.0
+            ]
+          },
+          "area_mm2": 427.49999999999966,
+          "type": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              52.5,
+              97.5,
+              64.50000000000001
+            ],
+            "max": [
+              97.5,
+              97.5,
+              74.0
+            ]
+          },
+          "area_mm2": 427.49999999999966,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              52.5,
+              67.5,
+              64.50000000000001
+            ],
+            "max": [
+              52.5,
+              97.5,
+              74.0
+            ]
+          },
+          "area_mm2": 284.9999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              67.5,
+              52.5,
+              64.50000000000001
+            ],
+            "max": [
+              67.5,
+              67.5,
+              74.0
+            ]
+          },
+          "area_mm2": 142.4999999999999,
+          "type": "adsk::core::Plane",
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              52.5,
+              67.5,
+              64.50000000000001
+            ],
+            "max": [
+              67.5,
+              67.5,
+              74.0
+            ]
+          },
+          "area_mm2": 142.4999999999999,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              52.5,
+              52.5,
+              74.0
+            ],
+            "max": [
+              97.5,
+              97.5,
+              74.0
+            ]
+          },
+          "area_mm2": 1800.0,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              50.0,
+              50.0,
+              64.50000000000001
+            ],
+            "max": [
+              100.0,
+              100.0,
+              64.50000000000001
+            ]
+          },
+          "area_mm2": 475.0,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -100.0,
+              100.0,
+              64.50000000000001
+            ],
+            "max": [
+              100.0,
+              100.0,
+              97.0
+            ]
+          },
+          "area_mm2": 2435.999999999999,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            1.0,
+            -0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              50.0,
+              65.0,
+              64.50000000000001
+            ],
+            "max": [
+              50.0,
+              100.0,
+              79.0
+            ]
+          },
+          "area_mm2": 457.4999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              50.0,
+              65.0,
+              64.50000000000001
+            ],
+            "max": [
+              65.0,
+              65.0,
+              79.0
+            ]
+          },
+          "area_mm2": 217.4999999999999,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              89.65,
+              89.65,
+              85.0
+            ],
+            "max": [
+              92.35,
+              92.35,
+              85.0
+            ]
+          },
+          "area_mm2": 5.725552611167379,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              89.65,
+              89.65,
+              85.0
+            ],
+            "max": [
+              92.35,
+              92.35,
+              97.0
+            ]
+          },
+          "area_mm2": 101.78760197630908,
+          "type": "adsk::core::Cylinder"
+        },
+        {
+          "bbox": {
+            "min": [
+              89.65,
+              -92.35,
+              85.0
+            ],
+            "max": [
+              92.35,
+              -89.65,
+              85.0
+            ]
+          },
+          "area_mm2": 5.725552611167379,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              89.65,
+              -92.35,
+              85.0
+            ],
+            "max": [
+              92.35,
+              -89.65,
+              97.0
+            ]
+          },
+          "area_mm2": 101.78760197630908,
+          "type": "adsk::core::Cylinder"
+        },
+        {
+          "bbox": {
+            "min": [
+              -92.35,
+              89.65,
+              85.0
+            ],
+            "max": [
+              -89.65,
+              92.35,
+              85.0
+            ]
+          },
+          "area_mm2": 5.725552611167379,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -92.35,
+              89.65,
+              85.0
+            ],
+            "max": [
+              -89.65,
+              92.35,
+              97.0
+            ]
+          },
+          "area_mm2": 101.78760197630908,
+          "type": "adsk::core::Cylinder"
+        },
+        {
+          "bbox": {
+            "min": [
+              -92.35,
+              -92.35,
+              85.0
+            ],
+            "max": [
+              -89.65,
+              -89.65,
+              85.0
+            ]
+          },
+          "area_mm2": 5.725552611167379,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -92.35,
+              -92.35,
+              85.0
+            ],
+            "max": [
+              -89.65,
+              -89.65,
+              97.0
+            ]
+          },
+          "area_mm2": 101.78760197630908,
+          "type": "adsk::core::Cylinder"
+        },
+        {
+          "bbox": {
+            "min": [
+              86.5,
+              86.5,
+              79.0
+            ],
+            "max": [
+              100.0,
+              86.5,
+              97.0
+            ]
+          },
+          "area_mm2": 242.9999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              86.5,
+              86.5,
+              79.0
+            ],
+            "max": [
+              86.5,
+              100.0,
+              97.0
+            ]
+          },
+          "area_mm2": 242.9999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              86.5,
+              86.5,
+              97.0
+            ],
+            "max": [
+              100.0,
+              100.0,
+              97.0
+            ]
+          },
+          "area_mm2": 176.5244473888325,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              100.0,
+              -100.0,
+              64.50000000000001
+            ],
+            "max": [
+              100.0,
+              100.0,
+              97.0
+            ]
+          },
+          "area_mm2": 2435.999999999999,
+          "type": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -100.0,
+              -100.0,
+              79.0
+            ],
+            "max": [
+              100.0,
+              100.0,
+              79.0
+            ]
+          },
+          "area_mm2": 16066.23236497505,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              86.5,
+              -86.5,
+              79.0
+            ],
+            "max": [
+              100.0,
+              -86.5,
+              97.0
+            ]
+          },
+          "area_mm2": 242.9999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            1.0,
+            -0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              86.5,
+              -100.0,
+              79.0
+            ],
+            "max": [
+              86.5,
+              -86.5,
+              97.0
+            ]
+          },
+          "area_mm2": 242.9999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              86.5,
+              -100.0,
+              97.0
+            ],
+            "max": [
+              100.0,
+              -86.5,
+              97.0
+            ]
+          },
+          "area_mm2": 176.5244473888325,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -100.0,
+              86.5,
+              79.0
+            ],
+            "max": [
+              -86.5,
+              86.5,
+              97.0
+            ]
+          },
+          "area_mm2": 242.9999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -86.5,
+              86.5,
+              79.0
+            ],
+            "max": [
+              -86.5,
+              100.0,
+              97.0
+            ]
+          },
+          "area_mm2": 242.9999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -100.0,
+              86.5,
+              97.0
+            ],
+            "max": [
+              -86.5,
+              100.0,
+              97.0
+            ]
+          },
+          "area_mm2": 176.5244473888325,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -100.0,
+              -86.49999999999999,
+              79.0
+            ],
+            "max": [
+              -86.5,
+              -86.49999999999999,
+              97.0
+            ]
+          },
+          "area_mm2": 242.9999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            1.0,
+            -0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -86.5,
+              -100.0,
+              79.0
+            ],
+            "max": [
+              -86.5,
+              -86.5,
+              97.0
+            ]
+          },
+          "area_mm2": 242.9999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -100.0,
+              -100.0,
+              97.0
+            ],
+            "max": [
+              -86.5,
+              -86.5,
+              97.0
+            ]
+          },
+          "area_mm2": 176.5244473888325,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -95.5,
+              -20.5,
+              74.0
+            ],
+            "max": [
+              -64.5,
+              10.499999999999998,
+              79.0
+            ]
+          },
+          "area_mm2": 486.9468613064179,
+          "type": "adsk::core::Cylinder"
+        },
+        {
+          "bbox": {
+            "min": [
+              65.0,
+              50.0,
+              64.50000000000001
+            ],
+            "max": [
+              65.0,
+              65.0,
+              79.0
+            ]
+          },
+          "area_mm2": 217.4999999999999,
+          "type": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -50.0,
+              90.0,
+              74.0
+            ],
+            "max": [
+              50.0,
+              90.0,
+              79.0
+            ]
+          },
+          "area_mm2": 500.0,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              -50.0,
+              -90.0,
+              74.0
+            ],
+            "max": [
+              50.0,
+              -90.0,
+              79.0
+            ]
+          },
+          "area_mm2": 500.0,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              65.0,
+              50.0,
+              64.50000000000001
+            ],
+            "max": [
+              100.0,
+              50.0,
+              79.0
+            ]
+          },
+          "area_mm2": 457.4999999999998,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              90.0,
+              -50.0,
+              74.0
+            ],
+            "max": [
+              90.0,
+              50.0,
+              79.0
+            ]
+          },
+          "area_mm2": 500.0,
+          "type": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ]
+        },
+        {
+          "bbox": {
+            "min": [
+              90.0,
+              -50.0,
+              74.0
+            ],
+            "max": [
+              100.0,
+              50.0,
+              74.0
+            ]
+          },
+          "area_mm2": 1000.0,
+          "type": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        }
+      ]
+    }
+  ]
+}

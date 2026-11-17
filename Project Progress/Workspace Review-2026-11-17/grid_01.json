@@ -1,0 +1,4051 @@
+[
+  {
+    "s_mm": -70,
+    "theta_deg": -130,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 161.57814346935336
+      }
+    ]
+  },
+  {
+    "s_mm": -65,
+    "theta_deg": -130,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 38.210636844480845
+      }
+    ]
+  },
+  {
+    "s_mm": -60,
+    "theta_deg": -130,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -55,
+    "theta_deg": -130,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -50,
+    "theta_deg": -130,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -45,
+    "theta_deg": -130,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -40,
+    "theta_deg": -130,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -35,
+    "theta_deg": -130,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -30,
+    "theta_deg": -130,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -25,
+    "theta_deg": -130,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -20,
+    "theta_deg": -130,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -15,
+    "theta_deg": -130,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -10,
+    "theta_deg": -130,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -5,
+    "theta_deg": -130,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 0,
+    "theta_deg": -130,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 5,
+    "theta_deg": -130,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 10,
+    "theta_deg": -130,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 15,
+    "theta_deg": -130,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 20,
+    "theta_deg": -130,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 25,
+    "theta_deg": -130,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 30,
+    "theta_deg": -130,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 35,
+    "theta_deg": -130,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 40,
+    "theta_deg": -130,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 45,
+    "theta_deg": -130,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 50,
+    "theta_deg": -130,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 16.289363155519403
+      }
+    ]
+  },
+  {
+    "s_mm": 55,
+    "theta_deg": -130,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 140.2634999896337
+      }
+    ]
+  },
+  {
+    "s_mm": 60,
+    "theta_deg": -130,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 275.9068697803908
+      }
+    ]
+  },
+  {
+    "s_mm": -70,
+    "theta_deg": -125,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 161.57814346935336
+      }
+    ]
+  },
+  {
+    "s_mm": -65,
+    "theta_deg": -125,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 38.210636844480845
+      }
+    ]
+  },
+  {
+    "s_mm": -60,
+    "theta_deg": -125,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -55,
+    "theta_deg": -125,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -50,
+    "theta_deg": -125,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -45,
+    "theta_deg": -125,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -40,
+    "theta_deg": -125,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -35,
+    "theta_deg": -125,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -30,
+    "theta_deg": -125,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -25,
+    "theta_deg": -125,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -20,
+    "theta_deg": -125,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -15,
+    "theta_deg": -125,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -10,
+    "theta_deg": -125,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -5,
+    "theta_deg": -125,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 0,
+    "theta_deg": -125,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 5,
+    "theta_deg": -125,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 10,
+    "theta_deg": -125,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 15,
+    "theta_deg": -125,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 20,
+    "theta_deg": -125,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 25,
+    "theta_deg": -125,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 30,
+    "theta_deg": -125,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 35,
+    "theta_deg": -125,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 40,
+    "theta_deg": -125,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 45,
+    "theta_deg": -125,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 50,
+    "theta_deg": -125,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 16.289363155519403
+      }
+    ]
+  },
+  {
+    "s_mm": 55,
+    "theta_deg": -125,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 140.2634999896337
+      }
+    ]
+  },
+  {
+    "s_mm": 60,
+    "theta_deg": -125,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 275.9068697803908
+      }
+    ]
+  },
+  {
+    "s_mm": -70,
+    "theta_deg": -120,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 161.57814346935336
+      }
+    ]
+  },
+  {
+    "s_mm": -65,
+    "theta_deg": -120,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 38.210636844480845
+      }
+    ]
+  },
+  {
+    "s_mm": -60,
+    "theta_deg": -120,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -55,
+    "theta_deg": -120,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -50,
+    "theta_deg": -120,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -45,
+    "theta_deg": -120,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -40,
+    "theta_deg": -120,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -35,
+    "theta_deg": -120,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -30,
+    "theta_deg": -120,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -25,
+    "theta_deg": -120,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -20,
+    "theta_deg": -120,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -15,
+    "theta_deg": -120,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -10,
+    "theta_deg": -120,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -5,
+    "theta_deg": -120,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 0,
+    "theta_deg": -120,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 5,
+    "theta_deg": -120,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 10,
+    "theta_deg": -120,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 15,
+    "theta_deg": -120,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 20,
+    "theta_deg": -120,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 25,
+    "theta_deg": -120,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 30,
+    "theta_deg": -120,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 35,
+    "theta_deg": -120,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 40,
+    "theta_deg": -120,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 45,
+    "theta_deg": -120,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 50,
+    "theta_deg": -120,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 16.289363155519403
+      }
+    ]
+  },
+  {
+    "s_mm": 55,
+    "theta_deg": -120,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 140.2634999896337
+      }
+    ]
+  },
+  {
+    "s_mm": 60,
+    "theta_deg": -120,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 275.9068697803908
+      }
+    ]
+  },
+  {
+    "s_mm": -70,
+    "theta_deg": -115,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 161.57814346935336
+      }
+    ]
+  },
+  {
+    "s_mm": -65,
+    "theta_deg": -115,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 38.210636844480845
+      }
+    ]
+  },
+  {
+    "s_mm": -60,
+    "theta_deg": -115,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 0.08045788698597123
+      }
+    ]
+  },
+  {
+    "s_mm": -55,
+    "theta_deg": -115,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 0.08045788698597123
+      }
+    ]
+  },
+  {
+    "s_mm": -50,
+    "theta_deg": -115,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 0.08045788698597123
+      }
+    ]
+  },
+  {
+    "s_mm": -45,
+    "theta_deg": -115,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 0.08045788698596441
+      }
+    ]
+  },
+  {
+    "s_mm": -40,
+    "theta_deg": -115,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 0.08045788698596441
+      }
+    ]
+  },
+  {
+    "s_mm": -35,
+    "theta_deg": -115,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 0.0804578869859711
+      }
+    ]
+  },
+  {
+    "s_mm": -30,
+    "theta_deg": -115,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 0.0804578869859711
+      }
+    ]
+  },
+  {
+    "s_mm": -25,
+    "theta_deg": -115,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 0.0804578869859711
+      }
+    ]
+  },
+  {
+    "s_mm": -20,
+    "theta_deg": -115,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 0.0804578869859711
+      }
+    ]
+  },
+  {
+    "s_mm": -15,
+    "theta_deg": -115,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 0.08045788698596094
+      }
+    ]
+  },
+  {
+    "s_mm": -10,
+    "theta_deg": -115,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 0.08045788698596094
+      }
+    ]
+  },
+  {
+    "s_mm": -5,
+    "theta_deg": -115,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 0.08045788698596776
+      }
+    ]
+  },
+  {
+    "s_mm": 0,
+    "theta_deg": -115,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 0.08045788698596776
+      }
+    ]
+  },
+  {
+    "s_mm": 5,
+    "theta_deg": -115,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 0.08045788698596776
+      }
+    ]
+  },
+  {
+    "s_mm": 10,
+    "theta_deg": -115,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 0.08045788698596776
+      }
+    ]
+  },
+  {
+    "s_mm": 15,
+    "theta_deg": -115,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 0.08045788698596774
+      }
+    ]
+  },
+  {
+    "s_mm": 20,
+    "theta_deg": -115,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 0.08045788698596774
+      }
+    ]
+  },
+  {
+    "s_mm": 25,
+    "theta_deg": -115,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 0.08045788698596774
+      }
+    ]
+  },
+  {
+    "s_mm": 30,
+    "theta_deg": -115,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 0.08045788698597316
+      }
+    ]
+  },
+  {
+    "s_mm": 35,
+    "theta_deg": -115,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 0.08045788698597316
+      }
+    ]
+  },
+  {
+    "s_mm": 40,
+    "theta_deg": -115,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 0.08045788698597311
+      }
+    ]
+  },
+  {
+    "s_mm": 45,
+    "theta_deg": -115,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 0.08045788698597311
+      }
+    ]
+  },
+  {
+    "s_mm": 50,
+    "theta_deg": -115,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 16.289363155519403
+      }
+    ]
+  },
+  {
+    "s_mm": 55,
+    "theta_deg": -115,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 140.2634999896337
+      }
+    ]
+  },
+  {
+    "s_mm": 60,
+    "theta_deg": -115,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 275.9068697803908
+      }
+    ]
+  },
+  {
+    "s_mm": -70,
+    "theta_deg": -110,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 161.57814346935336
+      }
+    ]
+  },
+  {
+    "s_mm": -65,
+    "theta_deg": -110,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 38.210636844480845
+      }
+    ]
+  },
+  {
+    "s_mm": -60,
+    "theta_deg": -110,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 87.38303135101148
+      }
+    ]
+  },
+  {
+    "s_mm": -55,
+    "theta_deg": -110,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 87.38303135101125
+      }
+    ]
+  },
+  {
+    "s_mm": -50,
+    "theta_deg": -110,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 87.38303135101125
+      }
+    ]
+  },
+  {
+    "s_mm": -45,
+    "theta_deg": -110,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 87.38303135101125
+      }
+    ]
+  },
+  {
+    "s_mm": -40,
+    "theta_deg": -110,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 87.38303135101125
+      }
+    ]
+  },
+  {
+    "s_mm": -35,
+    "theta_deg": -110,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 87.38303135101127
+      }
+    ]
+  },
+  {
+    "s_mm": -30,
+    "theta_deg": -110,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 87.38303135101127
+      }
+    ]
+  },
+  {
+    "s_mm": -25,
+    "theta_deg": -110,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 87.38303135101127
+      }
+    ]
+  },
+  {
+    "s_mm": -20,
+    "theta_deg": -110,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 87.38303135101127
+      }
+    ]
+  },
+  {
+    "s_mm": -15,
+    "theta_deg": -110,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 87.38303135101125
+      }
+    ]
+  },
+  {
+    "s_mm": -10,
+    "theta_deg": -110,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 87.38303135101125
+      }
+    ]
+  },
+  {
+    "s_mm": -5,
+    "theta_deg": -110,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 87.38303135101125
+      }
+    ]
+  },
+  {
+    "s_mm": 0,
+    "theta_deg": -110,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 87.38303135101125
+      }
+    ]
+  },
+  {
+    "s_mm": 5,
+    "theta_deg": -110,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 87.38303135101116
+      }
+    ]
+  },
+  {
+    "s_mm": 10,
+    "theta_deg": -110,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 87.38303135101116
+      }
+    ]
+  },
+  {
+    "s_mm": 15,
+    "theta_deg": -110,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 87.38303135101117
+      }
+    ]
+  },
+  {
+    "s_mm": 20,
+    "theta_deg": -110,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 87.38303135101134
+      }
+    ]
+  },
+  {
+    "s_mm": 25,
+    "theta_deg": -110,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 87.38303135101134
+      }
+    ]
+  },
+  {
+    "s_mm": 30,
+    "theta_deg": -110,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 87.38303135101134
+      }
+    ]
+  },
+  {
+    "s_mm": 35,
+    "theta_deg": -110,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 87.38303135101128
+      }
+    ]
+  },
+  {
+    "s_mm": 40,
+    "theta_deg": -110,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 87.38303135101125
+      }
+    ]
+  },
+  {
+    "s_mm": 45,
+    "theta_deg": -110,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 87.38303135101131
+      }
+    ]
+  },
+  {
+    "s_mm": 50,
+    "theta_deg": -110,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 16.289363155519403
+      }
+    ]
+  },
+  {
+    "s_mm": 55,
+    "theta_deg": -110,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 140.2634999896337
+      }
+    ]
+  },
+  {
+    "s_mm": 60,
+    "theta_deg": -110,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 275.9068697803908
+      }
+    ]
+  },
+  {
+    "s_mm": -70,
+    "theta_deg": -105,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 161.57814346935336
+      },
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 141.45701032290327
+      }
+    ]
+  },
+  {
+    "s_mm": -65,
+    "theta_deg": -105,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 38.210636844480845
+      },
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 141.45701032290327
+      }
+    ]
+  },
+  {
+    "s_mm": -60,
+    "theta_deg": -105,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 141.45701032290327
+      }
+    ]
+  },
+  {
+    "s_mm": -55,
+    "theta_deg": -105,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 141.45701032290327
+      }
+    ]
+  },
+  {
+    "s_mm": -50,
+    "theta_deg": -105,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 141.45701032290327
+      }
+    ]
+  },
+  {
+    "s_mm": -45,
+    "theta_deg": -105,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 141.45701032290327
+      }
+    ]
+  },
+  {
+    "s_mm": -40,
+    "theta_deg": -105,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 141.45701032290327
+      }
+    ]
+  },
+  {
+    "s_mm": -35,
+    "theta_deg": -105,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 141.45701032290327
+      }
+    ]
+  },
+  {
+    "s_mm": -30,
+    "theta_deg": -105,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 141.45701032290327
+      }
+    ]
+  },
+  {
+    "s_mm": -25,
+    "theta_deg": -105,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 141.45701032290327
+      }
+    ]
+  },
+  {
+    "s_mm": -20,
+    "theta_deg": -105,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 141.45701032290327
+      }
+    ]
+  },
+  {
+    "s_mm": -15,
+    "theta_deg": -105,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 141.45701032290327
+      }
+    ]
+  },
+  {
+    "s_mm": -10,
+    "theta_deg": -105,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 141.45701032290327
+      }
+    ]
+  },
+  {
+    "s_mm": -5,
+    "theta_deg": -105,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 141.45701032290327
+      }
+    ]
+  },
+  {
+    "s_mm": 0,
+    "theta_deg": -105,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 141.45701032290327
+      }
+    ]
+  },
+  {
+    "s_mm": 5,
+    "theta_deg": -105,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 141.45701032290327
+      }
+    ]
+  },
+  {
+    "s_mm": 10,
+    "theta_deg": -105,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 141.45701032290327
+      }
+    ]
+  },
+  {
+    "s_mm": 15,
+    "theta_deg": -105,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 141.45701032290327
+      }
+    ]
+  },
+  {
+    "s_mm": 20,
+    "theta_deg": -105,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 141.45701032290327
+      }
+    ]
+  },
+  {
+    "s_mm": 25,
+    "theta_deg": -105,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 141.45701032290327
+      }
+    ]
+  },
+  {
+    "s_mm": 30,
+    "theta_deg": -105,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 141.45701032290327
+      }
+    ]
+  },
+  {
+    "s_mm": 35,
+    "theta_deg": -105,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 141.45701032290327
+      }
+    ]
+  },
+  {
+    "s_mm": 40,
+    "theta_deg": -105,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 141.45701032290327
+      }
+    ]
+  },
+  {
+    "s_mm": 45,
+    "theta_deg": -105,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 141.45701032290327
+      }
+    ]
+  },
+  {
+    "s_mm": 50,
+    "theta_deg": -105,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 16.289363155519403
+      },
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 141.45701032290327
+      }
+    ]
+  },
+  {
+    "s_mm": 55,
+    "theta_deg": -105,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 140.2634999896337
+      },
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 141.45701032290327
+      }
+    ]
+  },
+  {
+    "s_mm": 60,
+    "theta_deg": -105,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 275.9068697803908
+      },
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 141.45701032290327
+      }
+    ]
+  },
+  {
+    "s_mm": -70,
+    "theta_deg": -100,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 161.57814346935336
+      },
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 551.590420718645
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 32.678262062825866
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 12.980413353195386
+      }
+    ]
+  },
+  {
+    "s_mm": -65,
+    "theta_deg": -100,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 38.210636844480845
+      },
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 551.590420718645
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 32.678262062825866
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 12.980413353195386
+      }
+    ]
+  },
+  {
+    "s_mm": -60,
+    "theta_deg": -100,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 551.590420718645
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 32.678262062825866
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 12.980413353195386
+      }
+    ]
+  },
+  {
+    "s_mm": -55,
+    "theta_deg": -100,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 551.590420718645
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 32.678262062825866
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 12.980413353195386
+      }
+    ]
+  },
+  {
+    "s_mm": -50,
+    "theta_deg": -100,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 551.590420718645
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 32.678262062825866
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 12.980413353195386
+      }
+    ]
+  },
+  {
+    "s_mm": -45,
+    "theta_deg": -100,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 551.590420718645
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 32.678262062825866
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 12.980413353195386
+      }
+    ]
+  },
+  {
+    "s_mm": -40,
+    "theta_deg": -100,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 551.590420718645
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 32.678262062825866
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 12.980413353195386
+      }
+    ]
+  },
+  {
+    "s_mm": -35,
+    "theta_deg": -100,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 551.590420718645
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 32.678262062825866
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 12.980413353195386
+      }
+    ]
+  },
+  {
+    "s_mm": -30,
+    "theta_deg": -100,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 551.590420718645
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 32.678262062825866
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 12.980413353195386
+      }
+    ]
+  },
+  {
+    "s_mm": -25,
+    "theta_deg": -100,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 551.590420718645
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 32.678262062825866
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 12.980413353195386
+      }
+    ]
+  },
+  {
+    "s_mm": -20,
+    "theta_deg": -100,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 551.590420718645
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 32.678262062825866
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 12.980413353195386
+      }
+    ]
+  },
+  {
+    "s_mm": -15,
+    "theta_deg": -100,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 551.590420718645
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 32.678262062825866
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 12.980413353195386
+      }
+    ]
+  },
+  {
+    "s_mm": -10,
+    "theta_deg": -100,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 551.590420718645
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 32.678262062825866
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 12.980413353195386
+      }
+    ]
+  },
+  {
+    "s_mm": -5,
+    "theta_deg": -100,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 551.590420718645
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 32.678262062825866
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 12.980413353195386
+      }
+    ]
+  },
+  {
+    "s_mm": 0,
+    "theta_deg": -100,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 551.590420718645
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 32.678262062825866
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 12.980413353195386
+      }
+    ]
+  },
+  {
+    "s_mm": 5,
+    "theta_deg": -100,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 551.590420718645
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 32.678262062825866
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 12.980413353195386
+      }
+    ]
+  },
+  {
+    "s_mm": 10,
+    "theta_deg": -100,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 551.590420718645
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 32.678262062825866
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 12.980413353195386
+      }
+    ]
+  },
+  {
+    "s_mm": 15,
+    "theta_deg": -100,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 551.590420718645
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 32.678262062825866
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 12.980413353195386
+      }
+    ]
+  },
+  {
+    "s_mm": 20,
+    "theta_deg": -100,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 551.590420718645
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 32.678262062825866
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 12.980413353195386
+      }
+    ]
+  },
+  {
+    "s_mm": 25,
+    "theta_deg": -100,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 551.590420718645
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 32.678262062825866
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 12.980413353195386
+      }
+    ]
+  },
+  {
+    "s_mm": 30,
+    "theta_deg": -100,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 551.590420718645
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 32.678262062825866
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 12.980413353195386
+      }
+    ]
+  },
+  {
+    "s_mm": 35,
+    "theta_deg": -100,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 551.590420718645
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 32.678262062825866
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 12.980413353195386
+      }
+    ]
+  },
+  {
+    "s_mm": 40,
+    "theta_deg": -100,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 551.590420718645
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 32.678262062825866
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 12.980413353195386
+      }
+    ]
+  },
+  {
+    "s_mm": 45,
+    "theta_deg": -100,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 551.590420718645
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 32.678262062825866
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 12.980413353195386
+      }
+    ]
+  },
+  {
+    "s_mm": 50,
+    "theta_deg": -100,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 16.289363155519403
+      },
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 551.590420718645
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 32.678262062825866
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 12.980413353195386
+      }
+    ]
+  },
+  {
+    "s_mm": 55,
+    "theta_deg": -100,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 140.2634999896337
+      },
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 551.590420718645
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 32.678262062825866
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 12.980413353195386
+      }
+    ]
+  },
+  {
+    "s_mm": 60,
+    "theta_deg": -100,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 275.9068697803908
+      },
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 551.590420718645
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 32.678262062825866
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 12.980413353195386
+      }
+    ]
+  },
+  {
+    "s_mm": -70,
+    "theta_deg": -95,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 161.57814346935336
+      },
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563502
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.82833940828546
+      }
+    ]
+  },
+  {
+    "s_mm": -65,
+    "theta_deg": -95,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 38.210636844480845
+      },
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563502
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.82833940828546
+      }
+    ]
+  },
+  {
+    "s_mm": -60,
+    "theta_deg": -95,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563502
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.82833940828546
+      }
+    ]
+  },
+  {
+    "s_mm": -55,
+    "theta_deg": -95,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563502
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.82833940828546
+      }
+    ]
+  },
+  {
+    "s_mm": -50,
+    "theta_deg": -95,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563502
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.82833940828546
+      }
+    ]
+  },
+  {
+    "s_mm": -45,
+    "theta_deg": -95,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563502
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.82833940828546
+      }
+    ]
+  },
+  {
+    "s_mm": -40,
+    "theta_deg": -95,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563502
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.82833940828546
+      }
+    ]
+  },
+  {
+    "s_mm": -35,
+    "theta_deg": -95,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563502
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.82833940828546
+      }
+    ]
+  },
+  {
+    "s_mm": -30,
+    "theta_deg": -95,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563502
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.82833940828546
+      }
+    ]
+  },
+  {
+    "s_mm": -25,
+    "theta_deg": -95,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563502
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.82833940828546
+      }
+    ]
+  },
+  {
+    "s_mm": -20,
+    "theta_deg": -95,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563502
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.82833940828546
+      }
+    ]
+  },
+  {
+    "s_mm": -15,
+    "theta_deg": -95,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563502
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.82833940828546
+      }
+    ]
+  },
+  {
+    "s_mm": -10,
+    "theta_deg": -95,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563502
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.82833940828546
+      }
+    ]
+  },
+  {
+    "s_mm": -5,
+    "theta_deg": -95,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563502
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.82833940828546
+      }
+    ]
+  },
+  {
+    "s_mm": 0,
+    "theta_deg": -95,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563502
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.82833940828546
+      }
+    ]
+  },
+  {
+    "s_mm": 5,
+    "theta_deg": -95,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563502
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.82833940828546
+      }
+    ]
+  },
+  {
+    "s_mm": 10,
+    "theta_deg": -95,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563502
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.82833940828546
+      }
+    ]
+  },
+  {
+    "s_mm": 15,
+    "theta_deg": -95,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563502
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.82833940828546
+      }
+    ]
+  },
+  {
+    "s_mm": 20,
+    "theta_deg": -95,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563502
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.82833940828546
+      }
+    ]
+  },
+  {
+    "s_mm": 25,
+    "theta_deg": -95,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563502
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.82833940828546
+      }
+    ]
+  },
+  {
+    "s_mm": 30,
+    "theta_deg": -95,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563502
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.82833940828546
+      }
+    ]
+  },
+  {
+    "s_mm": 35,
+    "theta_deg": -95,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563502
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.82833940828546
+      }
+    ]
+  },
+  {
+    "s_mm": 40,
+    "theta_deg": -95,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563502
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.82833940828546
+      }
+    ]
+  },
+  {
+    "s_mm": 45,
+    "theta_deg": -95,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563502
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.82833940828546
+      }
+    ]
+  },
+  {
+    "s_mm": 50,
+    "theta_deg": -95,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 16.289363155519403
+      },
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563502
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.82833940828546
+      }
+    ]
+  },
+  {
+    "s_mm": 55,
+    "theta_deg": -95,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 140.2634999896337
+      },
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563502
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.82833940828546
+      }
+    ]
+  },
+  {
+    "s_mm": 60,
+    "theta_deg": -95,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 275.9068697803908
+      },
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563502
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.82833940828546
+      }
+    ]
+  },
+  {
+    "s_mm": -70,
+    "theta_deg": -90,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 161.57814346935336
+      },
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.398163397482
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 77.46862171357526
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 35.41422706905906
+      }
+    ]
+  },
+  {
+    "s_mm": -65,
+    "theta_deg": -90,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 38.210636844480845
+      },
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.398163397482
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 77.46862171357526
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 35.41422706905906
+      }
+    ]
+  },
+  {
+    "s_mm": -60,
+    "theta_deg": -90,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.398163397482
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 77.46862171357526
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 35.41422706905906
+      }
+    ]
+  },
+  {
+    "s_mm": -55,
+    "theta_deg": -90,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.398163397482
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 77.46862171357526
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 35.41422706905906
+      }
+    ]
+  },
+  {
+    "s_mm": -50,
+    "theta_deg": -90,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.398163397482
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 77.46862171357526
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 35.41422706905906
+      }
+    ]
+  },
+  {
+    "s_mm": -45,
+    "theta_deg": -90,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.398163397482
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 77.46862171357526
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 35.41422706905906
+      }
+    ]
+  },
+  {
+    "s_mm": -40,
+    "theta_deg": -90,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.398163397482
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 77.46862171357526
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 35.41422706905906
+      }
+    ]
+  },
+  {
+    "s_mm": -35,
+    "theta_deg": -90,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.398163397482
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 77.46862171357526
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 35.41422706905906
+      }
+    ]
+  },
+  {
+    "s_mm": -30,
+    "theta_deg": -90,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.398163397482
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 77.46862171357526
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 35.41422706905906
+      }
+    ]
+  },
+  {
+    "s_mm": -25,
+    "theta_deg": -90,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.398163397482
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 77.46862171357526
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 35.41422706905906
+      }
+    ]
+  },
+  {
+    "s_mm": -20,
+    "theta_deg": -90,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.398163397482
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 77.46862171357526
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 35.41422706905906
+      }
+    ]
+  },
+  {
+    "s_mm": -15,
+    "theta_deg": -90,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.398163397482
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 77.46862171357526
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 35.41422706905906
+      }
+    ]
+  },
+  {
+    "s_mm": -10,
+    "theta_deg": -90,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.398163397482
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 77.46862171357526
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 35.41422706905906
+      }
+    ]
+  },
+  {
+    "s_mm": -5,
+    "theta_deg": -90,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.398163397482
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 77.46862171357526
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 35.41422706905906
+      }
+    ]
+  },
+  {
+    "s_mm": 0,
+    "theta_deg": -90,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.398163397482
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 77.46862171357526
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 35.41422706905906
+      }
+    ]
+  },
+  {
+    "s_mm": 5,
+    "theta_deg": -90,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.398163397482
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 77.46862171357526
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 35.41422706905906
+      }
+    ]
+  },
+  {
+    "s_mm": 10,
+    "theta_deg": -90,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.398163397482
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 77.46862171357526
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 35.41422706905906
+      }
+    ]
+  },
+  {
+    "s_mm": 15,
+    "theta_deg": -90,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.398163397482
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 77.46862171357526
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 35.41422706905906
+      }
+    ]
+  },
+  {
+    "s_mm": 20,
+    "theta_deg": -90,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.398163397482
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 77.46862171357526
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 35.41422706905906
+      }
+    ]
+  },
+  {
+    "s_mm": 25,
+    "theta_deg": -90,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.398163397482
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 77.46862171357526
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 35.41422706905906
+      }
+    ]
+  },
+  {
+    "s_mm": 30,
+    "theta_deg": -90,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.398163397482
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 77.46862171357526
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 35.41422706905906
+      }
+    ]
+  },
+  {
+    "s_mm": 35,
+    "theta_deg": -90,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.398163397482
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 77.46862171357526
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 35.41422706905906
+      }
+    ]
+  },
+  {
+    "s_mm": 40,
+    "theta_deg": -90,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.398163397482
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 77.46862171357526
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 35.41422706905906
+      }
+    ]
+  },
+  {
+    "s_mm": 45,
+    "theta_deg": -90,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.398163397482
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 77.46862171357526
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 35.41422706905906
+      }
+    ]
+  },
+  {
+    "s_mm": 50,
+    "theta_deg": -90,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 16.289363155519403
+      },
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.398163397482
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 77.46862171357526
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 35.41422706905906
+      }
+    ]
+  },
+  {
+    "s_mm": 55,
+    "theta_deg": -90,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 140.2634999896337
+      },
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.398163397482
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 77.46862171357526
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 35.41422706905906
+      }
+    ]
+  },
+  {
+    "s_mm": 60,
+    "theta_deg": -90,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 275.9068697803908
+      },
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.398163397482
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 77.46862171357526
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 35.41422706905906
+      }
+    ]
+  },
+  {
+    "s_mm": -70,
+    "theta_deg": -85,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 161.57814346935336
+      },
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563222
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.828339408285185
+      }
+    ]
+  },
+  {
+    "s_mm": -65,
+    "theta_deg": -85,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 38.210636844480845
+      },
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563222
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.828339408285185
+      }
+    ]
+  },
+  {
+    "s_mm": -60,
+    "theta_deg": -85,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563222
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.828339408285185
+      }
+    ]
+  },
+  {
+    "s_mm": -55,
+    "theta_deg": -85,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563222
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.828339408285185
+      }
+    ]
+  },
+  {
+    "s_mm": -50,
+    "theta_deg": -85,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563222
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.828339408285185
+      }
+    ]
+  },
+  {
+    "s_mm": -45,
+    "theta_deg": -85,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563222
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.828339408285185
+      }
+    ]
+  },
+  {
+    "s_mm": -40,
+    "theta_deg": -85,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563222
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.828339408285185
+      }
+    ]
+  },
+  {
+    "s_mm": -35,
+    "theta_deg": -85,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563222
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.828339408285185
+      }
+    ]
+  },
+  {
+    "s_mm": -30,
+    "theta_deg": -85,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563222
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.828339408285185
+      }
+    ]
+  },
+  {
+    "s_mm": -25,
+    "theta_deg": -85,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563222
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.828339408285185
+      }
+    ]
+  },
+  {
+    "s_mm": -20,
+    "theta_deg": -85,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563222
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.828339408285185
+      }
+    ]
+  },
+  {
+    "s_mm": -15,
+    "theta_deg": -85,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563222
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.828339408285185
+      }
+    ]
+  },
+  {
+    "s_mm": -10,
+    "theta_deg": -85,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563222
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.828339408285185
+      }
+    ]
+  },
+  {
+    "s_mm": -5,
+    "theta_deg": -85,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563222
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.828339408285185
+      }
+    ]
+  },
+  {
+    "s_mm": 0,
+    "theta_deg": -85,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563222
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.828339408285185
+      }
+    ]
+  },
+  {
+    "s_mm": 5,
+    "theta_deg": -85,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563222
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.828339408285185
+      }
+    ]
+  },
+  {
+    "s_mm": 10,
+    "theta_deg": -85,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563222
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.828339408285185
+      }
+    ]
+  },
+  {
+    "s_mm": 15,
+    "theta_deg": -85,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563222
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.828339408285185
+      }
+    ]
+  },
+  {
+    "s_mm": 20,
+    "theta_deg": -85,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563222
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.828339408285185
+      }
+    ]
+  },
+  {
+    "s_mm": 25,
+    "theta_deg": -85,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563222
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.828339408285185
+      }
+    ]
+  },
+  {
+    "s_mm": 30,
+    "theta_deg": -85,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563222
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.828339408285185
+      }
+    ]
+  },
+  {
+    "s_mm": 35,
+    "theta_deg": -85,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563222
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.828339408285185
+      }
+    ]
+  },
+  {
+    "s_mm": 40,
+    "theta_deg": -85,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563222
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.828339408285185
+      }
+    ]
+  },
+  {
+    "s_mm": 45,
+    "theta_deg": -85,
+    "status": "internal rotation collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563222
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.828339408285185
+      }
+    ]
+  },
+  {
+    "s_mm": 50,
+    "theta_deg": -85,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 16.289363155519403
+      },
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563222
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.828339408285185
+      }
+    ]
+  },
+  {
+    "s_mm": 55,
+    "theta_deg": -85,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 140.2634999896337
+      },
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563222
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.828339408285185
+      }
+    ]
+  },
+  {
+    "s_mm": 60,
+    "theta_deg": -85,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 275.9068697803908
+      },
+      {
+        "a": "Pen:1",
+        "b": "Bar V3:1",
+        "volume_mm3": 785.3981633974813
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack:1",
+        "volume_mm3": 65.24949245563222
+      },
+      {
+        "a": "Pen:1",
+        "b": "Rack Bar Spacer 4mm:1",
+        "volume_mm3": 29.828339408285185
+      }
+    ]
+  }
+]

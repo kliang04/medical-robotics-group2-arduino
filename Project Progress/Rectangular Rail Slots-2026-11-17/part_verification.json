@@ -1,0 +1,84 @@
+{
+  "file": {
+    "name": "Bar V3",
+    "id": "urn:adsk.wipprod:dm.lineage:_r3PjSwUQVOsT3lrfmRNCQ",
+    "version": 2,
+    "latest_version": 2,
+    "folder": "Medical Robot V3 Redone",
+    "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+    "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOl9yM1BqU3dVUVZPc1QzbHJmbVJOQ1E"
+  },
+  "old_volume_mm3": 60603.27207218116,
+  "new_volume_mm3": 62578.209572181164,
+  "net_added_volume_mm3": 1974.93750000001,
+  "added_mm3": 2144.9375000000045,
+  "removed_mm3": 170.00000000000227,
+  "changes_outside_slot_regions_mm3": 0.0,
+  "expected_shape_bidirectional_difference_mm3": 0.0,
+  "bbox_unchanged": true,
+  "slots": [
+    {
+      "side": "Left",
+      "width_mm": 8.5,
+      "height_mm": 8.5,
+      "length_mm": 60,
+      "cavity_intersection_mm3": 0.0,
+      "walls": [
+        {
+          "axis": 0,
+          "level_mm": -95.25,
+          "area_mm2": 509.9999999999998
+        },
+        {
+          "axis": 2,
+          "level_mm": 96.5,
+          "area_mm2": 509.9999999999998
+        },
+        {
+          "axis": 0,
+          "level_mm": -86.75,
+          "area_mm2": 509.9999999999998
+        },
+        {
+          "axis": 2,
+          "level_mm": 105,
+          "area_mm2": 509.9999999999998
+        }
+      ]
+    },
+    {
+      "side": "Right",
+      "width_mm": 8.5,
+      "height_mm": 8.5,
+      "length_mm": 20,
+      "cavity_intersection_mm3": 0.0,
+      "walls": [
+        {
+          "axis": 0,
+          "level_mm": 86.75,
+          "area_mm2": 169.99999999999994
+        },
+        {
+          "axis": 2,
+          "level_mm": 96.5,
+          "area_mm2": 170.0000000000001
+        },
+        {
+          "axis": 0,
+          "level_mm": 95.25,
+          "area_mm2": 169.99999999999994
+        },
+        {
+          "axis": 2,
+          "level_mm": 105,
+          "area_mm2": 169.99999999999994
+        }
+      ]
+    }
+  ],
+  "existing_parameter_changes": [],
+  "healthy": true,
+  "solid": true,
+  "originals_unchanged": true,
+  "verified": true
+}

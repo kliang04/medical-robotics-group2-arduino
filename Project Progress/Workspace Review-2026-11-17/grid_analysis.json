@@ -1,0 +1,233 @@
+{
+  "count": 1971,
+  "statuses": {
+    "carriage collision": 365,
+    "clear sampled pose": 1080,
+    "external collision": 218,
+    "internal rotation collision": 308
+  },
+  "clear_points": 1080,
+  "zero_connected_grid_points": 529,
+  "unconnected_clear_points": 551,
+  "candidate_grid_check": {
+    "s_mm": [
+      -38,
+      44
+    ],
+    "theta_deg": [
+      -55,
+      55
+    ],
+    "count": 368,
+    "statuses": {
+      "clear sampled pose": 368
+    }
+  },
+  "clear_sample_runs": [
+    {
+      "theta_deg": -180,
+      "clear_sampled_s_runs_mm": [
+        [
+          -60,
+          25
+        ]
+      ]
+    },
+    {
+      "theta_deg": -150,
+      "clear_sampled_s_runs_mm": [
+        [
+          -60,
+          30
+        ]
+      ]
+    },
+    {
+      "theta_deg": -120,
+      "clear_sampled_s_runs_mm": [
+        [
+          -60,
+          45
+        ]
+      ]
+    },
+    {
+      "theta_deg": -110,
+      "clear_sampled_s_runs_mm": []
+    },
+    {
+      "theta_deg": -105,
+      "clear_sampled_s_runs_mm": []
+    },
+    {
+      "theta_deg": -75,
+      "clear_sampled_s_runs_mm": []
+    },
+    {
+      "theta_deg": -70,
+      "clear_sampled_s_runs_mm": []
+    },
+    {
+      "theta_deg": -60,
+      "clear_sampled_s_runs_mm": [
+        [
+          -60,
+          45
+        ]
+      ]
+    },
+    {
+      "theta_deg": -55,
+      "clear_sampled_s_runs_mm": [
+        [
+          -60,
+          45
+        ]
+      ]
+    },
+    {
+      "theta_deg": -50,
+      "clear_sampled_s_runs_mm": [
+        [
+          -55,
+          45
+        ]
+      ]
+    },
+    {
+      "theta_deg": -30,
+      "clear_sampled_s_runs_mm": [
+        [
+          -45,
+          45
+        ]
+      ]
+    },
+    {
+      "theta_deg": 0,
+      "clear_sampled_s_runs_mm": [
+        [
+          -40,
+          45
+        ]
+      ]
+    },
+    {
+      "theta_deg": 30,
+      "clear_sampled_s_runs_mm": [
+        [
+          -45,
+          45
+        ]
+      ]
+    },
+    {
+      "theta_deg": 50,
+      "clear_sampled_s_runs_mm": [
+        [
+          -55,
+          45
+        ]
+      ]
+    },
+    {
+      "theta_deg": 55,
+      "clear_sampled_s_runs_mm": [
+        [
+          -60,
+          45
+        ]
+      ]
+    },
+    {
+      "theta_deg": 60,
+      "clear_sampled_s_runs_mm": [
+        [
+          -60,
+          45
+        ]
+      ]
+    },
+    {
+      "theta_deg": 70,
+      "clear_sampled_s_runs_mm": [
+        [
+          -50,
+          45
+        ]
+      ]
+    },
+    {
+      "theta_deg": 75,
+      "clear_sampled_s_runs_mm": []
+    },
+    {
+      "theta_deg": 105,
+      "clear_sampled_s_runs_mm": []
+    },
+    {
+      "theta_deg": 110,
+      "clear_sampled_s_runs_mm": [
+        [
+          -60,
+          35
+        ]
+      ]
+    },
+    {
+      "theta_deg": 120,
+      "clear_sampled_s_runs_mm": [
+        [
+          -60,
+          45
+        ]
+      ]
+    },
+    {
+      "theta_deg": 150,
+      "clear_sampled_s_runs_mm": [
+        [
+          -60,
+          30
+        ]
+      ]
+    },
+    {
+      "theta_deg": 180,
+      "clear_sampled_s_runs_mm": [
+        [
+          -60,
+          25
+        ]
+      ]
+    }
+  ],
+  "collision_pair_counts": [
+    {
+      "a": "Pen:1",
+      "b": "Bar V3:1",
+      "grid_rows": 378
+    },
+    {
+      "a": "Bar V3:1",
+      "b": "Top Plate V3:1",
+      "grid_rows": 365
+    },
+    {
+      "a": "Pen:1",
+      "b": "Top Plate V3:1",
+      "grid_rows": 218
+    },
+    {
+      "a": "Pen:1",
+      "b": "Rack:1",
+      "grid_rows": 135
+    },
+    {
+      "a": "Pen:1",
+      "b": "Rack Bar Spacer 4mm:1",
+      "grid_rows": 135
+    }
+  ],
+  "limits": "Four-neighbour connectivity and clear runs refer to sampled vertices only; connecting edges are unverified."
+}

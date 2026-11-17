@@ -1,0 +1,955 @@
+{
+  "name": "Manual Zero Guide - REFERENCE ONLY",
+  "description": "Reference sketches only. No manufactured bodies. Manual zero is the unchanged assembly v7 pose. Not an automatic home or a speed limit.",
+  "bodies": 0,
+  "sketches": [
+    {
+      "name": "01 Manual zero - top alignment",
+      "lines": [
+        {
+          "start_mm": [
+            -92.0,
+            111.0,
+            140.0
+          ],
+          "end_mm": [
+            123.0,
+            111.0,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            123.0,
+            111.0,
+            140.0
+          ],
+          "end_mm": [
+            123.0,
+            120.0,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            123.0,
+            120.0,
+            140.0
+          ],
+          "end_mm": [
+            -92.0,
+            120.0,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            -92.0,
+            120.0,
+            140.0
+          ],
+          "end_mm": [
+            -92.0,
+            111.0,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            -93.0,
+            -119.0,
+            140.0
+          ],
+          "end_mm": [
+            125.0,
+            -119.0,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            125.0,
+            -119.0,
+            140.0
+          ],
+          "end_mm": [
+            125.0,
+            -110.0,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            125.0,
+            -110.0,
+            140.0
+          ],
+          "end_mm": [
+            -93.0,
+            -110.0,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            -93.0,
+            -110.0,
+            140.0
+          ],
+          "end_mm": [
+            -93.0,
+            -119.0,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            -93.0,
+            -128.0,
+            140.0
+          ],
+          "end_mm": [
+            127.0,
+            -128.0,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            127.0,
+            -128.0,
+            140.0
+          ],
+          "end_mm": [
+            127.0,
+            -121.0,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            127.0,
+            -121.0,
+            140.0
+          ],
+          "end_mm": [
+            -93.0,
+            -121.0,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            -93.0,
+            -121.0,
+            140.0
+          ],
+          "end_mm": [
+            -93.0,
+            -128.0,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            -97.0,
+            -86.5,
+            140.0
+          ],
+          "end_mm": [
+            -115.0,
+            -86.5,
+            140.0
+          ],
+          "construction": true,
+          "fixed": true
+        },
+        {
+          "start_mm": [
+            -97.0,
+            -22.9022252,
+            140.0
+          ],
+          "end_mm": [
+            -115.0,
+            -22.9022252,
+            140.0
+          ],
+          "construction": true,
+          "fixed": true
+        },
+        {
+          "start_mm": [
+            -97.0,
+            37.0977748,
+            140.0
+          ],
+          "end_mm": [
+            -115.0,
+            37.0977748,
+            140.0
+          ],
+          "construction": true,
+          "fixed": true
+        },
+        {
+          "start_mm": [
+            -97.0,
+            86.5,
+            140.0
+          ],
+          "end_mm": [
+            -115.0,
+            86.5,
+            140.0
+          ],
+          "construction": true,
+          "fixed": true
+        },
+        {
+          "start_mm": [
+            -111.0,
+            -86.5,
+            140.0
+          ],
+          "end_mm": [
+            -111.0,
+            -22.9022252,
+            140.0
+          ],
+          "construction": true,
+          "fixed": true
+        },
+        {
+          "start_mm": [
+            -113.0,
+            -88.5,
+            140.0
+          ],
+          "end_mm": [
+            -109.0,
+            -84.5,
+            140.0
+          ],
+          "construction": true,
+          "fixed": true
+        },
+        {
+          "start_mm": [
+            -113.0,
+            -24.9022252,
+            140.0
+          ],
+          "end_mm": [
+            -109.0,
+            -20.9022252,
+            140.0
+          ],
+          "construction": true,
+          "fixed": true
+        },
+        {
+          "start_mm": [
+            -111.0,
+            37.0977748,
+            140.0
+          ],
+          "end_mm": [
+            -111.0,
+            86.5,
+            140.0
+          ],
+          "construction": true,
+          "fixed": true
+        },
+        {
+          "start_mm": [
+            -113.0,
+            35.0977748,
+            140.0
+          ],
+          "end_mm": [
+            -109.0,
+            39.0977748,
+            140.0
+          ],
+          "construction": true,
+          "fixed": true
+        },
+        {
+          "start_mm": [
+            -113.0,
+            84.5,
+            140.0
+          ],
+          "end_mm": [
+            -109.0,
+            88.5,
+            140.0
+          ],
+          "construction": true,
+          "fixed": true
+        },
+        {
+          "start_mm": [
+            -159.0,
+            -54.0,
+            140.0
+          ],
+          "end_mm": [
+            -114.0,
+            -54.0,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            -114.0,
+            -54.0,
+            140.0
+          ],
+          "end_mm": [
+            -114.0,
+            -47.0,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            -114.0,
+            -47.0,
+            140.0
+          ],
+          "end_mm": [
+            -159.0,
+            -47.0,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            -159.0,
+            -47.0,
+            140.0
+          ],
+          "end_mm": [
+            -159.0,
+            -54.0,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            -159.0,
+            -62.0,
+            140.0
+          ],
+          "end_mm": [
+            -114.0,
+            -62.0,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            -114.0,
+            -62.0,
+            140.0
+          ],
+          "end_mm": [
+            -114.0,
+            -55.0,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            -114.0,
+            -55.0,
+            140.0
+          ],
+          "end_mm": [
+            -159.0,
+            -55.0,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            -159.0,
+            -55.0,
+            140.0
+          ],
+          "end_mm": [
+            -159.0,
+            -62.0,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            -159.0,
+            62.0,
+            140.0
+          ],
+          "end_mm": [
+            -114.0,
+            62.0,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            -114.0,
+            62.0,
+            140.0
+          ],
+          "end_mm": [
+            -114.0,
+            69.0,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            -114.0,
+            69.0,
+            140.0
+          ],
+          "end_mm": [
+            -159.0,
+            69.0,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            -159.0,
+            69.0,
+            140.0
+          ],
+          "end_mm": [
+            -159.0,
+            62.0,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            -159.0,
+            54.0,
+            140.0
+          ],
+          "end_mm": [
+            -114.0,
+            54.0,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            -114.0,
+            54.0,
+            140.0
+          ],
+          "end_mm": [
+            -114.0,
+            61.0,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            -114.0,
+            61.0,
+            140.0
+          ],
+          "end_mm": [
+            -159.0,
+            61.0,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            -159.0,
+            61.0,
+            140.0
+          ],
+          "end_mm": [
+            -159.0,
+            54.0,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            0.3,
+            22.7977748,
+            140.0
+          ],
+          "end_mm": [
+            0.3,
+            -51.2022252,
+            140.0
+          ],
+          "construction": true,
+          "fixed": true
+        },
+        {
+          "start_mm": [
+            -1.7,
+            6.7977748,
+            140.0
+          ],
+          "end_mm": [
+            2.3,
+            6.7977748,
+            140.0
+          ],
+          "construction": true,
+          "fixed": true
+        },
+        {
+          "start_mm": [
+            0.3,
+            4.7977748,
+            140.0
+          ],
+          "end_mm": [
+            0.3,
+            8.7977748,
+            140.0
+          ],
+          "construction": true,
+          "fixed": true
+        },
+        {
+          "start_mm": [
+            -1.7,
+            -43.2022252,
+            140.0
+          ],
+          "end_mm": [
+            2.3,
+            -43.2022252,
+            140.0
+          ],
+          "construction": true,
+          "fixed": true
+        },
+        {
+          "start_mm": [
+            0.3,
+            -45.2022252,
+            140.0
+          ],
+          "end_mm": [
+            0.3,
+            -41.2022252,
+            140.0
+          ],
+          "construction": true,
+          "fixed": true
+        },
+        {
+          "start_mm": [
+            0.3,
+            6.7977748,
+            140.0
+          ],
+          "end_mm": [
+            -4.0577871,
+            -43.0119601,
+            140.0
+          ],
+          "construction": true,
+          "fixed": true
+        },
+        {
+          "start_mm": [
+            0.3,
+            6.7977748,
+            140.0
+          ],
+          "end_mm": [
+            4.6577871,
+            -43.0119601,
+            140.0
+          ],
+          "construction": true,
+          "fixed": true
+        },
+        {
+          "start_mm": [
+            10.0,
+            -46.2022252,
+            140.0
+          ],
+          "end_mm": [
+            100.0,
+            -46.2022252,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            100.0,
+            -46.2022252,
+            140.0
+          ],
+          "end_mm": [
+            100.0,
+            -39.2022252,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            100.0,
+            -39.2022252,
+            140.0
+          ],
+          "end_mm": [
+            10.0,
+            -39.2022252,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            10.0,
+            -39.2022252,
+            140.0
+          ],
+          "end_mm": [
+            10.0,
+            -46.2022252,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            12.0,
+            -43.2022252,
+            140.0
+          ],
+          "end_mm": [
+            5.3,
+            -43.2022252,
+            140.0
+          ],
+          "construction": true,
+          "fixed": true
+        },
+        {
+          "start_mm": [
+            10.0,
+            -5.2022252,
+            140.0
+          ],
+          "end_mm": [
+            100.0,
+            -5.2022252,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            100.0,
+            -5.2022252,
+            140.0
+          ],
+          "end_mm": [
+            100.0,
+            1.7977748,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            100.0,
+            1.7977748,
+            140.0
+          ],
+          "end_mm": [
+            10.0,
+            1.7977748,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            10.0,
+            1.7977748,
+            140.0
+          ],
+          "end_mm": [
+            10.0,
+            -5.2022252,
+            140.0
+          ],
+          "construction": true,
+          "fixed": false
+        },
+        {
+          "start_mm": [
+            12.0,
+            -5.2022252,
+            140.0
+          ],
+          "end_mm": [
+            2.3,
+            -5.2022252,
+            140.0
+          ],
+          "construction": true,
+          "fixed": true
+        },
+        {
+          "start_mm": [
+            -108.0,
+            -27.9022252,
+            140.0
+          ],
+          "end_mm": [
+            -101.0,
+            -27.9022252,
+            140.0
+          ],
+          "construction": true,
+          "fixed": true
+        },
+        {
+          "start_mm": [
+            -108.0,
+            -22.9022252,
+            140.0
+          ],
+          "end_mm": [
+            -101.0,
+            -22.9022252,
+            140.0
+          ],
+          "construction": true,
+          "fixed": true
+        },
+        {
+          "start_mm": [
+            -108.0,
+            -17.9022252,
+            140.0
+          ],
+          "end_mm": [
+            -101.0,
+            -17.9022252,
+            140.0
+          ],
+          "construction": true,
+          "fixed": true
+        }
+      ],
+      "texts": [
+        "MANUAL ZERO  |  s = 0 mm  |  theta = 0 deg",
+        "INITIAL TEST ONLY:  s +/-5 mm   |   theta +/-5 deg",
+        "REFERENCE ONLY - NO SOLIDS / NO SWITCHES",
+        "FRONT GAP",
+        "63.60 mm",
+        "REAR CHECK",
+        "49.40 mm",
+        "PEN TOWARD FRONT (-Y)",
+        "ARM PARALLEL TO RAILS"
+      ],
+      "visible": true
+    },
+    {
+      "name": "02 Pen holder ink index - theta zero",
+      "lines": [
+        {
+          "start_mm": [
+            0.3,
+            13.7977748,
+            121.3
+          ],
+          "end_mm": [
+            0.3,
+            15.2977748,
+            121.3
+          ],
+          "construction": true,
+          "fixed": true
+        }
+      ],
+      "texts": [],
+      "visible": true
+    },
+    {
+      "name": "03 Bar ink index - theta zero",
+      "lines": [
+        {
+          "start_mm": [
+            0.3,
+            18.7977748,
+            109.3
+          ],
+          "end_mm": [
+            0.3,
+            20.7977748,
+            109.3
+          ],
+          "construction": true,
+          "fixed": true
+        }
+      ],
+      "texts": [],
+      "visible": true
+    }
+  ],
+  "planes": [
+    {
+      "name": "01 Manual zero - top alignment plane",
+      "origin_mm": [
+        0.0,
+        0.0,
+        140.0
+      ]
+    },
+    {
+      "name": "02 Pen holder ink index - theta zero plane",
+      "origin_mm": [
+        0.0,
+        0.0,
+        121.3
+      ]
+    },
+    {
+      "name": "03 Bar ink index - theta zero plane",
+      "origin_mm": [
+        0.0,
+        0.0,
+        109.3
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "ManualZeroFrontGap",
+      "value": 6.3597774795,
+      "unit": "mm"
+    },
+    {
+      "name": "ManualZeroRearGap",
+      "value": 4.9402225205,
+      "unit": "mm"
+    },
+    {
+      "name": "ManualTestTravel",
+      "value": 0.5,
+      "unit": "mm"
+    },
+    {
+      "name": "ManualTestAngle",
+      "value": 0.0872664626,
+      "unit": "deg"
+    },
+    {
+      "name": "ManualZeroPivotX",
+      "value": 0.03,
+      "unit": "mm"
+    },
+    {
+      "name": "ManualZeroPivotY",
+      "value": 0.6797774795,
+      "unit": "mm"
+    }
+  ],
+  "grounded": true,
+  "transform": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ]
+}

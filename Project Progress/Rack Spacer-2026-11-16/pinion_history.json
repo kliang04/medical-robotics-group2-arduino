@@ -1,0 +1,466 @@
+{
+  "file": {
+    "name": "Pinion",
+    "id": "urn:adsk.wipprod:dm.lineage:rS3710mtT2aXR6HJ6CL6kA",
+    "version": 1,
+    "latest_version": 1,
+    "folder": "Medical Robot V3 Redone",
+    "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+    "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOnJTMzcxMG10VDJhWFI2SEo2Q0w2a0E"
+  },
+  "design_type": 1,
+  "design_intent": 0,
+  "timeline_count": 3,
+  "timeline": [
+    {
+      "index": 0,
+      "type": "adsk::fusion::Sketch",
+      "name": "\u8349\u56fe1"
+    },
+    {
+      "index": 2,
+      "type": "adsk::fusion::ExtrudeFeature",
+      "name": "Extrude3"
+    }
+  ],
+  "features": [
+    {
+      "name": "Extrude1",
+      "type": "adsk::fusion::ExtrudeFeature",
+      "operation": 3,
+      "extentType": 0,
+      "profile_type": "adsk::fusion::Profile",
+      "sketch": "Base Circle",
+      "profile_index": 1
+    },
+    {
+      "name": "Extrude2",
+      "type": "adsk::fusion::ExtrudeFeature",
+      "operation": 0,
+      "extentType": 0,
+      "profile_type": "adsk::fusion::Profile",
+      "sketch": "Gear Tooth",
+      "profile_index": 1
+    },
+    {
+      "name": "C-Pattern1",
+      "type": "adsk::fusion::CircularPatternFeature"
+    },
+    {
+      "name": "Extrude3",
+      "type": "adsk::fusion::ExtrudeFeature",
+      "index": 2,
+      "operation": 1,
+      "extentType": 0,
+      "profile_type": "adsk::fusion::Profile",
+      "sketch": "\u8349\u56fe1",
+      "profile_index": 5
+    }
+  ],
+  "sketches": [
+    {
+      "name": "\u8349\u56fe1",
+      "profiles": 5,
+      "curves": [
+        {
+          "type": "adsk::fusion::SketchCircle",
+          "construction": false,
+          "centerSketchPoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "radius_mm": 7.5
+        },
+        {
+          "type": "adsk::fusion::SketchLine",
+          "construction": false,
+          "startSketchPoint": [
+            0.0,
+            1.5500000000000003,
+            0.0
+          ],
+          "endSketchPoint": [
+            2.0248456731316584,
+            1.5500000000000003,
+            0.0
+          ]
+        },
+        {
+          "type": "adsk::fusion::SketchLine",
+          "construction": false,
+          "startSketchPoint": [
+            0.0,
+            1.5500000000000003,
+            0.0
+          ],
+          "endSketchPoint": [
+            -2.0248456731316584,
+            1.5500000000000005,
+            0.0
+          ]
+        },
+        {
+          "type": "adsk::fusion::SketchArc",
+          "construction": false,
+          "startSketchPoint": [
+            -2.0248456731316584,
+            1.5500000000000005,
+            0.0
+          ],
+          "endSketchPoint": [
+            2.0248456731316584,
+            1.5500000000000003,
+            0.0
+          ],
+          "centerSketchPoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "radius_mm": 2.55
+        },
+        {
+          "type": "adsk::fusion::SketchCircle",
+          "construction": false,
+          "centerSketchPoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "radius_mm": 8.625
+        },
+        {
+          "type": "adsk::fusion::SketchCircle",
+          "construction": false,
+          "centerSketchPoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "radius_mm": 10.5
+        },
+        {
+          "type": "adsk::fusion::SketchCircle",
+          "construction": false,
+          "centerSketchPoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "radius_mm": 12.000000000000004
+        },
+        {
+          "type": "adsk::fusion::SketchArc",
+          "construction": false,
+          "startSketchPoint": [
+            2.083778163053877,
+            11.817693212243846,
+            0.0
+          ],
+          "endSketchPoint": [
+            0.0,
+            12.000000178813934,
+            0.0
+          ],
+          "centerSketchPoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "radius_mm": 12.000000178813934
+        },
+        {
+          "type": "adsk::fusion::SketchLine",
+          "construction": true,
+          "startSketchPoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "endSketchPoint": [
+            2.083778163053877,
+            11.817693212243846,
+            0.0
+          ]
+        },
+        {
+          "type": "adsk::fusion::SketchLine",
+          "construction": true,
+          "startSketchPoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "endSketchPoint": [
+            0.0,
+            12.000000178813934,
+            0.0
+          ]
+        },
+        {
+          "type": "adsk::fusion::SketchArc",
+          "construction": false,
+          "startSketchPoint": [
+            0.0,
+            10.499999765306711,
+            0.0
+          ],
+          "endSketchPoint": [
+            -1.8233058247487064,
+            10.340481175500413,
+            0.0
+          ],
+          "centerSketchPoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "radius_mm": 10.499999765306711
+        },
+        {
+          "type": "adsk::fusion::SketchLine",
+          "construction": true,
+          "startSketchPoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "endSketchPoint": [
+            0.0,
+            10.499999765306711,
+            0.0
+          ]
+        },
+        {
+          "type": "adsk::fusion::SketchLine",
+          "construction": true,
+          "startSketchPoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "endSketchPoint": [
+            -1.8233058247487064,
+            10.340481175500413,
+            0.0
+          ]
+        },
+        {
+          "type": "adsk::fusion::SketchArc",
+          "construction": false,
+          "startSketchPoint": [
+            1.8233058247487064,
+            10.340481175500413,
+            0.0
+          ],
+          "endSketchPoint": [
+            0.0,
+            10.499999765306711,
+            0.0
+          ],
+          "centerSketchPoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "radius_mm": 10.499999765306711
+        },
+        {
+          "type": "adsk::fusion::SketchArc",
+          "construction": false,
+          "startSketchPoint": [
+            0.0,
+            12.000000178813934,
+            0.0
+          ],
+          "endSketchPoint": [
+            -2.092185967484417,
+            11.816207605191938,
+            0.0
+          ],
+          "centerSketchPoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "radius_mm": 12.000000178813934
+        }
+      ],
+      "dimensions": [
+        {
+          "type": "adsk::fusion::SketchDiameterDimension",
+          "name": "d1",
+          "expression": "15 mm"
+        },
+        {
+          "type": "adsk::fusion::SketchDiameterDimension",
+          "name": "d2",
+          "expression": "5.1 mm"
+        },
+        {
+          "type": "adsk::fusion::SketchLinearDimension",
+          "name": "d3",
+          "expression": "1.55 mm"
+        },
+        {
+          "type": "adsk::fusion::SketchDiameterDimension",
+          "name": "d4",
+          "expression": "17.25 mm"
+        },
+        {
+          "type": "adsk::fusion::SketchDiameterDimension",
+          "name": "d5",
+          "expression": "21 mm"
+        },
+        {
+          "type": "adsk::fusion::SketchDiameterDimension",
+          "name": "d6",
+          "expression": "24 mm"
+        },
+        {
+          "type": "adsk::fusion::SketchAngularDimension",
+          "name": "d7",
+          "expression": "10 deg"
+        },
+        {
+          "type": "adsk::fusion::SketchAngularDimension",
+          "name": "d8",
+          "expression": "10 deg"
+        }
+      ],
+      "index": 0
+    },
+    {
+      "name": "Base Circle",
+      "profiles": 1,
+      "curves": [
+        {
+          "type": "adsk::fusion::SketchCircle",
+          "construction": false,
+          "centerSketchPoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "radius_mm": 8.7645
+        }
+      ],
+      "dimensions": []
+    },
+    {
+      "name": "Gear Tooth",
+      "profiles": 1,
+      "curves": [
+        {
+          "type": "adsk::fusion::SketchFittedSpline",
+          "construction": false,
+          "startSketchPoint": [
+            9.791583125453919,
+            -1.2157712878086042,
+            0.0
+          ],
+          "endSketchPoint": [
+            11.991874428301992,
+            -0.441528816541754,
+            0.0
+          ]
+        },
+        {
+          "type": "adsk::fusion::SketchFittedSpline",
+          "construction": false,
+          "startSketchPoint": [
+            9.791583125453919,
+            1.2157712878086042,
+            0.0
+          ],
+          "endSketchPoint": [
+            11.991874428301992,
+            0.441528816541754,
+            0.0
+          ]
+        },
+        {
+          "type": "adsk::fusion::SketchArc",
+          "construction": false,
+          "startSketchPoint": [
+            11.991874428301992,
+            -0.441528816541754,
+            0.0
+          ],
+          "endSketchPoint": [
+            11.991874428301992,
+            0.441528816541754,
+            0.0
+          ],
+          "centerSketchPoint": [
+            5.684341886080801e-13,
+            -7.105427357601002e-14,
+            0.0
+          ],
+          "radius_mm": 11.999999999999693
+        },
+        {
+          "type": "adsk::fusion::SketchLine",
+          "construction": false,
+          "startSketchPoint": [
+            8.687786640790238,
+            -1.0787184684182811,
+            0.0
+          ],
+          "endSketchPoint": [
+            9.791583125453919,
+            -1.2157712878086042,
+            0.0
+          ]
+        },
+        {
+          "type": "adsk::fusion::SketchLine",
+          "construction": false,
+          "startSketchPoint": [
+            8.687786640790238,
+            1.0787184684182811,
+            0.0
+          ],
+          "endSketchPoint": [
+            9.791583125453919,
+            1.2157712878086042,
+            0.0
+          ]
+        },
+        {
+          "type": "adsk::fusion::SketchLine",
+          "construction": false,
+          "startSketchPoint": [
+            8.687786640790238,
+            -1.0787184684182811,
+            0.0
+          ],
+          "endSketchPoint": [
+            8.687786640790238,
+            1.0787184684182811,
+            0.0
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    {
+      "name": "Diametrial Pitch Circle",
+      "profiles": 0,
+      "curves": [
+        {
+          "type": "adsk::fusion::SketchCircle",
+          "construction": true,
+          "centerSketchPoint": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "radius_mm": 10.5
+        }
+      ],
+      "dimensions": []
+    }
+  ]
+}

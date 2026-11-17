@@ -1,0 +1,66 @@
+{
+  "file": "F:\\MEng\\7MRI0060 Applied Medical Robotics (26~27 SEM1)\\Project Progress\\Pen Holder Fit-2026-11-17\\Pen_Holder_V2_Fit.stl",
+  "sha256": "cc041b690fb5a07a9226a32249fbd7a13b65390013ecc70a6765be9b647e1ec0",
+  "method": "Independent binary STL parsing and edge topology; local D-hole planar facet and bounding-box checks. Curved XY extrema allow 0.001 mm chord approximation; planar Z allows 0.00001 mm. No CAD or UI access. No general self-intersection test.",
+  "triangles": 2346,
+  "vertices": 1169,
+  "edges": 3519,
+  "components": 1,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "winding_mismatches": 0,
+  "degenerate_triangles": 0,
+  "duplicate_triangles": 0,
+  "topology_passed": true,
+  "min_mm": [
+    -9.699437141418457,
+    -59.70000076293945,
+    0
+  ],
+  "max_mm": [
+    9.699437141418457,
+    9,
+    15.25
+  ],
+  "bbox_errors": {
+    "min_mm": [
+      0.0005628585815422582,
+      -7.629394502828291e-7,
+      0
+    ],
+    "max_mm": [
+      -0.0005628585815422582,
+      0,
+      0
+    ]
+  },
+  "bbox_tolerance_mm": [
+    0.001,
+    0.001,
+    0.00001
+  ],
+  "bbox_passed": true,
+  "signed_volume_mm3": 9569.9685209325,
+  "expected_cad_volume_mm3": 9572.073069552425,
+  "volume_error_mm3": -2.104548619925481,
+  "volume_relative_error": -0.00021986340938200615,
+  "volume_passed": true,
+  "D_hole": {
+    "vertical_surface_triangles": 82,
+    "min_mm": [
+      -1.5489447116851807,
+      -1.5499999523162842,
+      0
+    ],
+    "max_mm": [
+      1.5489447116851807,
+      1.100000023841858,
+      15.25
+    ],
+    "flat_y_mm": 1.1,
+    "flat_area_mm2": 33.30650198459625,
+    "expected_flat_area_mm2": 33.306502743458374,
+    "passed": true
+  },
+  "passed": true
+}

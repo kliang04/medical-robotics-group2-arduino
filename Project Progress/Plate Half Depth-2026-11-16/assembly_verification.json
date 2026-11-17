@@ -1,0 +1,206 @@
+{
+  "assembly": {
+    "name": "Assembled Robot V3 Redone",
+    "id": "urn:adsk.wipprod:dm.lineage:8x7h0e3pSD-xEBMJdair7g",
+    "version": 3,
+    "latest_version": 3,
+    "folder": "Medical Robot V3 Redone",
+    "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+    "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOjh4N2gwZTNwU0QteEVCTUpkYWlyN2c"
+  },
+  "occurrences": 13,
+  "unchanged_other_occurrences": [
+    "Empty Stand:1",
+    "Motor Case V2:1",
+    "Empty Stand:2",
+    "EMG30:1",
+    "Pinion:1",
+    "Guide Rail:1",
+    "Guide Rail:2",
+    "Rack:1",
+    "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder:1",
+    "Bar V3:1",
+    "Pen Holder V2:1",
+    "Pen:1"
+  ],
+  "discrepancies": [],
+  "constraints_unchanged": true,
+  "constraints": [
+    {
+      "name": "\u7ea6\u675f 1",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 2",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 3",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 4",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 5",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 6",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 7",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 8",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 9",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 10",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 11",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 12",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 13",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 14",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 15",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 16",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 17",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 25",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 26",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 27",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 28",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 29",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 30",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 31",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 32",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 33",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 34",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 35",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 36",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 37",
+      "health": 0,
+      "suppressed": false
+    }
+  ],
+  "original_files_unchanged": true,
+  "original_files": {
+    "urn:adsk.wipprod:dm.lineage:24-Xxd0fSIS82u9q2HUZLg": {
+      "name": "Top Plate V3",
+      "id": "urn:adsk.wipprod:dm.lineage:24-Xxd0fSIS82u9q2HUZLg",
+      "version": 1,
+      "latest_version": 1,
+      "folder": "Medical Robot V3",
+      "folder_id": "urn:adsk.wipprod:fs.folder:co.PLEkHomlQ7CE6D8vL4miew",
+      "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28uUExFa0hvbWxRN0NFNkQ4dkw0bWlldw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOjI0LVh4ZDBmU0lTODJ1OXEySFVaTGc"
+    },
+    "urn:adsk.wipprod:dm.lineage:lU3YmXd1RX2ctD6akf078g": {
+      "name": "Assembled Robot V3",
+      "id": "urn:adsk.wipprod:dm.lineage:lU3YmXd1RX2ctD6akf078g",
+      "version": 1,
+      "latest_version": 1,
+      "folder": "Medical Robot V3",
+      "folder_id": "urn:adsk.wipprod:fs.folder:co.PLEkHomlQ7CE6D8vL4miew",
+      "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28uUExFa0hvbWxRN0NFNkQ4dkw0bWlldw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOmxVM1ltWGQxUlgyY3RENmFrZjA3OGc"
+    }
+  },
+  "all_references_in_copy_folder": true,
+  "timeline_before": 45,
+  "timeline_after": 45,
+  "pose_snapshot_added": false,
+  "verified": true
+}

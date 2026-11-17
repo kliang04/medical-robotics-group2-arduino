@@ -1,0 +1,1972 @@
+﻿theta_deg,s_mm,status,contact_pairs
+-180,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+-180,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+-180,-60,clear sampled pose,
+-180,-55,clear sampled pose,
+-180,-50,clear sampled pose,
+-180,-45,clear sampled pose,
+-180,-40,clear sampled pose,
+-180,-35,clear sampled pose,
+-180,-30,clear sampled pose,
+-180,-25,clear sampled pose,
+-180,-20,clear sampled pose,
+-180,-15,clear sampled pose,
+-180,-10,clear sampled pose,
+-180,-5,clear sampled pose,
+-180,0,clear sampled pose,
+-180,5,clear sampled pose,
+-180,10,clear sampled pose,
+-180,15,clear sampled pose,
+-180,20,clear sampled pose,
+-180,25,clear sampled pose,
+-180,30,external collision,Pen:1 / Top Plate V3:1: 47.9818 mm3
+-180,35,external collision,Pen:1 / Top Plate V3:1: 284.262 mm3
+-180,40,external collision,Pen:1 / Top Plate V3:1: 344.717 mm3
+-180,45,external collision,Pen:1 / Top Plate V3:1: 108.437 mm3
+-180,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+-180,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+-180,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+-175,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+-175,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+-175,-60,clear sampled pose,
+-175,-55,clear sampled pose,
+-175,-50,clear sampled pose,
+-175,-45,clear sampled pose,
+-175,-40,clear sampled pose,
+-175,-35,clear sampled pose,
+-175,-30,clear sampled pose,
+-175,-25,clear sampled pose,
+-175,-20,clear sampled pose,
+-175,-15,clear sampled pose,
+-175,-10,clear sampled pose,
+-175,-5,clear sampled pose,
+-175,0,clear sampled pose,
+-175,5,clear sampled pose,
+-175,10,clear sampled pose,
+-175,15,clear sampled pose,
+-175,20,clear sampled pose,
+-175,25,clear sampled pose,
+-175,30,external collision,Pen:1 / Top Plate V3:1: 40.8318 mm3
+-175,35,external collision,Pen:1 / Top Plate V3:1: 275.318 mm3
+-175,40,external collision,Pen:1 / Top Plate V3:1: 351.867 mm3
+-175,45,external collision,Pen:1 / Top Plate V3:1: 117.381 mm3
+-175,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+-175,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+-175,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+-170,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+-170,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+-170,-60,clear sampled pose,
+-170,-55,clear sampled pose,
+-170,-50,clear sampled pose,
+-170,-45,clear sampled pose,
+-170,-40,clear sampled pose,
+-170,-35,clear sampled pose,
+-170,-30,clear sampled pose,
+-170,-25,clear sampled pose,
+-170,-20,clear sampled pose,
+-170,-15,clear sampled pose,
+-170,-10,clear sampled pose,
+-170,-5,clear sampled pose,
+-170,0,clear sampled pose,
+-170,5,clear sampled pose,
+-170,10,clear sampled pose,
+-170,15,clear sampled pose,
+-170,20,clear sampled pose,
+-170,25,clear sampled pose,
+-170,30,external collision,Pen:1 / Top Plate V3:1: 21.5921 mm3
+-170,35,external collision,Pen:1 / Top Plate V3:1: 247.882 mm3
+-170,40,external collision,Pen:1 / Top Plate V3:1: 371.107 mm3
+-170,45,external collision,Pen:1 / Top Plate V3:1: 144.817 mm3
+-170,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+-170,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+-170,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+-165,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+-165,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+-165,-60,clear sampled pose,
+-165,-55,clear sampled pose,
+-165,-50,clear sampled pose,
+-165,-45,clear sampled pose,
+-165,-40,clear sampled pose,
+-165,-35,clear sampled pose,
+-165,-30,clear sampled pose,
+-165,-25,clear sampled pose,
+-165,-20,clear sampled pose,
+-165,-15,clear sampled pose,
+-165,-10,clear sampled pose,
+-165,-5,clear sampled pose,
+-165,0,clear sampled pose,
+-165,5,clear sampled pose,
+-165,10,clear sampled pose,
+-165,15,clear sampled pose,
+-165,20,clear sampled pose,
+-165,25,clear sampled pose,
+-165,30,external collision,Pen:1 / Top Plate V3:1: 0.606498 mm3
+-165,35,external collision,Pen:1 / Top Plate V3:1: 201.053 mm3
+-165,40,external collision,Pen:1 / Top Plate V3:1: 392.093 mm3
+-165,45,external collision,Pen:1 / Top Plate V3:1: 191.647 mm3
+-165,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+-165,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+-165,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+-160,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+-160,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+-160,-60,clear sampled pose,
+-160,-55,clear sampled pose,
+-160,-50,clear sampled pose,
+-160,-45,clear sampled pose,
+-160,-40,clear sampled pose,
+-160,-35,clear sampled pose,
+-160,-30,clear sampled pose,
+-160,-25,clear sampled pose,
+-160,-20,clear sampled pose,
+-160,-15,clear sampled pose,
+-160,-10,clear sampled pose,
+-160,-5,clear sampled pose,
+-160,0,clear sampled pose,
+-160,5,clear sampled pose,
+-160,10,clear sampled pose,
+-160,15,clear sampled pose,
+-160,20,clear sampled pose,
+-160,25,clear sampled pose,
+-160,30,clear sampled pose,
+-160,35,external collision,Pen:1 / Top Plate V3:1: 136.077 mm3
+-160,40,external collision,Pen:1 / Top Plate V3:1: 365.433 mm3
+-160,45,external collision,Pen:1 / Top Plate V3:1: 256.622 mm3
+-160,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+-160,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+-160,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+-155,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+-155,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+-155,-60,clear sampled pose,
+-155,-55,clear sampled pose,
+-155,-50,clear sampled pose,
+-155,-45,clear sampled pose,
+-155,-40,clear sampled pose,
+-155,-35,clear sampled pose,
+-155,-30,clear sampled pose,
+-155,-25,clear sampled pose,
+-155,-20,clear sampled pose,
+-155,-15,clear sampled pose,
+-155,-10,clear sampled pose,
+-155,-5,clear sampled pose,
+-155,0,clear sampled pose,
+-155,5,clear sampled pose,
+-155,10,clear sampled pose,
+-155,15,clear sampled pose,
+-155,20,clear sampled pose,
+-155,25,clear sampled pose,
+-155,30,clear sampled pose,
+-155,35,external collision,Pen:1 / Top Plate V3:1: 60.4856 mm3
+-155,40,external collision,Pen:1 / Top Plate V3:1: 298.772 mm3
+-155,45,external collision,Pen:1 / Top Plate V3:1: 332.214 mm3
+-155,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+-155,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+-155,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+-150,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+-150,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+-150,-60,clear sampled pose,
+-150,-55,clear sampled pose,
+-150,-50,clear sampled pose,
+-150,-45,clear sampled pose,
+-150,-40,clear sampled pose,
+-150,-35,clear sampled pose,
+-150,-30,clear sampled pose,
+-150,-25,clear sampled pose,
+-150,-20,clear sampled pose,
+-150,-15,clear sampled pose,
+-150,-10,clear sampled pose,
+-150,-5,clear sampled pose,
+-150,0,clear sampled pose,
+-150,5,clear sampled pose,
+-150,10,clear sampled pose,
+-150,15,clear sampled pose,
+-150,20,clear sampled pose,
+-150,25,clear sampled pose,
+-150,30,clear sampled pose,
+-150,35,external collision,Pen:1 / Top Plate V3:1: 0.655183 mm3
+-150,40,external collision,Pen:1 / Top Plate V3:1: 201.301 mm3
+-150,45,external collision,Pen:1 / Top Plate V3:1: 392.044 mm3
+-150,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+-150,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+-150,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+-145,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+-145,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+-145,-60,clear sampled pose,
+-145,-55,clear sampled pose,
+-145,-50,clear sampled pose,
+-145,-45,clear sampled pose,
+-145,-40,clear sampled pose,
+-145,-35,clear sampled pose,
+-145,-30,clear sampled pose,
+-145,-25,clear sampled pose,
+-145,-20,clear sampled pose,
+-145,-15,clear sampled pose,
+-145,-10,clear sampled pose,
+-145,-5,clear sampled pose,
+-145,0,clear sampled pose,
+-145,5,clear sampled pose,
+-145,10,clear sampled pose,
+-145,15,clear sampled pose,
+-145,20,clear sampled pose,
+-145,25,clear sampled pose,
+-145,30,clear sampled pose,
+-145,35,clear sampled pose,
+-145,40,external collision,Pen:1 / Top Plate V3:1: 88.0112 mm3
+-145,45,external collision,Pen:1 / Top Plate V3:1: 326.787 mm3
+-145,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+-145,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+-145,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+-140,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+-140,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+-140,-60,clear sampled pose,
+-140,-55,clear sampled pose,
+-140,-50,clear sampled pose,
+-140,-45,clear sampled pose,
+-140,-40,clear sampled pose,
+-140,-35,clear sampled pose,
+-140,-30,clear sampled pose,
+-140,-25,clear sampled pose,
+-140,-20,clear sampled pose,
+-140,-15,clear sampled pose,
+-140,-10,clear sampled pose,
+-140,-5,clear sampled pose,
+-140,0,clear sampled pose,
+-140,5,clear sampled pose,
+-140,10,clear sampled pose,
+-140,15,clear sampled pose,
+-140,20,clear sampled pose,
+-140,25,clear sampled pose,
+-140,30,clear sampled pose,
+-140,35,clear sampled pose,
+-140,40,external collision,Pen:1 / Top Plate V3:1: 0.664633 mm3
+-140,45,external collision,Pen:1 / Top Plate V3:1: 201.349 mm3
+-140,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+-140,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+-140,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+-135,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+-135,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+-135,-60,clear sampled pose,
+-135,-55,clear sampled pose,
+-135,-50,clear sampled pose,
+-135,-45,clear sampled pose,
+-135,-40,clear sampled pose,
+-135,-35,clear sampled pose,
+-135,-30,clear sampled pose,
+-135,-25,clear sampled pose,
+-135,-20,clear sampled pose,
+-135,-15,clear sampled pose,
+-135,-10,clear sampled pose,
+-135,-5,clear sampled pose,
+-135,0,clear sampled pose,
+-135,5,clear sampled pose,
+-135,10,clear sampled pose,
+-135,15,clear sampled pose,
+-135,20,clear sampled pose,
+-135,25,clear sampled pose,
+-135,30,clear sampled pose,
+-135,35,clear sampled pose,
+-135,40,clear sampled pose,
+-135,45,external collision,Pen:1 / Top Plate V3:1: 62.1221 mm3
+-135,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+-135,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+-135,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+-130,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+-130,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+-130,-60,clear sampled pose,
+-130,-55,clear sampled pose,
+-130,-50,clear sampled pose,
+-130,-45,clear sampled pose,
+-130,-40,clear sampled pose,
+-130,-35,clear sampled pose,
+-130,-30,clear sampled pose,
+-130,-25,clear sampled pose,
+-130,-20,clear sampled pose,
+-130,-15,clear sampled pose,
+-130,-10,clear sampled pose,
+-130,-5,clear sampled pose,
+-130,0,clear sampled pose,
+-130,5,clear sampled pose,
+-130,10,clear sampled pose,
+-130,15,clear sampled pose,
+-130,20,clear sampled pose,
+-130,25,clear sampled pose,
+-130,30,clear sampled pose,
+-130,35,clear sampled pose,
+-130,40,clear sampled pose,
+-130,45,clear sampled pose,
+-130,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+-130,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+-130,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+-125,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+-125,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+-125,-60,clear sampled pose,
+-125,-55,clear sampled pose,
+-125,-50,clear sampled pose,
+-125,-45,clear sampled pose,
+-125,-40,clear sampled pose,
+-125,-35,clear sampled pose,
+-125,-30,clear sampled pose,
+-125,-25,clear sampled pose,
+-125,-20,clear sampled pose,
+-125,-15,clear sampled pose,
+-125,-10,clear sampled pose,
+-125,-5,clear sampled pose,
+-125,0,clear sampled pose,
+-125,5,clear sampled pose,
+-125,10,clear sampled pose,
+-125,15,clear sampled pose,
+-125,20,clear sampled pose,
+-125,25,clear sampled pose,
+-125,30,clear sampled pose,
+-125,35,clear sampled pose,
+-125,40,clear sampled pose,
+-125,45,clear sampled pose,
+-125,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+-125,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+-125,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+-120,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+-120,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+-120,-60,clear sampled pose,
+-120,-55,clear sampled pose,
+-120,-50,clear sampled pose,
+-120,-45,clear sampled pose,
+-120,-40,clear sampled pose,
+-120,-35,clear sampled pose,
+-120,-30,clear sampled pose,
+-120,-25,clear sampled pose,
+-120,-20,clear sampled pose,
+-120,-15,clear sampled pose,
+-120,-10,clear sampled pose,
+-120,-5,clear sampled pose,
+-120,0,clear sampled pose,
+-120,5,clear sampled pose,
+-120,10,clear sampled pose,
+-120,15,clear sampled pose,
+-120,20,clear sampled pose,
+-120,25,clear sampled pose,
+-120,30,clear sampled pose,
+-120,35,clear sampled pose,
+-120,40,clear sampled pose,
+-120,45,clear sampled pose,
+-120,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+-120,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+-120,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+-115,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+-115,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+-115,-60,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-115,-55,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-115,-50,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-115,-45,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-115,-40,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-115,-35,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-115,-30,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-115,-25,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-115,-20,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-115,-15,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-115,-10,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-115,-5,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-115,0,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-115,5,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-115,10,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-115,15,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-115,20,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-115,25,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-115,30,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-115,35,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-115,40,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-115,45,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-115,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+-115,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+-115,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+-110,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+-110,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+-110,-60,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-110,-55,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-110,-50,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-110,-45,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-110,-40,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-110,-35,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-110,-30,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-110,-25,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-110,-20,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-110,-15,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-110,-10,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-110,-5,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-110,0,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-110,5,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-110,10,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-110,15,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-110,20,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-110,25,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-110,30,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-110,35,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-110,40,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-110,45,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-110,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+-110,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+-110,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+-105,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3 | Pen:1 / Bar V3:1: 141.457 mm3
+-105,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3 | Pen:1 / Bar V3:1: 141.457 mm3
+-105,-60,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+-105,-55,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+-105,-50,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+-105,-45,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+-105,-40,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+-105,-35,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+-105,-30,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+-105,-25,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+-105,-20,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+-105,-15,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+-105,-10,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+-105,-5,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+-105,0,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+-105,5,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+-105,10,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+-105,15,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+-105,20,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+-105,25,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+-105,30,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+-105,35,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+-105,40,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+-105,45,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+-105,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3 | Pen:1 / Bar V3:1: 141.457 mm3
+-105,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3 | Pen:1 / Bar V3:1: 141.457 mm3
+-105,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3 | Pen:1 / Bar V3:1: 141.457 mm3
+-100,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3 | Pen:1 / Bar V3:1: 551.59 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 12.9804 mm3
+-100,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3 | Pen:1 / Bar V3:1: 551.59 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 12.9804 mm3
+-100,-60,internal rotation collision,Pen:1 / Bar V3:1: 551.59 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 12.9804 mm3
+-100,-55,internal rotation collision,Pen:1 / Bar V3:1: 551.59 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 12.9804 mm3
+-100,-50,internal rotation collision,Pen:1 / Bar V3:1: 551.59 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 12.9804 mm3
+-100,-45,internal rotation collision,Pen:1 / Bar V3:1: 551.59 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 12.9804 mm3
+-100,-40,internal rotation collision,Pen:1 / Bar V3:1: 551.59 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 12.9804 mm3
+-100,-35,internal rotation collision,Pen:1 / Bar V3:1: 551.59 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 12.9804 mm3
+-100,-30,internal rotation collision,Pen:1 / Bar V3:1: 551.59 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 12.9804 mm3
+-100,-25,internal rotation collision,Pen:1 / Bar V3:1: 551.59 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 12.9804 mm3
+-100,-20,internal rotation collision,Pen:1 / Bar V3:1: 551.59 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 12.9804 mm3
+-100,-15,internal rotation collision,Pen:1 / Bar V3:1: 551.59 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 12.9804 mm3
+-100,-10,internal rotation collision,Pen:1 / Bar V3:1: 551.59 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 12.9804 mm3
+-100,-5,internal rotation collision,Pen:1 / Bar V3:1: 551.59 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 12.9804 mm3
+-100,0,internal rotation collision,Pen:1 / Bar V3:1: 551.59 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 12.9804 mm3
+-100,5,internal rotation collision,Pen:1 / Bar V3:1: 551.59 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 12.9804 mm3
+-100,10,internal rotation collision,Pen:1 / Bar V3:1: 551.59 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 12.9804 mm3
+-100,15,internal rotation collision,Pen:1 / Bar V3:1: 551.59 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 12.9804 mm3
+-100,20,internal rotation collision,Pen:1 / Bar V3:1: 551.59 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 12.9804 mm3
+-100,25,internal rotation collision,Pen:1 / Bar V3:1: 551.59 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 12.9804 mm3
+-100,30,internal rotation collision,Pen:1 / Bar V3:1: 551.59 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 12.9804 mm3
+-100,35,internal rotation collision,Pen:1 / Bar V3:1: 551.59 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 12.9804 mm3
+-100,40,internal rotation collision,Pen:1 / Bar V3:1: 551.59 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 12.9804 mm3
+-100,45,internal rotation collision,Pen:1 / Bar V3:1: 551.59 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 12.9804 mm3
+-100,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3 | Pen:1 / Bar V3:1: 551.59 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 12.9804 mm3
+-100,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3 | Pen:1 / Bar V3:1: 551.59 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 12.9804 mm3
+-100,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3 | Pen:1 / Bar V3:1: 551.59 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 12.9804 mm3
+-95,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3 | Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-95,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3 | Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-95,-60,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-95,-55,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-95,-50,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-95,-45,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-95,-40,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-95,-35,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-95,-30,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-95,-25,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-95,-20,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-95,-15,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-95,-10,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-95,-5,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-95,0,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-95,5,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-95,10,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-95,15,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-95,20,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-95,25,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-95,30,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-95,35,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-95,40,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-95,45,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-95,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3 | Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-95,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3 | Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-95,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3 | Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-90,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3 | Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 77.4686 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 35.4142 mm3
+-90,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3 | Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 77.4686 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 35.4142 mm3
+-90,-60,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 77.4686 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 35.4142 mm3
+-90,-55,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 77.4686 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 35.4142 mm3
+-90,-50,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 77.4686 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 35.4142 mm3
+-90,-45,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 77.4686 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 35.4142 mm3
+-90,-40,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 77.4686 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 35.4142 mm3
+-90,-35,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 77.4686 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 35.4142 mm3
+-90,-30,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 77.4686 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 35.4142 mm3
+-90,-25,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 77.4686 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 35.4142 mm3
+-90,-20,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 77.4686 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 35.4142 mm3
+-90,-15,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 77.4686 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 35.4142 mm3
+-90,-10,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 77.4686 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 35.4142 mm3
+-90,-5,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 77.4686 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 35.4142 mm3
+-90,0,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 77.4686 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 35.4142 mm3
+-90,5,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 77.4686 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 35.4142 mm3
+-90,10,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 77.4686 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 35.4142 mm3
+-90,15,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 77.4686 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 35.4142 mm3
+-90,20,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 77.4686 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 35.4142 mm3
+-90,25,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 77.4686 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 35.4142 mm3
+-90,30,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 77.4686 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 35.4142 mm3
+-90,35,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 77.4686 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 35.4142 mm3
+-90,40,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 77.4686 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 35.4142 mm3
+-90,45,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 77.4686 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 35.4142 mm3
+-90,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3 | Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 77.4686 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 35.4142 mm3
+-90,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3 | Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 77.4686 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 35.4142 mm3
+-90,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3 | Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 77.4686 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 35.4142 mm3
+-85,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3 | Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-85,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3 | Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-85,-60,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-85,-55,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-85,-50,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-85,-45,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-85,-40,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-85,-35,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-85,-30,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-85,-25,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-85,-20,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-85,-15,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-85,-10,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-85,-5,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-85,0,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-85,5,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-85,10,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-85,15,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-85,20,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-85,25,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-85,30,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-85,35,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-85,40,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-85,45,internal rotation collision,Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-85,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3 | Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-85,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3 | Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-85,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3 | Pen:1 / Bar V3:1: 785.398 mm3 | Pen:1 / Rack:1: 65.2495 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 29.8283 mm3
+-80,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3 | Pen:1 / Bar V3:1: 493.751 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 11.1557 mm3
+-80,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3 | Pen:1 / Bar V3:1: 493.751 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 11.1557 mm3
+-80,-60,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 11.1557 mm3
+-80,-55,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 11.1557 mm3
+-80,-50,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 11.1557 mm3
+-80,-45,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 11.1557 mm3
+-80,-40,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 11.1557 mm3
+-80,-35,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 11.1557 mm3
+-80,-30,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 11.1557 mm3
+-80,-25,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 11.1557 mm3
+-80,-20,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 11.1557 mm3
+-80,-15,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 11.1557 mm3
+-80,-10,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 11.1557 mm3
+-80,-5,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 11.1557 mm3
+-80,0,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 11.1557 mm3
+-80,5,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 11.1557 mm3
+-80,10,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 11.1557 mm3
+-80,15,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 11.1557 mm3
+-80,20,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 11.1557 mm3
+-80,25,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 11.1557 mm3
+-80,30,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 11.1557 mm3
+-80,35,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 11.1557 mm3
+-80,40,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 11.1557 mm3
+-80,45,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 11.1557 mm3
+-80,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3 | Pen:1 / Bar V3:1: 493.751 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 11.1557 mm3
+-80,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3 | Pen:1 / Bar V3:1: 493.751 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 11.1557 mm3
+-80,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3 | Pen:1 / Bar V3:1: 493.751 mm3 | Pen:1 / Rack:1: 32.6783 mm3 | Pen:1 / Rack Bar Spacer 4mm:1: 11.1557 mm3
+-75,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3 | Pen:1 / Bar V3:1: 93.0019 mm3
+-75,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3 | Pen:1 / Bar V3:1: 93.0019 mm3
+-75,-60,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+-75,-55,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+-75,-50,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+-75,-45,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+-75,-40,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+-75,-35,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+-75,-30,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+-75,-25,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+-75,-20,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+-75,-15,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+-75,-10,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+-75,-5,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+-75,0,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+-75,5,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+-75,10,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+-75,15,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+-75,20,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+-75,25,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+-75,30,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+-75,35,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+-75,40,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+-75,45,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+-75,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3 | Pen:1 / Bar V3:1: 93.0019 mm3
+-75,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3 | Pen:1 / Bar V3:1: 93.0019 mm3
+-75,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3 | Pen:1 / Bar V3:1: 93.0019 mm3
+-70,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+-70,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+-70,-60,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-70,-55,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-70,-50,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-70,-45,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-70,-40,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-70,-35,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-70,-30,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-70,-25,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-70,-20,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-70,-15,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-70,-10,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-70,-5,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-70,0,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-70,5,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-70,10,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-70,15,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-70,20,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-70,25,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-70,30,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-70,35,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-70,40,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-70,45,external collision,Pen:1 / Top Plate V3:1: 87.383 mm3
+-70,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+-70,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+-70,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+-65,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+-65,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+-65,-60,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-65,-55,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-65,-50,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-65,-45,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-65,-40,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-65,-35,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-65,-30,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-65,-25,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-65,-20,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-65,-15,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-65,-10,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-65,-5,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-65,0,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-65,5,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-65,10,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-65,15,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-65,20,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-65,25,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-65,30,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-65,35,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-65,40,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-65,45,external collision,Pen:1 / Top Plate V3:1: 0.0804579 mm3
+-65,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+-65,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+-65,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+-60,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+-60,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+-60,-60,clear sampled pose,
+-60,-55,clear sampled pose,
+-60,-50,clear sampled pose,
+-60,-45,clear sampled pose,
+-60,-40,clear sampled pose,
+-60,-35,clear sampled pose,
+-60,-30,clear sampled pose,
+-60,-25,clear sampled pose,
+-60,-20,clear sampled pose,
+-60,-15,clear sampled pose,
+-60,-10,clear sampled pose,
+-60,-5,clear sampled pose,
+-60,0,clear sampled pose,
+-60,5,clear sampled pose,
+-60,10,clear sampled pose,
+-60,15,clear sampled pose,
+-60,20,clear sampled pose,
+-60,25,clear sampled pose,
+-60,30,clear sampled pose,
+-60,35,clear sampled pose,
+-60,40,clear sampled pose,
+-60,45,clear sampled pose,
+-60,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+-60,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+-60,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+-55,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+-55,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+-55,-60,clear sampled pose,
+-55,-55,clear sampled pose,
+-55,-50,clear sampled pose,
+-55,-45,clear sampled pose,
+-55,-40,clear sampled pose,
+-55,-35,clear sampled pose,
+-55,-30,clear sampled pose,
+-55,-25,clear sampled pose,
+-55,-20,clear sampled pose,
+-55,-15,clear sampled pose,
+-55,-10,clear sampled pose,
+-55,-5,clear sampled pose,
+-55,0,clear sampled pose,
+-55,5,clear sampled pose,
+-55,10,clear sampled pose,
+-55,15,clear sampled pose,
+-55,20,clear sampled pose,
+-55,25,clear sampled pose,
+-55,30,clear sampled pose,
+-55,35,clear sampled pose,
+-55,40,clear sampled pose,
+-55,45,clear sampled pose,
+-55,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+-55,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+-55,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+-50,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+-50,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+-50,-60,external collision,Pen:1 / Top Plate V3:1: 4.16577 mm3
+-50,-55,clear sampled pose,
+-50,-50,clear sampled pose,
+-50,-45,clear sampled pose,
+-50,-40,clear sampled pose,
+-50,-35,clear sampled pose,
+-50,-30,clear sampled pose,
+-50,-25,clear sampled pose,
+-50,-20,clear sampled pose,
+-50,-15,clear sampled pose,
+-50,-10,clear sampled pose,
+-50,-5,clear sampled pose,
+-50,0,clear sampled pose,
+-50,5,clear sampled pose,
+-50,10,clear sampled pose,
+-50,15,clear sampled pose,
+-50,20,clear sampled pose,
+-50,25,clear sampled pose,
+-50,30,clear sampled pose,
+-50,35,clear sampled pose,
+-50,40,clear sampled pose,
+-50,45,clear sampled pose,
+-50,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+-50,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+-50,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+-45,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+-45,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+-45,-60,external collision,Pen:1 / Top Plate V3:1: 125.241 mm3
+-45,-55,clear sampled pose,
+-45,-50,clear sampled pose,
+-45,-45,clear sampled pose,
+-45,-40,clear sampled pose,
+-45,-35,clear sampled pose,
+-45,-30,clear sampled pose,
+-45,-25,clear sampled pose,
+-45,-20,clear sampled pose,
+-45,-15,clear sampled pose,
+-45,-10,clear sampled pose,
+-45,-5,clear sampled pose,
+-45,0,clear sampled pose,
+-45,5,clear sampled pose,
+-45,10,clear sampled pose,
+-45,15,clear sampled pose,
+-45,20,clear sampled pose,
+-45,25,clear sampled pose,
+-45,30,clear sampled pose,
+-45,35,clear sampled pose,
+-45,40,clear sampled pose,
+-45,45,clear sampled pose,
+-45,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+-45,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+-45,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+-40,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+-40,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+-40,-60,external collision,Pen:1 / Top Plate V3:1: 270.421 mm3
+-40,-55,external collision,Pen:1 / Top Plate V3:1: 37.0963 mm3
+-40,-50,clear sampled pose,
+-40,-45,clear sampled pose,
+-40,-40,clear sampled pose,
+-40,-35,clear sampled pose,
+-40,-30,clear sampled pose,
+-40,-25,clear sampled pose,
+-40,-20,clear sampled pose,
+-40,-15,clear sampled pose,
+-40,-10,clear sampled pose,
+-40,-5,clear sampled pose,
+-40,0,clear sampled pose,
+-40,5,clear sampled pose,
+-40,10,clear sampled pose,
+-40,15,clear sampled pose,
+-40,20,clear sampled pose,
+-40,25,clear sampled pose,
+-40,30,clear sampled pose,
+-40,35,clear sampled pose,
+-40,40,clear sampled pose,
+-40,45,clear sampled pose,
+-40,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+-40,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+-40,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+-35,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+-35,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+-35,-60,external collision,Pen:1 / Top Plate V3:1: 376.879 mm3
+-35,-55,external collision,Pen:1 / Top Plate V3:1: 154.539 mm3
+-35,-50,clear sampled pose,
+-35,-45,clear sampled pose,
+-35,-40,clear sampled pose,
+-35,-35,clear sampled pose,
+-35,-30,clear sampled pose,
+-35,-25,clear sampled pose,
+-35,-20,clear sampled pose,
+-35,-15,clear sampled pose,
+-35,-10,clear sampled pose,
+-35,-5,clear sampled pose,
+-35,0,clear sampled pose,
+-35,5,clear sampled pose,
+-35,10,clear sampled pose,
+-35,15,clear sampled pose,
+-35,20,clear sampled pose,
+-35,25,clear sampled pose,
+-35,30,clear sampled pose,
+-35,35,clear sampled pose,
+-35,40,clear sampled pose,
+-35,45,clear sampled pose,
+-35,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+-35,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+-35,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+-30,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+-30,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+-30,-60,external collision,Pen:1 / Top Plate V3:1: 355.637 mm3
+-30,-55,external collision,Pen:1 / Top Plate V3:1: 270.376 mm3
+-30,-50,external collision,Pen:1 / Top Plate V3:1: 37.0622 mm3
+-30,-45,clear sampled pose,
+-30,-40,clear sampled pose,
+-30,-35,clear sampled pose,
+-30,-30,clear sampled pose,
+-30,-25,clear sampled pose,
+-30,-20,clear sampled pose,
+-30,-15,clear sampled pose,
+-30,-10,clear sampled pose,
+-30,-5,clear sampled pose,
+-30,0,clear sampled pose,
+-30,5,clear sampled pose,
+-30,10,clear sampled pose,
+-30,15,clear sampled pose,
+-30,20,clear sampled pose,
+-30,25,clear sampled pose,
+-30,30,clear sampled pose,
+-30,35,clear sampled pose,
+-30,40,clear sampled pose,
+-30,45,clear sampled pose,
+-30,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+-30,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+-30,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+-25,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+-25,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+-25,-60,external collision,Pen:1 / Top Plate V3:1: 269.368 mm3
+-25,-55,external collision,Pen:1 / Top Plate V3:1: 356.389 mm3
+-25,-50,external collision,Pen:1 / Top Plate V3:1: 123.331 mm3
+-25,-45,clear sampled pose,
+-25,-40,clear sampled pose,
+-25,-35,clear sampled pose,
+-25,-30,clear sampled pose,
+-25,-25,clear sampled pose,
+-25,-20,clear sampled pose,
+-25,-15,clear sampled pose,
+-25,-10,clear sampled pose,
+-25,-5,clear sampled pose,
+-25,0,clear sampled pose,
+-25,5,clear sampled pose,
+-25,10,clear sampled pose,
+-25,15,clear sampled pose,
+-25,20,clear sampled pose,
+-25,25,clear sampled pose,
+-25,30,clear sampled pose,
+-25,35,clear sampled pose,
+-25,40,clear sampled pose,
+-25,45,clear sampled pose,
+-25,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+-25,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+-25,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+-20,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+-20,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+-20,-60,external collision,Pen:1 / Top Plate V3:1: 187.009 mm3
+-20,-55,external collision,Pen:1 / Top Plate V3:1: 391.006 mm3
+-20,-50,external collision,Pen:1 / Top Plate V3:1: 205.69 mm3
+-20,-45,external collision,Pen:1 / Top Plate V3:1: 1.69325 mm3
+-20,-40,clear sampled pose,
+-20,-35,clear sampled pose,
+-20,-30,clear sampled pose,
+-20,-25,clear sampled pose,
+-20,-20,clear sampled pose,
+-20,-15,clear sampled pose,
+-20,-10,clear sampled pose,
+-20,-5,clear sampled pose,
+-20,0,clear sampled pose,
+-20,5,clear sampled pose,
+-20,10,clear sampled pose,
+-20,15,clear sampled pose,
+-20,20,clear sampled pose,
+-20,25,clear sampled pose,
+-20,30,clear sampled pose,
+-20,35,clear sampled pose,
+-20,40,clear sampled pose,
+-20,45,clear sampled pose,
+-20,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+-20,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+-20,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+-15,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+-15,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+-15,-60,external collision,Pen:1 / Top Plate V3:1: 122.561 mm3
+-15,-55,external collision,Pen:1 / Top Plate V3:1: 355.815 mm3
+-15,-50,external collision,Pen:1 / Top Plate V3:1: 270.138 mm3
+-15,-45,external collision,Pen:1 / Top Plate V3:1: 36.8844 mm3
+-15,-40,clear sampled pose,
+-15,-35,clear sampled pose,
+-15,-30,clear sampled pose,
+-15,-25,clear sampled pose,
+-15,-20,clear sampled pose,
+-15,-15,clear sampled pose,
+-15,-10,clear sampled pose,
+-15,-5,clear sampled pose,
+-15,0,clear sampled pose,
+-15,5,clear sampled pose,
+-15,10,clear sampled pose,
+-15,15,clear sampled pose,
+-15,20,clear sampled pose,
+-15,25,clear sampled pose,
+-15,30,clear sampled pose,
+-15,35,clear sampled pose,
+-15,40,clear sampled pose,
+-15,45,clear sampled pose,
+-15,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+-15,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+-15,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+-10,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+-10,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+-10,-60,external collision,Pen:1 / Top Plate V3:1: 79.2675 mm3
+-10,-55,external collision,Pen:1 / Top Plate V3:1: 318.401 mm3
+-10,-50,external collision,Pen:1 / Top Plate V3:1: 313.432 mm3
+-10,-45,external collision,Pen:1 / Top Plate V3:1: 74.2978 mm3
+-10,-40,clear sampled pose,
+-10,-35,clear sampled pose,
+-10,-30,clear sampled pose,
+-10,-25,clear sampled pose,
+-10,-20,clear sampled pose,
+-10,-15,clear sampled pose,
+-10,-10,clear sampled pose,
+-10,-5,clear sampled pose,
+-10,0,clear sampled pose,
+-10,5,clear sampled pose,
+-10,10,clear sampled pose,
+-10,15,clear sampled pose,
+-10,20,clear sampled pose,
+-10,25,clear sampled pose,
+-10,30,clear sampled pose,
+-10,35,clear sampled pose,
+-10,40,clear sampled pose,
+-10,45,clear sampled pose,
+-10,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+-10,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+-10,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+-5,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+-5,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+-5,-60,external collision,Pen:1 / Top Plate V3:1: 55.434 mm3
+-5,-55,external collision,Pen:1 / Top Plate V3:1: 293.067 mm3
+-5,-50,external collision,Pen:1 / Top Plate V3:1: 337.265 mm3
+-5,-45,external collision,Pen:1 / Top Plate V3:1: 99.6326 mm3
+-5,-40,clear sampled pose,
+-5,-35,clear sampled pose,
+-5,-30,clear sampled pose,
+-5,-25,clear sampled pose,
+-5,-20,clear sampled pose,
+-5,-15,clear sampled pose,
+-5,-10,clear sampled pose,
+-5,-5,clear sampled pose,
+-5,0,clear sampled pose,
+-5,5,clear sampled pose,
+-5,10,clear sampled pose,
+-5,15,clear sampled pose,
+-5,20,clear sampled pose,
+-5,25,clear sampled pose,
+-5,30,clear sampled pose,
+-5,35,clear sampled pose,
+-5,40,clear sampled pose,
+-5,45,clear sampled pose,
+-5,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+-5,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+-5,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+0,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+0,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+0,-60,external collision,Pen:1 / Top Plate V3:1: 47.9818 mm3
+0,-55,external collision,Pen:1 / Top Plate V3:1: 284.262 mm3
+0,-50,external collision,Pen:1 / Top Plate V3:1: 344.717 mm3
+0,-45,external collision,Pen:1 / Top Plate V3:1: 108.437 mm3
+0,-40,clear sampled pose,
+0,-35,clear sampled pose,
+0,-30,clear sampled pose,
+0,-25,clear sampled pose,
+0,-20,clear sampled pose,
+0,-15,clear sampled pose,
+0,-10,clear sampled pose,
+0,-5,clear sampled pose,
+0,0,clear sampled pose,
+0,5,clear sampled pose,
+0,10,clear sampled pose,
+0,15,clear sampled pose,
+0,20,clear sampled pose,
+0,25,clear sampled pose,
+0,30,clear sampled pose,
+0,35,clear sampled pose,
+0,40,clear sampled pose,
+0,45,clear sampled pose,
+0,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+0,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+0,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+5,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+5,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+5,-60,external collision,Pen:1 / Top Plate V3:1: 55.434 mm3
+5,-55,external collision,Pen:1 / Top Plate V3:1: 293.067 mm3
+5,-50,external collision,Pen:1 / Top Plate V3:1: 337.265 mm3
+5,-45,external collision,Pen:1 / Top Plate V3:1: 99.6326 mm3
+5,-40,clear sampled pose,
+5,-35,clear sampled pose,
+5,-30,clear sampled pose,
+5,-25,clear sampled pose,
+5,-20,clear sampled pose,
+5,-15,clear sampled pose,
+5,-10,clear sampled pose,
+5,-5,clear sampled pose,
+5,0,clear sampled pose,
+5,5,clear sampled pose,
+5,10,clear sampled pose,
+5,15,clear sampled pose,
+5,20,clear sampled pose,
+5,25,clear sampled pose,
+5,30,clear sampled pose,
+5,35,clear sampled pose,
+5,40,clear sampled pose,
+5,45,clear sampled pose,
+5,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+5,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+5,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+10,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+10,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+10,-60,external collision,Pen:1 / Top Plate V3:1: 79.2675 mm3
+10,-55,external collision,Pen:1 / Top Plate V3:1: 318.401 mm3
+10,-50,external collision,Pen:1 / Top Plate V3:1: 313.432 mm3
+10,-45,external collision,Pen:1 / Top Plate V3:1: 74.2978 mm3
+10,-40,clear sampled pose,
+10,-35,clear sampled pose,
+10,-30,clear sampled pose,
+10,-25,clear sampled pose,
+10,-20,clear sampled pose,
+10,-15,clear sampled pose,
+10,-10,clear sampled pose,
+10,-5,clear sampled pose,
+10,0,clear sampled pose,
+10,5,clear sampled pose,
+10,10,clear sampled pose,
+10,15,clear sampled pose,
+10,20,clear sampled pose,
+10,25,clear sampled pose,
+10,30,clear sampled pose,
+10,35,clear sampled pose,
+10,40,clear sampled pose,
+10,45,clear sampled pose,
+10,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+10,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+10,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+15,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+15,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+15,-60,external collision,Pen:1 / Top Plate V3:1: 122.561 mm3
+15,-55,external collision,Pen:1 / Top Plate V3:1: 355.815 mm3
+15,-50,external collision,Pen:1 / Top Plate V3:1: 270.138 mm3
+15,-45,external collision,Pen:1 / Top Plate V3:1: 36.8844 mm3
+15,-40,clear sampled pose,
+15,-35,clear sampled pose,
+15,-30,clear sampled pose,
+15,-25,clear sampled pose,
+15,-20,clear sampled pose,
+15,-15,clear sampled pose,
+15,-10,clear sampled pose,
+15,-5,clear sampled pose,
+15,0,clear sampled pose,
+15,5,clear sampled pose,
+15,10,clear sampled pose,
+15,15,clear sampled pose,
+15,20,clear sampled pose,
+15,25,clear sampled pose,
+15,30,clear sampled pose,
+15,35,clear sampled pose,
+15,40,clear sampled pose,
+15,45,clear sampled pose,
+15,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+15,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+15,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+20,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+20,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+20,-60,external collision,Pen:1 / Top Plate V3:1: 187.009 mm3
+20,-55,external collision,Pen:1 / Top Plate V3:1: 391.006 mm3
+20,-50,external collision,Pen:1 / Top Plate V3:1: 205.69 mm3
+20,-45,external collision,Pen:1 / Top Plate V3:1: 1.69325 mm3
+20,-40,clear sampled pose,
+20,-35,clear sampled pose,
+20,-30,clear sampled pose,
+20,-25,clear sampled pose,
+20,-20,clear sampled pose,
+20,-15,clear sampled pose,
+20,-10,clear sampled pose,
+20,-5,clear sampled pose,
+20,0,clear sampled pose,
+20,5,clear sampled pose,
+20,10,clear sampled pose,
+20,15,clear sampled pose,
+20,20,clear sampled pose,
+20,25,clear sampled pose,
+20,30,clear sampled pose,
+20,35,clear sampled pose,
+20,40,clear sampled pose,
+20,45,clear sampled pose,
+20,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+20,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+20,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+25,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+25,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+25,-60,external collision,Pen:1 / Top Plate V3:1: 269.368 mm3
+25,-55,external collision,Pen:1 / Top Plate V3:1: 356.389 mm3
+25,-50,external collision,Pen:1 / Top Plate V3:1: 123.331 mm3
+25,-45,clear sampled pose,
+25,-40,clear sampled pose,
+25,-35,clear sampled pose,
+25,-30,clear sampled pose,
+25,-25,clear sampled pose,
+25,-20,clear sampled pose,
+25,-15,clear sampled pose,
+25,-10,clear sampled pose,
+25,-5,clear sampled pose,
+25,0,clear sampled pose,
+25,5,clear sampled pose,
+25,10,clear sampled pose,
+25,15,clear sampled pose,
+25,20,clear sampled pose,
+25,25,clear sampled pose,
+25,30,clear sampled pose,
+25,35,clear sampled pose,
+25,40,clear sampled pose,
+25,45,clear sampled pose,
+25,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+25,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+25,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+30,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+30,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+30,-60,external collision,Pen:1 / Top Plate V3:1: 355.637 mm3
+30,-55,external collision,Pen:1 / Top Plate V3:1: 270.376 mm3
+30,-50,external collision,Pen:1 / Top Plate V3:1: 37.0622 mm3
+30,-45,clear sampled pose,
+30,-40,clear sampled pose,
+30,-35,clear sampled pose,
+30,-30,clear sampled pose,
+30,-25,clear sampled pose,
+30,-20,clear sampled pose,
+30,-15,clear sampled pose,
+30,-10,clear sampled pose,
+30,-5,clear sampled pose,
+30,0,clear sampled pose,
+30,5,clear sampled pose,
+30,10,clear sampled pose,
+30,15,clear sampled pose,
+30,20,clear sampled pose,
+30,25,clear sampled pose,
+30,30,clear sampled pose,
+30,35,clear sampled pose,
+30,40,clear sampled pose,
+30,45,clear sampled pose,
+30,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+30,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+30,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+35,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+35,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+35,-60,external collision,Pen:1 / Top Plate V3:1: 376.879 mm3
+35,-55,external collision,Pen:1 / Top Plate V3:1: 154.539 mm3
+35,-50,clear sampled pose,
+35,-45,clear sampled pose,
+35,-40,clear sampled pose,
+35,-35,clear sampled pose,
+35,-30,clear sampled pose,
+35,-25,clear sampled pose,
+35,-20,clear sampled pose,
+35,-15,clear sampled pose,
+35,-10,clear sampled pose,
+35,-5,clear sampled pose,
+35,0,clear sampled pose,
+35,5,clear sampled pose,
+35,10,clear sampled pose,
+35,15,clear sampled pose,
+35,20,clear sampled pose,
+35,25,clear sampled pose,
+35,30,clear sampled pose,
+35,35,clear sampled pose,
+35,40,clear sampled pose,
+35,45,clear sampled pose,
+35,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+35,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+35,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+40,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+40,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+40,-60,external collision,Pen:1 / Top Plate V3:1: 270.421 mm3
+40,-55,external collision,Pen:1 / Top Plate V3:1: 37.0963 mm3
+40,-50,clear sampled pose,
+40,-45,clear sampled pose,
+40,-40,clear sampled pose,
+40,-35,clear sampled pose,
+40,-30,clear sampled pose,
+40,-25,clear sampled pose,
+40,-20,clear sampled pose,
+40,-15,clear sampled pose,
+40,-10,clear sampled pose,
+40,-5,clear sampled pose,
+40,0,clear sampled pose,
+40,5,clear sampled pose,
+40,10,clear sampled pose,
+40,15,clear sampled pose,
+40,20,clear sampled pose,
+40,25,clear sampled pose,
+40,30,clear sampled pose,
+40,35,clear sampled pose,
+40,40,clear sampled pose,
+40,45,clear sampled pose,
+40,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+40,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+40,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+45,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+45,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+45,-60,external collision,Pen:1 / Top Plate V3:1: 125.241 mm3
+45,-55,clear sampled pose,
+45,-50,clear sampled pose,
+45,-45,clear sampled pose,
+45,-40,clear sampled pose,
+45,-35,clear sampled pose,
+45,-30,clear sampled pose,
+45,-25,clear sampled pose,
+45,-20,clear sampled pose,
+45,-15,clear sampled pose,
+45,-10,clear sampled pose,
+45,-5,clear sampled pose,
+45,0,clear sampled pose,
+45,5,clear sampled pose,
+45,10,clear sampled pose,
+45,15,clear sampled pose,
+45,20,clear sampled pose,
+45,25,clear sampled pose,
+45,30,clear sampled pose,
+45,35,clear sampled pose,
+45,40,clear sampled pose,
+45,45,clear sampled pose,
+45,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+45,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+45,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+50,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+50,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+50,-60,external collision,Pen:1 / Top Plate V3:1: 4.16577 mm3
+50,-55,clear sampled pose,
+50,-50,clear sampled pose,
+50,-45,clear sampled pose,
+50,-40,clear sampled pose,
+50,-35,clear sampled pose,
+50,-30,clear sampled pose,
+50,-25,clear sampled pose,
+50,-20,clear sampled pose,
+50,-15,clear sampled pose,
+50,-10,clear sampled pose,
+50,-5,clear sampled pose,
+50,0,clear sampled pose,
+50,5,clear sampled pose,
+50,10,clear sampled pose,
+50,15,clear sampled pose,
+50,20,clear sampled pose,
+50,25,clear sampled pose,
+50,30,clear sampled pose,
+50,35,clear sampled pose,
+50,40,clear sampled pose,
+50,45,clear sampled pose,
+50,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+50,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+50,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+55,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+55,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+55,-60,clear sampled pose,
+55,-55,clear sampled pose,
+55,-50,clear sampled pose,
+55,-45,clear sampled pose,
+55,-40,clear sampled pose,
+55,-35,clear sampled pose,
+55,-30,clear sampled pose,
+55,-25,clear sampled pose,
+55,-20,clear sampled pose,
+55,-15,clear sampled pose,
+55,-10,clear sampled pose,
+55,-5,clear sampled pose,
+55,0,clear sampled pose,
+55,5,clear sampled pose,
+55,10,clear sampled pose,
+55,15,clear sampled pose,
+55,20,clear sampled pose,
+55,25,clear sampled pose,
+55,30,clear sampled pose,
+55,35,clear sampled pose,
+55,40,clear sampled pose,
+55,45,clear sampled pose,
+55,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+55,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+55,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+60,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+60,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+60,-60,clear sampled pose,
+60,-55,clear sampled pose,
+60,-50,clear sampled pose,
+60,-45,clear sampled pose,
+60,-40,clear sampled pose,
+60,-35,clear sampled pose,
+60,-30,clear sampled pose,
+60,-25,clear sampled pose,
+60,-20,clear sampled pose,
+60,-15,clear sampled pose,
+60,-10,clear sampled pose,
+60,-5,clear sampled pose,
+60,0,clear sampled pose,
+60,5,clear sampled pose,
+60,10,clear sampled pose,
+60,15,clear sampled pose,
+60,20,clear sampled pose,
+60,25,clear sampled pose,
+60,30,clear sampled pose,
+60,35,clear sampled pose,
+60,40,clear sampled pose,
+60,45,clear sampled pose,
+60,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+60,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+60,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+65,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+65,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+65,-60,external collision,Pen:1 / Top Plate V3:1: 19.9746 mm3
+65,-55,external collision,Pen:1 / Top Plate V3:1: 19.9746 mm3
+65,-50,external collision,Pen:1 / Top Plate V3:1: 5.98264 mm3
+65,-45,clear sampled pose,
+65,-40,clear sampled pose,
+65,-35,clear sampled pose,
+65,-30,clear sampled pose,
+65,-25,clear sampled pose,
+65,-20,clear sampled pose,
+65,-15,clear sampled pose,
+65,-10,clear sampled pose,
+65,-5,clear sampled pose,
+65,0,clear sampled pose,
+65,5,clear sampled pose,
+65,10,clear sampled pose,
+65,15,clear sampled pose,
+65,20,clear sampled pose,
+65,25,clear sampled pose,
+65,30,clear sampled pose,
+65,35,clear sampled pose,
+65,40,clear sampled pose,
+65,45,clear sampled pose,
+65,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+65,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+65,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+70,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+70,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+70,-60,external collision,Pen:1 / Top Plate V3:1: 135.173 mm3
+70,-55,external collision,Pen:1 / Top Plate V3:1: 74.5049 mm3
+70,-50,clear sampled pose,
+70,-45,clear sampled pose,
+70,-40,clear sampled pose,
+70,-35,clear sampled pose,
+70,-30,clear sampled pose,
+70,-25,clear sampled pose,
+70,-20,clear sampled pose,
+70,-15,clear sampled pose,
+70,-10,clear sampled pose,
+70,-5,clear sampled pose,
+70,0,clear sampled pose,
+70,5,clear sampled pose,
+70,10,clear sampled pose,
+70,15,clear sampled pose,
+70,20,clear sampled pose,
+70,25,clear sampled pose,
+70,30,clear sampled pose,
+70,35,clear sampled pose,
+70,40,clear sampled pose,
+70,45,clear sampled pose,
+70,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+70,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+70,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+75,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3 | Pen:1 / Bar V3:1: 93.0019 mm3
+75,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3 | Pen:1 / Bar V3:1: 93.0019 mm3
+75,-60,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+75,-55,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+75,-50,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+75,-45,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+75,-40,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+75,-35,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+75,-30,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+75,-25,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+75,-20,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+75,-15,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+75,-10,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+75,-5,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+75,0,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+75,5,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+75,10,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+75,15,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+75,20,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+75,25,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+75,30,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+75,35,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+75,40,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+75,45,internal rotation collision,Pen:1 / Bar V3:1: 93.0019 mm3
+75,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3 | Pen:1 / Bar V3:1: 93.0019 mm3
+75,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3 | Pen:1 / Bar V3:1: 93.0019 mm3
+75,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3 | Pen:1 / Bar V3:1: 93.0019 mm3
+80,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3 | Pen:1 / Bar V3:1: 493.751 mm3
+80,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3 | Pen:1 / Bar V3:1: 493.751 mm3
+80,-60,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3
+80,-55,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3
+80,-50,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3
+80,-45,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3
+80,-40,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3
+80,-35,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3
+80,-30,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3
+80,-25,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3
+80,-20,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3
+80,-15,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3
+80,-10,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3
+80,-5,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3
+80,0,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3
+80,5,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3
+80,10,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3
+80,15,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3
+80,20,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3
+80,25,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3
+80,30,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3
+80,35,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3
+80,40,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3
+80,45,internal rotation collision,Pen:1 / Bar V3:1: 493.751 mm3
+80,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3 | Pen:1 / Bar V3:1: 493.751 mm3
+80,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3 | Pen:1 / Bar V3:1: 493.751 mm3
+80,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3 | Pen:1 / Bar V3:1: 493.751 mm3
+85,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3 | Pen:1 / Bar V3:1: 785.283 mm3
+85,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3 | Pen:1 / Bar V3:1: 785.283 mm3
+85,-60,internal rotation collision,Pen:1 / Bar V3:1: 785.283 mm3
+85,-55,internal rotation collision,Pen:1 / Bar V3:1: 785.283 mm3
+85,-50,internal rotation collision,Pen:1 / Bar V3:1: 785.283 mm3
+85,-45,internal rotation collision,Pen:1 / Bar V3:1: 785.283 mm3
+85,-40,internal rotation collision,Pen:1 / Bar V3:1: 785.283 mm3
+85,-35,internal rotation collision,Pen:1 / Bar V3:1: 785.283 mm3
+85,-30,internal rotation collision,Pen:1 / Bar V3:1: 785.283 mm3
+85,-25,internal rotation collision,Pen:1 / Bar V3:1: 785.283 mm3
+85,-20,internal rotation collision,Pen:1 / Bar V3:1: 785.283 mm3
+85,-15,internal rotation collision,Pen:1 / Bar V3:1: 785.283 mm3
+85,-10,internal rotation collision,Pen:1 / Bar V3:1: 785.283 mm3
+85,-5,internal rotation collision,Pen:1 / Bar V3:1: 785.283 mm3
+85,0,internal rotation collision,Pen:1 / Bar V3:1: 785.283 mm3
+85,5,internal rotation collision,Pen:1 / Bar V3:1: 785.283 mm3
+85,10,internal rotation collision,Pen:1 / Bar V3:1: 785.283 mm3
+85,15,internal rotation collision,Pen:1 / Bar V3:1: 785.283 mm3
+85,20,internal rotation collision,Pen:1 / Bar V3:1: 785.283 mm3
+85,25,internal rotation collision,Pen:1 / Bar V3:1: 785.283 mm3
+85,30,internal rotation collision,Pen:1 / Bar V3:1: 785.283 mm3
+85,35,internal rotation collision,Pen:1 / Bar V3:1: 785.283 mm3
+85,40,internal rotation collision,Pen:1 / Bar V3:1: 785.283 mm3
+85,45,internal rotation collision,Pen:1 / Bar V3:1: 785.283 mm3
+85,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3 | Pen:1 / Bar V3:1: 785.283 mm3
+85,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3 | Pen:1 / Bar V3:1: 785.283 mm3
+85,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3 | Pen:1 / Bar V3:1: 785.283 mm3
+90,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3 | Pen:1 / Bar V3:1: 725.632 mm3
+90,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3 | Pen:1 / Bar V3:1: 725.632 mm3
+90,-60,internal rotation collision,Pen:1 / Bar V3:1: 725.632 mm3
+90,-55,internal rotation collision,Pen:1 / Bar V3:1: 725.632 mm3
+90,-50,internal rotation collision,Pen:1 / Bar V3:1: 725.632 mm3
+90,-45,internal rotation collision,Pen:1 / Bar V3:1: 725.632 mm3
+90,-40,internal rotation collision,Pen:1 / Bar V3:1: 725.632 mm3
+90,-35,internal rotation collision,Pen:1 / Bar V3:1: 725.632 mm3
+90,-30,internal rotation collision,Pen:1 / Bar V3:1: 725.632 mm3
+90,-25,internal rotation collision,Pen:1 / Bar V3:1: 725.632 mm3
+90,-20,internal rotation collision,Pen:1 / Bar V3:1: 725.632 mm3
+90,-15,internal rotation collision,Pen:1 / Bar V3:1: 725.632 mm3
+90,-10,internal rotation collision,Pen:1 / Bar V3:1: 725.632 mm3
+90,-5,internal rotation collision,Pen:1 / Bar V3:1: 725.632 mm3
+90,0,internal rotation collision,Pen:1 / Bar V3:1: 725.632 mm3
+90,5,internal rotation collision,Pen:1 / Bar V3:1: 725.632 mm3
+90,10,internal rotation collision,Pen:1 / Bar V3:1: 725.632 mm3
+90,15,internal rotation collision,Pen:1 / Bar V3:1: 725.632 mm3
+90,20,internal rotation collision,Pen:1 / Bar V3:1: 725.632 mm3
+90,25,internal rotation collision,Pen:1 / Bar V3:1: 725.632 mm3
+90,30,internal rotation collision,Pen:1 / Bar V3:1: 725.632 mm3
+90,35,internal rotation collision,Pen:1 / Bar V3:1: 725.632 mm3
+90,40,internal rotation collision,Pen:1 / Bar V3:1: 725.632 mm3
+90,45,internal rotation collision,Pen:1 / Bar V3:1: 725.632 mm3
+90,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3 | Pen:1 / Bar V3:1: 725.632 mm3
+90,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3 | Pen:1 / Bar V3:1: 725.632 mm3
+90,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3 | Pen:1 / Bar V3:1: 725.632 mm3
+95,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3 | Pen:1 / Bar V3:1: 700.486 mm3
+95,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3 | Pen:1 / Bar V3:1: 700.486 mm3
+95,-60,internal rotation collision,Pen:1 / Bar V3:1: 700.486 mm3
+95,-55,internal rotation collision,Pen:1 / Bar V3:1: 700.486 mm3
+95,-50,internal rotation collision,Pen:1 / Bar V3:1: 700.486 mm3
+95,-45,internal rotation collision,Pen:1 / Bar V3:1: 700.486 mm3
+95,-40,internal rotation collision,Pen:1 / Bar V3:1: 700.486 mm3
+95,-35,internal rotation collision,Pen:1 / Bar V3:1: 700.486 mm3
+95,-30,internal rotation collision,Pen:1 / Bar V3:1: 700.486 mm3
+95,-25,internal rotation collision,Pen:1 / Bar V3:1: 700.486 mm3
+95,-20,internal rotation collision,Pen:1 / Bar V3:1: 700.486 mm3
+95,-15,internal rotation collision,Pen:1 / Bar V3:1: 700.486 mm3
+95,-10,internal rotation collision,Pen:1 / Bar V3:1: 700.486 mm3
+95,-5,internal rotation collision,Pen:1 / Bar V3:1: 700.486 mm3
+95,0,internal rotation collision,Pen:1 / Bar V3:1: 700.486 mm3
+95,5,internal rotation collision,Pen:1 / Bar V3:1: 700.486 mm3
+95,10,internal rotation collision,Pen:1 / Bar V3:1: 700.486 mm3
+95,15,internal rotation collision,Pen:1 / Bar V3:1: 700.486 mm3
+95,20,internal rotation collision,Pen:1 / Bar V3:1: 700.486 mm3
+95,25,internal rotation collision,Pen:1 / Bar V3:1: 700.486 mm3
+95,30,internal rotation collision,Pen:1 / Bar V3:1: 700.486 mm3
+95,35,internal rotation collision,Pen:1 / Bar V3:1: 700.486 mm3
+95,40,internal rotation collision,Pen:1 / Bar V3:1: 700.486 mm3
+95,45,internal rotation collision,Pen:1 / Bar V3:1: 700.486 mm3
+95,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3 | Pen:1 / Bar V3:1: 700.486 mm3
+95,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3 | Pen:1 / Bar V3:1: 700.486 mm3
+95,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3 | Pen:1 / Bar V3:1: 700.486 mm3
+100,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3 | Pen:1 / Bar V3:1: 533.985 mm3
+100,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3 | Pen:1 / Bar V3:1: 533.985 mm3
+100,-60,internal rotation collision,Pen:1 / Bar V3:1: 533.985 mm3
+100,-55,internal rotation collision,Pen:1 / Bar V3:1: 533.985 mm3
+100,-50,internal rotation collision,Pen:1 / Bar V3:1: 533.985 mm3
+100,-45,internal rotation collision,Pen:1 / Bar V3:1: 533.985 mm3
+100,-40,internal rotation collision,Pen:1 / Bar V3:1: 533.985 mm3
+100,-35,internal rotation collision,Pen:1 / Bar V3:1: 533.985 mm3
+100,-30,internal rotation collision,Pen:1 / Bar V3:1: 533.985 mm3
+100,-25,internal rotation collision,Pen:1 / Bar V3:1: 533.985 mm3
+100,-20,internal rotation collision,Pen:1 / Bar V3:1: 533.985 mm3
+100,-15,internal rotation collision,Pen:1 / Bar V3:1: 533.985 mm3
+100,-10,internal rotation collision,Pen:1 / Bar V3:1: 533.985 mm3
+100,-5,internal rotation collision,Pen:1 / Bar V3:1: 533.985 mm3
+100,0,internal rotation collision,Pen:1 / Bar V3:1: 533.985 mm3
+100,5,internal rotation collision,Pen:1 / Bar V3:1: 533.985 mm3
+100,10,internal rotation collision,Pen:1 / Bar V3:1: 533.985 mm3
+100,15,internal rotation collision,Pen:1 / Bar V3:1: 533.985 mm3
+100,20,internal rotation collision,Pen:1 / Bar V3:1: 533.985 mm3
+100,25,internal rotation collision,Pen:1 / Bar V3:1: 533.985 mm3
+100,30,internal rotation collision,Pen:1 / Bar V3:1: 533.985 mm3
+100,35,internal rotation collision,Pen:1 / Bar V3:1: 533.985 mm3
+100,40,internal rotation collision,Pen:1 / Bar V3:1: 533.985 mm3
+100,45,internal rotation collision,Pen:1 / Bar V3:1: 533.985 mm3
+100,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3 | Pen:1 / Bar V3:1: 533.985 mm3
+100,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3 | Pen:1 / Bar V3:1: 533.985 mm3
+100,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3 | Pen:1 / Bar V3:1: 533.985 mm3
+105,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3 | Pen:1 / Bar V3:1: 141.457 mm3
+105,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3 | Pen:1 / Bar V3:1: 141.457 mm3
+105,-60,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+105,-55,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+105,-50,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+105,-45,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+105,-40,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+105,-35,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+105,-30,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+105,-25,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+105,-20,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+105,-15,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+105,-10,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+105,-5,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+105,0,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+105,5,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+105,10,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+105,15,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+105,20,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+105,25,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+105,30,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+105,35,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+105,40,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+105,45,internal rotation collision,Pen:1 / Bar V3:1: 141.457 mm3
+105,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3 | Pen:1 / Bar V3:1: 141.457 mm3
+105,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3 | Pen:1 / Bar V3:1: 141.457 mm3
+105,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3 | Pen:1 / Bar V3:1: 141.457 mm3
+110,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+110,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+110,-60,clear sampled pose,
+110,-55,clear sampled pose,
+110,-50,clear sampled pose,
+110,-45,clear sampled pose,
+110,-40,clear sampled pose,
+110,-35,clear sampled pose,
+110,-30,clear sampled pose,
+110,-25,clear sampled pose,
+110,-20,clear sampled pose,
+110,-15,clear sampled pose,
+110,-10,clear sampled pose,
+110,-5,clear sampled pose,
+110,0,clear sampled pose,
+110,5,clear sampled pose,
+110,10,clear sampled pose,
+110,15,clear sampled pose,
+110,20,clear sampled pose,
+110,25,clear sampled pose,
+110,30,clear sampled pose,
+110,35,clear sampled pose,
+110,40,external collision,Pen:1 / Top Plate V3:1: 42.8762 mm3
+110,45,external collision,Pen:1 / Top Plate V3:1: 134.529 mm3
+110,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+110,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+110,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+115,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+115,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+115,-60,clear sampled pose,
+115,-55,clear sampled pose,
+115,-50,clear sampled pose,
+115,-45,clear sampled pose,
+115,-40,clear sampled pose,
+115,-35,clear sampled pose,
+115,-30,clear sampled pose,
+115,-25,clear sampled pose,
+115,-20,clear sampled pose,
+115,-15,clear sampled pose,
+115,-10,clear sampled pose,
+115,-5,clear sampled pose,
+115,0,clear sampled pose,
+115,5,clear sampled pose,
+115,10,clear sampled pose,
+115,15,clear sampled pose,
+115,20,clear sampled pose,
+115,25,clear sampled pose,
+115,30,clear sampled pose,
+115,35,external collision,Pen:1 / Top Plate V3:1: 0.284252 mm3
+115,40,external collision,Pen:1 / Top Plate V3:1: 19.9746 mm3
+115,45,external collision,Pen:1 / Top Plate V3:1: 19.9746 mm3
+115,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+115,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+115,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+120,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+120,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+120,-60,clear sampled pose,
+120,-55,clear sampled pose,
+120,-50,clear sampled pose,
+120,-45,clear sampled pose,
+120,-40,clear sampled pose,
+120,-35,clear sampled pose,
+120,-30,clear sampled pose,
+120,-25,clear sampled pose,
+120,-20,clear sampled pose,
+120,-15,clear sampled pose,
+120,-10,clear sampled pose,
+120,-5,clear sampled pose,
+120,0,clear sampled pose,
+120,5,clear sampled pose,
+120,10,clear sampled pose,
+120,15,clear sampled pose,
+120,20,clear sampled pose,
+120,25,clear sampled pose,
+120,30,clear sampled pose,
+120,35,clear sampled pose,
+120,40,clear sampled pose,
+120,45,clear sampled pose,
+120,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+120,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+120,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+125,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+125,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+125,-60,clear sampled pose,
+125,-55,clear sampled pose,
+125,-50,clear sampled pose,
+125,-45,clear sampled pose,
+125,-40,clear sampled pose,
+125,-35,clear sampled pose,
+125,-30,clear sampled pose,
+125,-25,clear sampled pose,
+125,-20,clear sampled pose,
+125,-15,clear sampled pose,
+125,-10,clear sampled pose,
+125,-5,clear sampled pose,
+125,0,clear sampled pose,
+125,5,clear sampled pose,
+125,10,clear sampled pose,
+125,15,clear sampled pose,
+125,20,clear sampled pose,
+125,25,clear sampled pose,
+125,30,clear sampled pose,
+125,35,clear sampled pose,
+125,40,clear sampled pose,
+125,45,clear sampled pose,
+125,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+125,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+125,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+130,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+130,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+130,-60,clear sampled pose,
+130,-55,clear sampled pose,
+130,-50,clear sampled pose,
+130,-45,clear sampled pose,
+130,-40,clear sampled pose,
+130,-35,clear sampled pose,
+130,-30,clear sampled pose,
+130,-25,clear sampled pose,
+130,-20,clear sampled pose,
+130,-15,clear sampled pose,
+130,-10,clear sampled pose,
+130,-5,clear sampled pose,
+130,0,clear sampled pose,
+130,5,clear sampled pose,
+130,10,clear sampled pose,
+130,15,clear sampled pose,
+130,20,clear sampled pose,
+130,25,clear sampled pose,
+130,30,clear sampled pose,
+130,35,clear sampled pose,
+130,40,clear sampled pose,
+130,45,clear sampled pose,
+130,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+130,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+130,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+135,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+135,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+135,-60,clear sampled pose,
+135,-55,clear sampled pose,
+135,-50,clear sampled pose,
+135,-45,clear sampled pose,
+135,-40,clear sampled pose,
+135,-35,clear sampled pose,
+135,-30,clear sampled pose,
+135,-25,clear sampled pose,
+135,-20,clear sampled pose,
+135,-15,clear sampled pose,
+135,-10,clear sampled pose,
+135,-5,clear sampled pose,
+135,0,clear sampled pose,
+135,5,clear sampled pose,
+135,10,clear sampled pose,
+135,15,clear sampled pose,
+135,20,clear sampled pose,
+135,25,clear sampled pose,
+135,30,clear sampled pose,
+135,35,clear sampled pose,
+135,40,clear sampled pose,
+135,45,external collision,Pen:1 / Top Plate V3:1: 62.1221 mm3
+135,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+135,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+135,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+140,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+140,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+140,-60,clear sampled pose,
+140,-55,clear sampled pose,
+140,-50,clear sampled pose,
+140,-45,clear sampled pose,
+140,-40,clear sampled pose,
+140,-35,clear sampled pose,
+140,-30,clear sampled pose,
+140,-25,clear sampled pose,
+140,-20,clear sampled pose,
+140,-15,clear sampled pose,
+140,-10,clear sampled pose,
+140,-5,clear sampled pose,
+140,0,clear sampled pose,
+140,5,clear sampled pose,
+140,10,clear sampled pose,
+140,15,clear sampled pose,
+140,20,clear sampled pose,
+140,25,clear sampled pose,
+140,30,clear sampled pose,
+140,35,clear sampled pose,
+140,40,external collision,Pen:1 / Top Plate V3:1: 0.664633 mm3
+140,45,external collision,Pen:1 / Top Plate V3:1: 201.349 mm3
+140,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+140,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+140,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+145,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+145,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+145,-60,clear sampled pose,
+145,-55,clear sampled pose,
+145,-50,clear sampled pose,
+145,-45,clear sampled pose,
+145,-40,clear sampled pose,
+145,-35,clear sampled pose,
+145,-30,clear sampled pose,
+145,-25,clear sampled pose,
+145,-20,clear sampled pose,
+145,-15,clear sampled pose,
+145,-10,clear sampled pose,
+145,-5,clear sampled pose,
+145,0,clear sampled pose,
+145,5,clear sampled pose,
+145,10,clear sampled pose,
+145,15,clear sampled pose,
+145,20,clear sampled pose,
+145,25,clear sampled pose,
+145,30,clear sampled pose,
+145,35,clear sampled pose,
+145,40,external collision,Pen:1 / Top Plate V3:1: 88.0112 mm3
+145,45,external collision,Pen:1 / Top Plate V3:1: 326.787 mm3
+145,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+145,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+145,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+150,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+150,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+150,-60,clear sampled pose,
+150,-55,clear sampled pose,
+150,-50,clear sampled pose,
+150,-45,clear sampled pose,
+150,-40,clear sampled pose,
+150,-35,clear sampled pose,
+150,-30,clear sampled pose,
+150,-25,clear sampled pose,
+150,-20,clear sampled pose,
+150,-15,clear sampled pose,
+150,-10,clear sampled pose,
+150,-5,clear sampled pose,
+150,0,clear sampled pose,
+150,5,clear sampled pose,
+150,10,clear sampled pose,
+150,15,clear sampled pose,
+150,20,clear sampled pose,
+150,25,clear sampled pose,
+150,30,clear sampled pose,
+150,35,external collision,Pen:1 / Top Plate V3:1: 0.655183 mm3
+150,40,external collision,Pen:1 / Top Plate V3:1: 201.301 mm3
+150,45,external collision,Pen:1 / Top Plate V3:1: 392.044 mm3
+150,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+150,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+150,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+155,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+155,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+155,-60,clear sampled pose,
+155,-55,clear sampled pose,
+155,-50,clear sampled pose,
+155,-45,clear sampled pose,
+155,-40,clear sampled pose,
+155,-35,clear sampled pose,
+155,-30,clear sampled pose,
+155,-25,clear sampled pose,
+155,-20,clear sampled pose,
+155,-15,clear sampled pose,
+155,-10,clear sampled pose,
+155,-5,clear sampled pose,
+155,0,clear sampled pose,
+155,5,clear sampled pose,
+155,10,clear sampled pose,
+155,15,clear sampled pose,
+155,20,clear sampled pose,
+155,25,clear sampled pose,
+155,30,clear sampled pose,
+155,35,external collision,Pen:1 / Top Plate V3:1: 60.4856 mm3
+155,40,external collision,Pen:1 / Top Plate V3:1: 298.772 mm3
+155,45,external collision,Pen:1 / Top Plate V3:1: 332.214 mm3
+155,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+155,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+155,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+160,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+160,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+160,-60,clear sampled pose,
+160,-55,clear sampled pose,
+160,-50,clear sampled pose,
+160,-45,clear sampled pose,
+160,-40,clear sampled pose,
+160,-35,clear sampled pose,
+160,-30,clear sampled pose,
+160,-25,clear sampled pose,
+160,-20,clear sampled pose,
+160,-15,clear sampled pose,
+160,-10,clear sampled pose,
+160,-5,clear sampled pose,
+160,0,clear sampled pose,
+160,5,clear sampled pose,
+160,10,clear sampled pose,
+160,15,clear sampled pose,
+160,20,clear sampled pose,
+160,25,clear sampled pose,
+160,30,clear sampled pose,
+160,35,external collision,Pen:1 / Top Plate V3:1: 136.077 mm3
+160,40,external collision,Pen:1 / Top Plate V3:1: 365.433 mm3
+160,45,external collision,Pen:1 / Top Plate V3:1: 256.622 mm3
+160,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+160,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+160,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+165,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+165,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+165,-60,clear sampled pose,
+165,-55,clear sampled pose,
+165,-50,clear sampled pose,
+165,-45,clear sampled pose,
+165,-40,clear sampled pose,
+165,-35,clear sampled pose,
+165,-30,clear sampled pose,
+165,-25,clear sampled pose,
+165,-20,clear sampled pose,
+165,-15,clear sampled pose,
+165,-10,clear sampled pose,
+165,-5,clear sampled pose,
+165,0,clear sampled pose,
+165,5,clear sampled pose,
+165,10,clear sampled pose,
+165,15,clear sampled pose,
+165,20,clear sampled pose,
+165,25,clear sampled pose,
+165,30,external collision,Pen:1 / Top Plate V3:1: 0.606498 mm3
+165,35,external collision,Pen:1 / Top Plate V3:1: 201.053 mm3
+165,40,external collision,Pen:1 / Top Plate V3:1: 392.093 mm3
+165,45,external collision,Pen:1 / Top Plate V3:1: 191.647 mm3
+165,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+165,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+165,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+170,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+170,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+170,-60,clear sampled pose,
+170,-55,clear sampled pose,
+170,-50,clear sampled pose,
+170,-45,clear sampled pose,
+170,-40,clear sampled pose,
+170,-35,clear sampled pose,
+170,-30,clear sampled pose,
+170,-25,clear sampled pose,
+170,-20,clear sampled pose,
+170,-15,clear sampled pose,
+170,-10,clear sampled pose,
+170,-5,clear sampled pose,
+170,0,clear sampled pose,
+170,5,clear sampled pose,
+170,10,clear sampled pose,
+170,15,clear sampled pose,
+170,20,clear sampled pose,
+170,25,clear sampled pose,
+170,30,external collision,Pen:1 / Top Plate V3:1: 21.5921 mm3
+170,35,external collision,Pen:1 / Top Plate V3:1: 247.882 mm3
+170,40,external collision,Pen:1 / Top Plate V3:1: 371.107 mm3
+170,45,external collision,Pen:1 / Top Plate V3:1: 144.817 mm3
+170,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+170,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+170,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+175,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+175,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+175,-60,clear sampled pose,
+175,-55,clear sampled pose,
+175,-50,clear sampled pose,
+175,-45,clear sampled pose,
+175,-40,clear sampled pose,
+175,-35,clear sampled pose,
+175,-30,clear sampled pose,
+175,-25,clear sampled pose,
+175,-20,clear sampled pose,
+175,-15,clear sampled pose,
+175,-10,clear sampled pose,
+175,-5,clear sampled pose,
+175,0,clear sampled pose,
+175,5,clear sampled pose,
+175,10,clear sampled pose,
+175,15,clear sampled pose,
+175,20,clear sampled pose,
+175,25,clear sampled pose,
+175,30,external collision,Pen:1 / Top Plate V3:1: 40.8318 mm3
+175,35,external collision,Pen:1 / Top Plate V3:1: 275.318 mm3
+175,40,external collision,Pen:1 / Top Plate V3:1: 351.867 mm3
+175,45,external collision,Pen:1 / Top Plate V3:1: 117.381 mm3
+175,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+175,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+175,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3
+180,-70,carriage collision,Bar V3:1 / Top Plate V3:1: 161.578 mm3
+180,-65,carriage collision,Bar V3:1 / Top Plate V3:1: 38.2106 mm3
+180,-60,clear sampled pose,
+180,-55,clear sampled pose,
+180,-50,clear sampled pose,
+180,-45,clear sampled pose,
+180,-40,clear sampled pose,
+180,-35,clear sampled pose,
+180,-30,clear sampled pose,
+180,-25,clear sampled pose,
+180,-20,clear sampled pose,
+180,-15,clear sampled pose,
+180,-10,clear sampled pose,
+180,-5,clear sampled pose,
+180,0,clear sampled pose,
+180,5,clear sampled pose,
+180,10,clear sampled pose,
+180,15,clear sampled pose,
+180,20,clear sampled pose,
+180,25,clear sampled pose,
+180,30,external collision,Pen:1 / Top Plate V3:1: 47.9818 mm3
+180,35,external collision,Pen:1 / Top Plate V3:1: 284.262 mm3
+180,40,external collision,Pen:1 / Top Plate V3:1: 344.717 mm3
+180,45,external collision,Pen:1 / Top Plate V3:1: 108.437 mm3
+180,50,carriage collision,Bar V3:1 / Top Plate V3:1: 16.2894 mm3
+180,55,carriage collision,Bar V3:1 / Top Plate V3:1: 140.263 mm3
+180,60,carriage collision,Bar V3:1 / Top Plate V3:1: 275.907 mm3

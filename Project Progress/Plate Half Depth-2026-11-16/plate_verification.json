@@ -1,0 +1,132 @@
+{
+  "file": {
+    "name": "Top Plate V3",
+    "id": "urn:adsk.wipprod:dm.lineage:TDTi4rh_QNirGPZ_e-Lm0g",
+    "version": 2,
+    "latest_version": 2,
+    "folder": "Medical Robot V3 Redone",
+    "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+    "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOlREVGk0cmhfUU5pckdQWl9lLUxtMGc"
+  },
+  "old_depth_mm": 9.5,
+  "new_depth_mm": 4.75,
+  "original_volume_mm3": 117129.58529953896,
+  "volume_mm3": 106976.46029953887,
+  "removed_volume_mm3": 10153.125,
+  "added_volume_mm3": 0.0,
+  "removed_bbox_mm": {
+    "min": [
+      -100.0,
+      -100.0,
+      64.50000000000001
+    ],
+    "max": [
+      100.0,
+      100.0,
+      69.25
+    ]
+  },
+  "bbox_mm": {
+    "min": [
+      -100.0,
+      -100.0,
+      69.25
+    ],
+    "max": [
+      100.0,
+      100.0,
+      97.0
+    ]
+  },
+  "solid": true,
+  "bottom_faces": [
+    {
+      "bbox": {
+        "min": [
+          50.0,
+          -100.0,
+          69.25
+        ],
+        "max": [
+          100.0,
+          -50.0,
+          69.25
+        ]
+      },
+      "area_mm2": 475.0,
+      "type": "adsk::core::Plane",
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "bbox": {
+        "min": [
+          -100.0,
+          -100.0,
+          69.25
+        ],
+        "max": [
+          -50.0,
+          100.0,
+          69.25
+        ]
+      },
+      "area_mm2": 1187.5,
+      "type": "adsk::core::Plane",
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "bbox": {
+        "min": [
+          50.0,
+          50.0,
+          69.25
+        ],
+        "max": [
+          100.0,
+          100.0,
+          69.25
+        ]
+      },
+      "area_mm2": 475.0,
+      "type": "adsk::core::Plane",
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "all_features_healthy": true,
+  "original_parameters_unchanged": true,
+  "original_features_preserved": true,
+  "original_files_unchanged": true,
+  "original_files": {
+    "urn:adsk.wipprod:dm.lineage:24-Xxd0fSIS82u9q2HUZLg": {
+      "name": "Top Plate V3",
+      "id": "urn:adsk.wipprod:dm.lineage:24-Xxd0fSIS82u9q2HUZLg",
+      "version": 1,
+      "latest_version": 1,
+      "folder": "Medical Robot V3",
+      "folder_id": "urn:adsk.wipprod:fs.folder:co.PLEkHomlQ7CE6D8vL4miew",
+      "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28uUExFa0hvbWxRN0NFNkQ4dkw0bWlldw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOjI0LVh4ZDBmU0lTODJ1OXEySFVaTGc"
+    },
+    "urn:adsk.wipprod:dm.lineage:lU3YmXd1RX2ctD6akf078g": {
+      "name": "Assembled Robot V3",
+      "id": "urn:adsk.wipprod:dm.lineage:lU3YmXd1RX2ctD6akf078g",
+      "version": 1,
+      "latest_version": 1,
+      "folder": "Medical Robot V3",
+      "folder_id": "urn:adsk.wipprod:fs.folder:co.PLEkHomlQ7CE6D8vL4miew",
+      "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28uUExFa0hvbWxRN0NFNkQ4dkw0bWlldw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOmxVM1ltWGQxUlgyY3RENmFrZjA3OGc"
+    }
+  },
+  "verified": true
+}

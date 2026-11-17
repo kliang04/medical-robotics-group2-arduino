@@ -1,0 +1,4 @@
+{
+  "mode": "save",
+  "traceback": "Traceback (most recent call last):\n  File \"manual_zero.py\", line 233, in <module>\n  File \"manual_zero.py\", line 229, in main\n  File \"manual_zero.py\", line 174, in save\n  File \"C:\\Users/Administrator/appdata/local/autodesk/webdeploy/production/a3178fba258560f2be8927680f8ed2f60c752700/Api/Python/packages\\adsk\\core.py\", line 18444, in itemByName\n    return _core.NamedViews_itemByName(self, name)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nRuntimeError: 3 : Item with name is not available\n"
+}

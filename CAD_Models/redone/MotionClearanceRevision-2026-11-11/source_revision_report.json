@@ -1,0 +1,115 @@
+{
+  "modified_utc": "2026-11-11T01:50:44.264448+00:00",
+  "assembly_id": "urn:adsk.wipprod:dm.lineage:zymwFRs0QGmU9a0NNftHEw",
+  "cloud_saved": false,
+  "top_plate": {
+    "document_id": "urn:adsk.wipprod:dm.lineage:fh1vc21mR2C_eukryfIA_A",
+    "total_socket_depth_mm": 10,
+    "extension_mm": 9.5,
+    "reliefs_mm": [
+      {
+        "x": [
+          -67,
+          -50
+        ],
+        "y": [
+          67.5,
+          85
+        ]
+      },
+      {
+        "x": [
+          50,
+          66
+        ],
+        "y": [
+          67.5,
+          85
+        ]
+      }
+    ],
+    "lower_end_areas_mm2": [
+      431.25001229345895,
+      431.25001229345906,
+      475.0000000000003,
+      475.0000000000003
+    ],
+    "added_volume_mm3": 17218.750743195407,
+    "before_volume_mm3": 73858.03555578158,
+    "after_volume_mm3": 91076.80540876155,
+    "added_material_bbox": {
+      "min_mm": [
+        -99.9999992,
+        -99.9999992,
+        -9.5
+      ],
+      "max_mm": [
+        99.9999992,
+        99.9999992,
+        0.0
+      ]
+    },
+    "result_bbox": {
+      "min_mm": [
+        -99.9999992,
+        -99.9999992,
+        -9.5
+      ],
+      "max_mm": [
+        99.9999992,
+        99.9999992,
+        23.5
+      ]
+    },
+    "solid": true,
+    "f3d": "F:\\MEng\\7MRI0060 Applied Medical Robotics (26~27 SEM1)\\CAD_Models\\redone\\MotionClearanceRevision-2026-11-11\\Top_Plate_Redone_10mm_Depth_Slider_Reliefs.f3d",
+    "stl": "F:\\MEng\\7MRI0060 Applied Medical Robotics (26~27 SEM1)\\CAD_Models\\redone\\MotionClearanceRevision-2026-11-11\\Top_Plate_Redone_10mm_Depth_Slider_Reliefs.stl"
+  },
+  "redone_bar": {
+    "document_id": "urn:adsk.wipprod:dm.lineage:z6sq_nAITEeSJool_tr9fA",
+    "opening_width_mm": 8.5,
+    "opening_height_mm": 8.5,
+    "rail_section_mm": [
+      8,
+      8
+    ],
+    "nominal_clearance_per_side_mm": 0.25,
+    "rail_axes_in_bar_mm": [
+      [
+        7.5,
+        6
+      ],
+      [
+        189.5,
+        6
+      ]
+    ],
+    "left_through_y_mm": [
+      0,
+      30
+    ],
+    "right_through_y_mm": [
+      5,
+      25
+    ],
+    "before_main_volume_mm3": 50220.34458259477,
+    "after_main_volume_mm3": 51653.469582594764,
+    "belt_clamp_unchanged": true,
+    "body_count": 2,
+    "result_bbox": {
+      "min_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_mm": [
+        208.25,
+        30.0,
+        16.75
+      ]
+    },
+    "physical_fit_tested": false,
+    "f3d": "F:\\MEng\\7MRI0060 Applied Medical Robotics (26~27 SEM1)\\CAD_Models\\redone\\MotionClearanceRevision-2026-11-11\\Redone_Bar_Matched_Rectangular_Rail_Openings.f3d",
+    "stl": "F:\\MEng\\7MRI0060 Applied Medical Robotics (26~27 SEM1)\\CAD_Models\\redone\\MotionClearanceRevision-2026-11-11\\Redone_Bar_Matched_Rectangular_Rail_Openings.stl"
+  }
+}

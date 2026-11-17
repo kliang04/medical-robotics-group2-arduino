@@ -1,0 +1,6 @@
+{
+  "collisions": [],
+  "holder_matches_checked_candidate_mm3": 0.0,
+  "note": "Full assembly static positive-volume intersections. Does not establish dynamic clearance or physical backlash.",
+  "verified": true
+}

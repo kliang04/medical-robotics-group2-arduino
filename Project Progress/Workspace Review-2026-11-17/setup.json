@@ -1,0 +1,339 @@
+{
+  "file": {
+    "name": "Assembled Robot V3 Redone",
+    "id": "urn:adsk.wipprod:dm.lineage:8x7h0e3pSD-xEBMJdair7g",
+    "version": 7,
+    "latest_version": 7,
+    "folder": "Medical Robot V3 Redone",
+    "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+    "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOjh4N2gwZTNwU0QteEVCTUpkYWlyN2c"
+  },
+  "linear": [
+    "Rack:1",
+    "Bar V3:1",
+    "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder:1",
+    "Rack Bar Spacer 4mm:1"
+  ],
+  "rotating": [
+    "Pen Holder V2:1",
+    "Pen:1"
+  ],
+  "fixed": [
+    "Motor Case V2:1",
+    "Empty Stand:1",
+    "Top Plate V3:1",
+    "Empty Stand:2",
+    "EMG30:1",
+    "Pinion:1",
+    "Guide Rail:1",
+    "Guide Rail:2"
+  ],
+  "coordinates": {
+    "travel": "s in mm relative to saved pose, world +Y",
+    "angle": "theta degrees about world +Z; saved arm toward -Y is zero",
+    "pivot_mm": [
+      0.3,
+      6.797774794697915
+    ],
+    "arm_mm": 50
+  },
+  "pen_height": "Model tip Z=0. User confirms manual adjustment only; h=5/10 mm are sensitivity cases, not specified operating heights.",
+  "bodies": {
+    "Motor Case V2:1": [
+      {
+        "name": "",
+        "bbox": {
+          "min_mm": [
+            -97.1,
+            -97.1,
+            0.0
+          ],
+          "max_mm": [
+            -52.5,
+            97.5,
+            74.0
+          ]
+        },
+        "volume_mm3": 99786.71076977503,
+        "solid": true
+      }
+    ],
+    "Empty Stand:1": [
+      {
+        "name": "",
+        "bbox": {
+          "min_mm": [
+            50.0,
+            49.999999,
+            0.0
+          ],
+          "max_mm": [
+            100.0,
+            99.999999,
+            74.0
+          ]
+        },
+        "volume_mm3": 35324.999909056394,
+        "solid": true
+      }
+    ],
+    "Top Plate V3:1": [
+      {
+        "name": "",
+        "bbox": {
+          "min_mm": [
+            -100.0,
+            -100.0,
+            69.0
+          ],
+          "max_mm": [
+            100.0,
+            100.0,
+            97.0
+          ]
+        },
+        "volume_mm3": 107510.83529953919,
+        "solid": true
+      }
+    ],
+    "Empty Stand:2": [
+      {
+        "name": "",
+        "bbox": {
+          "min_mm": [
+            49.999999,
+            -99.999999,
+            0.0
+          ],
+          "max_mm": [
+            99.999999,
+            -49.999999,
+            74.0
+          ]
+        },
+        "volume_mm3": 35325.0000599306,
+        "solid": true
+      }
+    ],
+    "EMG30:1": [
+      {
+        "name": "",
+        "bbox": {
+          "min_mm": [
+            -93.75,
+            -18.75,
+            2.5
+          ],
+          "max_mm": [
+            -66.25,
+            8.75,
+            15.0
+          ]
+        },
+        "volume_mm3": 7424.467013366823,
+        "solid": true
+      },
+      {
+        "name": "",
+        "bbox": {
+          "min_mm": [
+            -95.0,
+            -20.0,
+            15.0
+          ],
+          "max_mm": [
+            -65.0,
+            10.0,
+            89.1
+          ]
+        },
+        "volume_mm3": 40407.653433838044,
+        "solid": true
+      }
+    ],
+    "Pinion:1": [
+      {
+        "name": "",
+        "bbox": {
+          "min_mm": [
+            -91.999613,
+            -11.377923,
+            83.1
+          ],
+          "max_mm": [
+            -68.000387,
+            12.377923,
+            89.1
+          ]
+        },
+        "volume_mm3": 1894.5182758168014,
+        "solid": true
+      }
+    ],
+    "Guide Rail:1": [
+      {
+        "name": "",
+        "bbox": {
+          "min_mm": [
+            87.0,
+            -100.0,
+            97.0
+          ],
+          "max_mm": [
+            95.0,
+            100.0,
+            105.0
+          ]
+        },
+        "volume_mm3": 12584.266829107439,
+        "solid": true
+      }
+    ],
+    "Guide Rail:2": [
+      {
+        "name": "",
+        "bbox": {
+          "min_mm": [
+            -95.0,
+            -100.000003,
+            97.0
+          ],
+          "max_mm": [
+            -87.0,
+            99.999997,
+            105.0
+          ]
+        },
+        "volume_mm3": 12584.266829107439,
+        "solid": true
+      }
+    ],
+    "Rack:1": [
+      {
+        "name": "",
+        "bbox": {
+          "min_mm": [
+            -70.7,
+            -62.902225,
+            81.75
+          ],
+          "max_mm": [
+            -53.0,
+            77.097775,
+            90.5
+          ]
+        },
+        "volume_mm3": 19786.936592169684,
+        "solid": true
+      }
+    ],
+    "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder:1": [
+      {
+        "name": "",
+        "bbox": {
+          "min_mm": [
+            -6.5,
+            1.697775,
+            73.15
+          ],
+          "max_mm": [
+            7.1,
+            14.797775,
+            114.75
+          ]
+        },
+        "volume_mm3": 2725.4691479172047,
+        "solid": true
+      }
+    ],
+    "Bar V3:1": [
+      {
+        "name": "",
+        "bbox": {
+          "min_mm": [
+            -98.25,
+            -22.902225,
+            94.5
+          ],
+          "max_mm": [
+            110.0,
+            37.097775,
+            112.25
+          ]
+        },
+        "volume_mm3": 62578.209572181186,
+        "solid": true
+      }
+    ],
+    "Pen Holder V2:1": [
+      {
+        "name": "",
+        "bbox": {
+          "min_mm": [
+            -9.4,
+            -52.902225,
+            106.0
+          ],
+          "max_mm": [
+            10.0,
+            15.797775,
+            121.25
+          ]
+        },
+        "volume_mm3": 9571.916171613935,
+        "solid": true
+      }
+    ],
+    "Pen:1": [
+      {
+        "name": "",
+        "bbox": {
+          "min_mm": [
+            -4.7,
+            -48.202225,
+            -0.0
+          ],
+          "max_mm": [
+            5.3,
+            -38.202225,
+            134.0
+          ]
+        },
+        "volume_mm3": 9627.126634589747,
+        "solid": true
+      }
+    ],
+    "Rack Bar Spacer 4mm:1": [
+      {
+        "name": "",
+        "bbox": {
+          "min_mm": [
+            -67.625,
+            -2.902225,
+            90.5
+          ],
+          "max_mm": [
+            -53.0,
+            17.097775,
+            94.5
+          ]
+        },
+        "volume_mm3": 1097.366377849002,
+        "solid": true
+      }
+    ]
+  },
+  "rack_root_y_mm": [
+    -60.73622520530207,
+    74.93177479469794
+  ],
+  "conservative_engagement_s_mm": [
+    -62.43177479469794,
+    49.23622520530207
+  ],
+  "left_rail_full_support_s_mm": [
+    -77.09777764081969,
+    62.90222235918031
+  ],
+  "boolean_volume_threshold_mm3": 0.001
+}

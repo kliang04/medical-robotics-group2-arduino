@@ -1,0 +1,3 @@
+{
+  "error": "Traceback (most recent call last):\n  File \"F:\\MEng\\7MRI0060 Applied Medical Robotics (26~27 SEM1)\\Project Progress\\Rack Spacer-2026-11-16\\inspect_setup.py\", line 111, in <module>\n    try:main()\n        ~~~~^^\n  File \"F:\\MEng\\7MRI0060 Applied Medical Robotics (26~27 SEM1)\\Project Progress\\Rack Spacer-2026-11-16\\inspect_setup.py\", line 109, in main\n    assert snapshot(asm)==state['before']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

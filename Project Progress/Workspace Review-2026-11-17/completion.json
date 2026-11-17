@@ -1,0 +1,37 @@
+{
+  "verified": true,
+  "file": {
+    "name": "Assembled Robot V3 Redone",
+    "id": "urn:adsk.wipprod:dm.lineage:8x7h0e3pSD-xEBMJdair7g",
+    "version": 7,
+    "latest_version": 7,
+    "folder": "Medical Robot V3 Redone",
+    "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+    "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOjh4N2gwZTNwU0QteEVCTUpkYWlyN2c"
+  },
+  "modified": false,
+  "assembly_snapshot_unchanged": true,
+  "original_files_unchanged": true,
+  "coarse_grid_positions": 1971,
+  "axial_1mm_positions": 161,
+  "angular_1deg_positions": 361,
+  "volume_threshold_mm3": 0.001,
+  "refinement_interval_max": 0.005,
+  "conservative_domain": {
+    "travel_mm": [
+      -38.0,
+      44.0
+    ],
+    "angle_deg": [
+      -55.0,
+      55.0
+    ],
+    "height_sensitivity_mm": [
+      0,
+      5,
+      10
+    ]
+  },
+  "coordinate_note": "Travel and angle zeros are the SAVED CAD v7 pose, not the unhomed Arduino startup position.",
+  "note": "Read-only; no CAD geometry, occurrence poses, constraints, parameters, saves, or control-code edits. Temporary BRep operations only. External/inter-part geometric envelopes validated; not a physical safety or continuous tooth-contact certification."
+}

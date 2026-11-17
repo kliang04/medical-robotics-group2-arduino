@@ -1,0 +1,4 @@
+{
+  "mode": "reopen",
+  "traceback": "Traceback (most recent call last):\n  File \"revise_holder.py\", line 312, in <module>\n  File \"revise_holder.py\", line 310, in main\n  File \"revise_holder.py\", line 241, in reopen\nAssertionError\n"
+}

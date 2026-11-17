@@ -1,0 +1,375 @@
+{
+  "method": "Temporary BRep copies. 49 samples over one tooth pitch; additional +/-65 mm carriage samples in 5 mm steps. New pinion already rephased; only dy/r rotation added. Includes actual spacer in moving group. Shaft fit checked statically because real motor shaft rotates with pinion. Internal moving-group interfaces checked statically. No screw models or continuous collision certification.",
+  "one_pitch_samples": [
+    {
+      "travel_mm": 0.0,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 0.09817477042468103,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 0.19634954084936207,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 0.2945243112740431,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 0.39269908169872414,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 0.4908738521234051,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 0.5890486225480862,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 0.6872233929727672,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 0.7853981633974483,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 0.8835729338221293,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 0.9817477042468102,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 1.0799224746714915,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 1.1780972450961724,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 1.2762720155208533,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 1.3744467859455345,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 1.4726215563702156,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 1.5707963267948966,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 1.6689710972195775,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 1.7671458676442586,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 1.8653206380689396,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 1.9634954084936205,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 2.061670178918302,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 2.159844949342983,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 2.2580197197676637,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 2.356194490192345,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 2.454369260617026,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 2.5525440310417067,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 2.650718801466388,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 2.748893571891069,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 2.8470683423157497,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 2.9452431127404313,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 3.043417883165112,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 3.141592653589793,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 3.2397674240144743,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 3.337942194439155,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 3.4361169648638366,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 3.5342917352885173,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 3.6324665057131984,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 3.730641276137879,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 3.8288160465625602,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 3.926990816987241,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 4.025165587411922,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 4.123340357836604,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 4.221515128261284,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 4.319689898685966,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 4.417864669110647,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 4.516039439535327,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 4.614214209960008,
+      "intersection_mm3": 0.0
+    },
+    {
+      "travel_mm": 4.71238898038469,
+      "intersection_mm3": 0.0
+    }
+  ],
+  "max_mesh_intersection_mm3": 0.0,
+  "moving": [
+    "Rack:1",
+    "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder:1",
+    "Bar V3:1",
+    "Pen Holder V2:1",
+    "Pen:1",
+    "Rack Bar Spacer 4mm:1"
+  ],
+  "travel_samples": [
+    {
+      "travel_mm": -65,
+      "collisions": [
+        {
+          "moving": "Bar V3:1",
+          "fixed": "Top Plate V3:1",
+          "volume_mm3": 41.19036540574775
+        }
+      ]
+    },
+    {
+      "travel_mm": -60,
+      "collisions": [
+        {
+          "moving": "Pen:1",
+          "fixed": "Top Plate V3:1",
+          "volume_mm3": 44.1842195851149
+        }
+      ]
+    },
+    {
+      "travel_mm": -55,
+      "collisions": [
+        {
+          "moving": "Pen:1",
+          "fixed": "Top Plate V3:1",
+          "volume_mm3": 279.5775931249481
+        }
+      ]
+    },
+    {
+      "travel_mm": -50,
+      "collisions": [
+        {
+          "moving": "Pen:1",
+          "fixed": "Top Plate V3:1",
+          "volume_mm3": 348.5148621136093
+        }
+      ]
+    },
+    {
+      "travel_mm": -45,
+      "collisions": [
+        {
+          "moving": "Pen:1",
+          "fixed": "Top Plate V3:1",
+          "volume_mm3": 113.12148857377615
+        }
+      ]
+    },
+    {
+      "travel_mm": -40,
+      "collisions": []
+    },
+    {
+      "travel_mm": -35,
+      "collisions": []
+    },
+    {
+      "travel_mm": -30,
+      "collisions": []
+    },
+    {
+      "travel_mm": -25,
+      "collisions": []
+    },
+    {
+      "travel_mm": -20,
+      "collisions": []
+    },
+    {
+      "travel_mm": -15,
+      "collisions": []
+    },
+    {
+      "travel_mm": -10,
+      "collisions": []
+    },
+    {
+      "travel_mm": -5,
+      "collisions": []
+    },
+    {
+      "travel_mm": 0,
+      "collisions": []
+    },
+    {
+      "travel_mm": 5,
+      "collisions": []
+    },
+    {
+      "travel_mm": 10,
+      "collisions": []
+    },
+    {
+      "travel_mm": 15,
+      "collisions": []
+    },
+    {
+      "travel_mm": 20,
+      "collisions": []
+    },
+    {
+      "travel_mm": 25,
+      "collisions": []
+    },
+    {
+      "travel_mm": 30,
+      "collisions": []
+    },
+    {
+      "travel_mm": 35,
+      "collisions": []
+    },
+    {
+      "travel_mm": 40,
+      "collisions": []
+    },
+    {
+      "travel_mm": 45,
+      "collisions": []
+    },
+    {
+      "travel_mm": 50,
+      "collisions": [
+        {
+          "moving": "Bar V3:1",
+          "fixed": "Top Plate V3:1",
+          "volume_mm3": 17.559634594252547
+        }
+      ]
+    },
+    {
+      "travel_mm": 55,
+      "collisions": [
+        {
+          "moving": "Bar V3:1",
+          "fixed": "Top Plate V3:1",
+          "volume_mm3": 150.7947866321579
+        }
+      ]
+    },
+    {
+      "travel_mm": 60,
+      "collisions": [
+        {
+          "moving": "Bar V3:1",
+          "fixed": "Top Plate V3:1",
+          "volume_mm3": 296.99575306633255
+        }
+      ]
+    },
+    {
+      "travel_mm": 65,
+      "collisions": [
+        {
+          "moving": "Bar V3:1",
+          "fixed": "Top Plate V3:1",
+          "volume_mm3": 382.2486184720804
+        }
+      ]
+    }
+  ],
+  "spacer_collisions": []
+}

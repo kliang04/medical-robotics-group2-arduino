@@ -1,0 +1,2150 @@
+[
+  {
+    "s_mm": -70,
+    "theta_deg": -30,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 161.57814346935336
+      }
+    ]
+  },
+  {
+    "s_mm": -65,
+    "theta_deg": -30,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 38.210636844480845
+      }
+    ]
+  },
+  {
+    "s_mm": -60,
+    "theta_deg": -30,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 355.63685628628605
+      }
+    ]
+  },
+  {
+    "s_mm": -55,
+    "theta_deg": -30,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 270.37554311948986
+      }
+    ]
+  },
+  {
+    "s_mm": -50,
+    "theta_deg": -30,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 37.0622254124378
+      }
+    ]
+  },
+  {
+    "s_mm": -45,
+    "theta_deg": -30,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -40,
+    "theta_deg": -30,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -35,
+    "theta_deg": -30,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -30,
+    "theta_deg": -30,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -25,
+    "theta_deg": -30,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -20,
+    "theta_deg": -30,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -15,
+    "theta_deg": -30,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -10,
+    "theta_deg": -30,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -5,
+    "theta_deg": -30,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 0,
+    "theta_deg": -30,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 5,
+    "theta_deg": -30,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 10,
+    "theta_deg": -30,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 15,
+    "theta_deg": -30,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 20,
+    "theta_deg": -30,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 25,
+    "theta_deg": -30,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 30,
+    "theta_deg": -30,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 35,
+    "theta_deg": -30,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 40,
+    "theta_deg": -30,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 45,
+    "theta_deg": -30,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 50,
+    "theta_deg": -30,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 16.289363155519403
+      }
+    ]
+  },
+  {
+    "s_mm": 55,
+    "theta_deg": -30,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 140.2634999896337
+      }
+    ]
+  },
+  {
+    "s_mm": 60,
+    "theta_deg": -30,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 275.9068697803908
+      }
+    ]
+  },
+  {
+    "s_mm": -70,
+    "theta_deg": -25,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 161.57814346935336
+      }
+    ]
+  },
+  {
+    "s_mm": -65,
+    "theta_deg": -25,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 38.210636844480845
+      }
+    ]
+  },
+  {
+    "s_mm": -60,
+    "theta_deg": -25,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 269.36819604176816
+      }
+    ]
+  },
+  {
+    "s_mm": -55,
+    "theta_deg": -25,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 356.3891665106416
+      }
+    ]
+  },
+  {
+    "s_mm": -50,
+    "theta_deg": -25,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 123.33088565695553
+      }
+    ]
+  },
+  {
+    "s_mm": -45,
+    "theta_deg": -25,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -40,
+    "theta_deg": -25,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -35,
+    "theta_deg": -25,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -30,
+    "theta_deg": -25,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -25,
+    "theta_deg": -25,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -20,
+    "theta_deg": -25,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -15,
+    "theta_deg": -25,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -10,
+    "theta_deg": -25,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -5,
+    "theta_deg": -25,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 0,
+    "theta_deg": -25,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 5,
+    "theta_deg": -25,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 10,
+    "theta_deg": -25,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 15,
+    "theta_deg": -25,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 20,
+    "theta_deg": -25,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 25,
+    "theta_deg": -25,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 30,
+    "theta_deg": -25,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 35,
+    "theta_deg": -25,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 40,
+    "theta_deg": -25,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 45,
+    "theta_deg": -25,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 50,
+    "theta_deg": -25,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 16.289363155519403
+      }
+    ]
+  },
+  {
+    "s_mm": 55,
+    "theta_deg": -25,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 140.2634999896337
+      }
+    ]
+  },
+  {
+    "s_mm": 60,
+    "theta_deg": -25,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 275.9068697803908
+      }
+    ]
+  },
+  {
+    "s_mm": -70,
+    "theta_deg": -20,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 161.57814346935336
+      }
+    ]
+  },
+  {
+    "s_mm": -65,
+    "theta_deg": -20,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 38.210636844480845
+      }
+    ]
+  },
+  {
+    "s_mm": -60,
+    "theta_deg": -20,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 187.00890378651258
+      }
+    ]
+  },
+  {
+    "s_mm": -55,
+    "theta_deg": -20,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 391.00583371195603
+      }
+    ]
+  },
+  {
+    "s_mm": -50,
+    "theta_deg": -20,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 205.69017791221145
+      }
+    ]
+  },
+  {
+    "s_mm": -45,
+    "theta_deg": -20,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 1.6932479867664358
+      }
+    ]
+  },
+  {
+    "s_mm": -40,
+    "theta_deg": -20,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -35,
+    "theta_deg": -20,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -30,
+    "theta_deg": -20,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -25,
+    "theta_deg": -20,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -20,
+    "theta_deg": -20,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -15,
+    "theta_deg": -20,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -10,
+    "theta_deg": -20,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -5,
+    "theta_deg": -20,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 0,
+    "theta_deg": -20,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 5,
+    "theta_deg": -20,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 10,
+    "theta_deg": -20,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 15,
+    "theta_deg": -20,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 20,
+    "theta_deg": -20,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 25,
+    "theta_deg": -20,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 30,
+    "theta_deg": -20,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 35,
+    "theta_deg": -20,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 40,
+    "theta_deg": -20,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 45,
+    "theta_deg": -20,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 50,
+    "theta_deg": -20,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 16.289363155519403
+      }
+    ]
+  },
+  {
+    "s_mm": 55,
+    "theta_deg": -20,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 140.2634999896337
+      }
+    ]
+  },
+  {
+    "s_mm": 60,
+    "theta_deg": -20,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 275.9068697803908
+      }
+    ]
+  },
+  {
+    "s_mm": -70,
+    "theta_deg": -15,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 161.57814346935336
+      }
+    ]
+  },
+  {
+    "s_mm": -65,
+    "theta_deg": -15,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 38.210636844480845
+      }
+    ]
+  },
+  {
+    "s_mm": -60,
+    "theta_deg": -15,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 122.5610000014988
+      }
+    ]
+  },
+  {
+    "s_mm": -55,
+    "theta_deg": -15,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 355.81468672676976
+      }
+    ]
+  },
+  {
+    "s_mm": -50,
+    "theta_deg": -15,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 270.13808169722523
+      }
+    ]
+  },
+  {
+    "s_mm": -45,
+    "theta_deg": -15,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 36.88439497195436
+      }
+    ]
+  },
+  {
+    "s_mm": -40,
+    "theta_deg": -15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -35,
+    "theta_deg": -15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -30,
+    "theta_deg": -15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -25,
+    "theta_deg": -15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -20,
+    "theta_deg": -15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -15,
+    "theta_deg": -15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -10,
+    "theta_deg": -15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -5,
+    "theta_deg": -15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 0,
+    "theta_deg": -15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 5,
+    "theta_deg": -15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 10,
+    "theta_deg": -15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 15,
+    "theta_deg": -15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 20,
+    "theta_deg": -15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 25,
+    "theta_deg": -15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 30,
+    "theta_deg": -15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 35,
+    "theta_deg": -15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 40,
+    "theta_deg": -15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 45,
+    "theta_deg": -15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 50,
+    "theta_deg": -15,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 16.289363155519403
+      }
+    ]
+  },
+  {
+    "s_mm": 55,
+    "theta_deg": -15,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 140.2634999896337
+      }
+    ]
+  },
+  {
+    "s_mm": 60,
+    "theta_deg": -15,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 275.9068697803908
+      }
+    ]
+  },
+  {
+    "s_mm": -70,
+    "theta_deg": -10,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 161.57814346935336
+      }
+    ]
+  },
+  {
+    "s_mm": -65,
+    "theta_deg": -10,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 38.210636844480845
+      }
+    ]
+  },
+  {
+    "s_mm": -60,
+    "theta_deg": -10,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 79.26745284651473
+      }
+    ]
+  },
+  {
+    "s_mm": -55,
+    "theta_deg": -10,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 318.40130731995595
+      }
+    ]
+  },
+  {
+    "s_mm": -50,
+    "theta_deg": -10,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 313.4316288522096
+      }
+    ]
+  },
+  {
+    "s_mm": -45,
+    "theta_deg": -10,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 74.29777437876798
+      }
+    ]
+  },
+  {
+    "s_mm": -40,
+    "theta_deg": -10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -35,
+    "theta_deg": -10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -30,
+    "theta_deg": -10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -25,
+    "theta_deg": -10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -20,
+    "theta_deg": -10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -15,
+    "theta_deg": -10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -10,
+    "theta_deg": -10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -5,
+    "theta_deg": -10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 0,
+    "theta_deg": -10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 5,
+    "theta_deg": -10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 10,
+    "theta_deg": -10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 15,
+    "theta_deg": -10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 20,
+    "theta_deg": -10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 25,
+    "theta_deg": -10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 30,
+    "theta_deg": -10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 35,
+    "theta_deg": -10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 40,
+    "theta_deg": -10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 45,
+    "theta_deg": -10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 50,
+    "theta_deg": -10,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 16.289363155519403
+      }
+    ]
+  },
+  {
+    "s_mm": 55,
+    "theta_deg": -10,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 140.2634999896337
+      }
+    ]
+  },
+  {
+    "s_mm": 60,
+    "theta_deg": -10,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 275.9068697803908
+      }
+    ]
+  },
+  {
+    "s_mm": -70,
+    "theta_deg": -5,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 161.57814346935336
+      }
+    ]
+  },
+  {
+    "s_mm": -65,
+    "theta_deg": -5,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 38.210636844480845
+      }
+    ]
+  },
+  {
+    "s_mm": -60,
+    "theta_deg": -5,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 55.43403538618178
+      }
+    ]
+  },
+  {
+    "s_mm": -55,
+    "theta_deg": -5,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 293.06651106048713
+      }
+    ]
+  },
+  {
+    "s_mm": -50,
+    "theta_deg": -5,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 337.26504631254244
+      }
+    ]
+  },
+  {
+    "s_mm": -45,
+    "theta_deg": -5,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 99.63257063823686
+      }
+    ]
+  },
+  {
+    "s_mm": -40,
+    "theta_deg": -5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -35,
+    "theta_deg": -5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -30,
+    "theta_deg": -5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -25,
+    "theta_deg": -5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -20,
+    "theta_deg": -5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -15,
+    "theta_deg": -5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -10,
+    "theta_deg": -5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -5,
+    "theta_deg": -5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 0,
+    "theta_deg": -5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 5,
+    "theta_deg": -5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 10,
+    "theta_deg": -5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 15,
+    "theta_deg": -5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 20,
+    "theta_deg": -5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 25,
+    "theta_deg": -5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 30,
+    "theta_deg": -5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 35,
+    "theta_deg": -5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 40,
+    "theta_deg": -5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 45,
+    "theta_deg": -5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 50,
+    "theta_deg": -5,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 16.289363155519403
+      }
+    ]
+  },
+  {
+    "s_mm": 55,
+    "theta_deg": -5,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 140.2634999896337
+      }
+    ]
+  },
+  {
+    "s_mm": 60,
+    "theta_deg": -5,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 275.9068697803908
+      }
+    ]
+  },
+  {
+    "s_mm": -70,
+    "theta_deg": 0,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 161.57814346935336
+      }
+    ]
+  },
+  {
+    "s_mm": -65,
+    "theta_deg": 0,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 38.210636844480845
+      }
+    ]
+  },
+  {
+    "s_mm": -60,
+    "theta_deg": 0,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 47.98179600011231
+      }
+    ]
+  },
+  {
+    "s_mm": -55,
+    "theta_deg": 0,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 284.26207110247356
+      }
+    ]
+  },
+  {
+    "s_mm": -50,
+    "theta_deg": 0,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 344.7172856986119
+      }
+    ]
+  },
+  {
+    "s_mm": -45,
+    "theta_deg": 0,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 108.43701059625069
+      }
+    ]
+  },
+  {
+    "s_mm": -40,
+    "theta_deg": 0,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -35,
+    "theta_deg": 0,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -30,
+    "theta_deg": 0,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -25,
+    "theta_deg": 0,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -20,
+    "theta_deg": 0,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -15,
+    "theta_deg": 0,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -10,
+    "theta_deg": 0,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -5,
+    "theta_deg": 0,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 0,
+    "theta_deg": 0,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 5,
+    "theta_deg": 0,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 10,
+    "theta_deg": 0,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 15,
+    "theta_deg": 0,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 20,
+    "theta_deg": 0,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 25,
+    "theta_deg": 0,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 30,
+    "theta_deg": 0,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 35,
+    "theta_deg": 0,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 40,
+    "theta_deg": 0,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 45,
+    "theta_deg": 0,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 50,
+    "theta_deg": 0,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 16.289363155519403
+      }
+    ]
+  },
+  {
+    "s_mm": 55,
+    "theta_deg": 0,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 140.2634999896337
+      }
+    ]
+  },
+  {
+    "s_mm": 60,
+    "theta_deg": 0,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 275.9068697803908
+      }
+    ]
+  },
+  {
+    "s_mm": -70,
+    "theta_deg": 5,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 161.57814346935336
+      }
+    ]
+  },
+  {
+    "s_mm": -65,
+    "theta_deg": 5,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 38.210636844480845
+      }
+    ]
+  },
+  {
+    "s_mm": -60,
+    "theta_deg": 5,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 55.434035386181804
+      }
+    ]
+  },
+  {
+    "s_mm": -55,
+    "theta_deg": 5,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 293.0665110604873
+      }
+    ]
+  },
+  {
+    "s_mm": -50,
+    "theta_deg": 5,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 337.2650463125423
+      }
+    ]
+  },
+  {
+    "s_mm": -45,
+    "theta_deg": 5,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 99.632570638237
+      }
+    ]
+  },
+  {
+    "s_mm": -40,
+    "theta_deg": 5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -35,
+    "theta_deg": 5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -30,
+    "theta_deg": 5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -25,
+    "theta_deg": 5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -20,
+    "theta_deg": 5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -15,
+    "theta_deg": 5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -10,
+    "theta_deg": 5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -5,
+    "theta_deg": 5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 0,
+    "theta_deg": 5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 5,
+    "theta_deg": 5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 10,
+    "theta_deg": 5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 15,
+    "theta_deg": 5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 20,
+    "theta_deg": 5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 25,
+    "theta_deg": 5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 30,
+    "theta_deg": 5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 35,
+    "theta_deg": 5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 40,
+    "theta_deg": 5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 45,
+    "theta_deg": 5,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 50,
+    "theta_deg": 5,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 16.289363155519403
+      }
+    ]
+  },
+  {
+    "s_mm": 55,
+    "theta_deg": 5,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 140.2634999896337
+      }
+    ]
+  },
+  {
+    "s_mm": 60,
+    "theta_deg": 5,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 275.9068697803908
+      }
+    ]
+  },
+  {
+    "s_mm": -70,
+    "theta_deg": 10,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 161.57814346935336
+      }
+    ]
+  },
+  {
+    "s_mm": -65,
+    "theta_deg": 10,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 38.210636844480845
+      }
+    ]
+  },
+  {
+    "s_mm": -60,
+    "theta_deg": 10,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 79.26745284651476
+      }
+    ]
+  },
+  {
+    "s_mm": -55,
+    "theta_deg": 10,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 318.4013073199561
+      }
+    ]
+  },
+  {
+    "s_mm": -50,
+    "theta_deg": 10,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 313.43162885220937
+      }
+    ]
+  },
+  {
+    "s_mm": -45,
+    "theta_deg": 10,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 74.297774378768
+      }
+    ]
+  },
+  {
+    "s_mm": -40,
+    "theta_deg": 10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -35,
+    "theta_deg": 10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -30,
+    "theta_deg": 10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -25,
+    "theta_deg": 10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -20,
+    "theta_deg": 10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -15,
+    "theta_deg": 10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -10,
+    "theta_deg": 10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -5,
+    "theta_deg": 10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 0,
+    "theta_deg": 10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 5,
+    "theta_deg": 10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 10,
+    "theta_deg": 10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 15,
+    "theta_deg": 10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 20,
+    "theta_deg": 10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 25,
+    "theta_deg": 10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 30,
+    "theta_deg": 10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 35,
+    "theta_deg": 10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 40,
+    "theta_deg": 10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 45,
+    "theta_deg": 10,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 50,
+    "theta_deg": 10,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 16.289363155519403
+      }
+    ]
+  },
+  {
+    "s_mm": 55,
+    "theta_deg": 10,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 140.2634999896337
+      }
+    ]
+  },
+  {
+    "s_mm": 60,
+    "theta_deg": 10,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 275.9068697803908
+      }
+    ]
+  },
+  {
+    "s_mm": -70,
+    "theta_deg": 15,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 161.57814346935336
+      }
+    ]
+  },
+  {
+    "s_mm": -65,
+    "theta_deg": 15,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 38.210636844480845
+      }
+    ]
+  },
+  {
+    "s_mm": -60,
+    "theta_deg": 15,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 122.56100000149877
+      }
+    ]
+  },
+  {
+    "s_mm": -55,
+    "theta_deg": 15,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 355.8146867267697
+      }
+    ]
+  },
+  {
+    "s_mm": -50,
+    "theta_deg": 15,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 270.1380816972253
+      }
+    ]
+  },
+  {
+    "s_mm": -45,
+    "theta_deg": 15,
+    "status": "external collision",
+    "contacts": [
+      {
+        "a": "Pen:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 36.88439497195435
+      }
+    ]
+  },
+  {
+    "s_mm": -40,
+    "theta_deg": 15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -35,
+    "theta_deg": 15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -30,
+    "theta_deg": 15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -25,
+    "theta_deg": 15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -20,
+    "theta_deg": 15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -15,
+    "theta_deg": 15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -10,
+    "theta_deg": 15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": -5,
+    "theta_deg": 15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 0,
+    "theta_deg": 15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 5,
+    "theta_deg": 15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 10,
+    "theta_deg": 15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 15,
+    "theta_deg": 15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 20,
+    "theta_deg": 15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 25,
+    "theta_deg": 15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 30,
+    "theta_deg": 15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 35,
+    "theta_deg": 15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 40,
+    "theta_deg": 15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 45,
+    "theta_deg": 15,
+    "status": "clear sampled pose",
+    "contacts": []
+  },
+  {
+    "s_mm": 50,
+    "theta_deg": 15,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 16.289363155519403
+      }
+    ]
+  },
+  {
+    "s_mm": 55,
+    "theta_deg": 15,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 140.2634999896337
+      }
+    ]
+  },
+  {
+    "s_mm": 60,
+    "theta_deg": 15,
+    "status": "carriage collision",
+    "contacts": [
+      {
+        "a": "Bar V3:1",
+        "b": "Top Plate V3:1",
+        "volume_mm3": 275.9068697803908
+      }
+    ]
+  }
+]

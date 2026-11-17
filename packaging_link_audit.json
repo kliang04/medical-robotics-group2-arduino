@@ -1,0 +1,136 @@
+{
+  "checked_markdown_files": [
+    "README.md",
+    "Project Progress/Progress Log.md"
+  ],
+  "local_links_checked": 115,
+  "readme_links_all_exist": true,
+  "missing_local_links": [
+    {
+      "source": "Project Progress/Progress Log.md",
+      "line": 10,
+      "target": "../Sliced_Files/checklist.xlsx"
+    },
+    {
+      "source": "Project Progress/Progress Log.md",
+      "line": 18,
+      "target": "../Course Materials/files/Week 5/Lab 5.1 Agenda.pdf"
+    },
+    {
+      "source": "Project Progress/Progress Log.md",
+      "line": 19,
+      "target": "../Course Materials/files/Week 6/Lab 6.1 Agenda.pdf"
+    },
+    {
+      "source": "Project Progress/Progress Log.md",
+      "line": 24,
+      "target": "../Course Materials/files/Week 5/Lab 5.3 Demo at Week 6 (not assessed"
+    },
+    {
+      "source": "Project Progress/Progress Log.md",
+      "line": 44,
+      "target": "../CAD_Models/redone/StandSocketExtension-2026-11-11/Top_Plate_Redone_Stand_Sockets_10mm_Extension.f3d"
+    },
+    {
+      "source": "Project Progress/Progress Log.md",
+      "line": 44,
+      "target": "../CAD_Models/redone/StandSocketExtension-2026-11-11/Top_Plate_Redone_Stand_Sockets_10mm_Extension.stl"
+    },
+    {
+      "source": "Project Progress/Progress Log.md",
+      "line": 44,
+      "target": "../CAD_Models/redone/StandSocketExtension-2026-11-11/Top_Plate_Redone_before_socket_extension.f3d"
+    },
+    {
+      "source": "Project Progress/Progress Log.md",
+      "line": 44,
+      "target": "../CAD_Models/redone/StandSocketExtension-2026-11-11/modification_report.json"
+    },
+    {
+      "source": "Project Progress/Progress Log.md",
+      "line": 44,
+      "target": "../CAD_Models/redone/StandSocketExtension-2026-11-11/stl_validation.json"
+    },
+    {
+      "source": "Project Progress/Progress Log.md",
+      "line": 75,
+      "target": "Gantt-Group2.xlsx"
+    },
+    {
+      "source": "Project Progress/Progress Log.md",
+      "line": 91,
+      "target": "../codes/MotorA_Calibrate/MotorA_Calibrate.ino"
+    },
+    {
+      "source": "Project Progress/Progress Log.md",
+      "line": 91,
+      "target": "../codes/PID/PID.ino"
+    },
+    {
+      "source": "Project Progress/Progress Log.md",
+      "line": 97,
+      "target": "../codes/PID/PID.ino"
+    },
+    {
+      "source": "Project Progress/Progress Log.md",
+      "line": 103,
+      "target": "../codes/PID/PID.ino"
+    },
+    {
+      "source": "Project Progress/Progress Log.md",
+      "line": 110,
+      "target": "../codes/PID/PID.ino"
+    },
+    {
+      "source": "Project Progress/Progress Log.md",
+      "line": 115,
+      "target": "../codes/PID/PID.ino"
+    },
+    {
+      "source": "Project Progress/Progress Log.md",
+      "line": 122,
+      "target": "../Course Materials/files/Week 4/Lab 4.1 Agenda.pdf"
+    },
+    {
+      "source": "Project Progress/Progress Log.md",
+      "line": 127,
+      "target": "../codes/MotorB_Calibrate/MotorB_Calibrate.ino"
+    },
+    {
+      "source": "Project Progress/Progress Log.md",
+      "line": 138,
+      "target": "../codes/MotorB_Calibrate/MotorB_Calibrate.ino"
+    },
+    {
+      "source": "Project Progress/Progress Log.md",
+      "line": 144,
+      "target": "../codes/MotorB_Calibrate/MotorB_Calibrate.ino"
+    },
+    {
+      "source": "Project Progress/Progress Log.md",
+      "line": 150,
+      "target": "../codes/MotorB_PositionTest/MotorB_PositionTest.ino"
+    },
+    {
+      "source": "Project Progress/Progress Log.md",
+      "line": 157,
+      "target": "../codes/MotorB_PositionTest/MotorB_PositionTest.ino"
+    },
+    {
+      "source": "Project Progress/Progress Log.md",
+      "line": 164,
+      "target": "../codes/MotorB_PositionTest/MotorB_PositionTest.ino"
+    },
+    {
+      "source": "Project Progress/Progress Log.md",
+      "line": 171,
+      "target": "../codes/DualAxisPID/DualAxisPID.ino"
+    },
+    {
+      "source": "Project Progress/Progress Log.md",
+      "line": 275,
+      "target": "../codes/DualAxisPID/DualAxisPID.ino"
+    }
+  ],
+  "note": "Missing paths are retained historical Progress Log links to materials outside this upload; current entry points in README resolve."
+}

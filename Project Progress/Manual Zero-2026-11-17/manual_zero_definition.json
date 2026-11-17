@@ -1,0 +1,60 @@
+{
+  "reference_pose": "Saved assembly v7; all existing positions unchanged",
+  "zero": {
+    "front_left_gap_mm": 63.5977747947,
+    "rear_left_gap_mm": 49.4022252053,
+    "moving_face_world_y_mm": -22.9022252053,
+    "fixed_front_face_world_y_mm": -86.5,
+    "measurement_example_world_x_z_mm": [
+      -97,
+      96
+    ],
+    "pivot_xy_mm": [
+      0.3,
+      6.7977747947
+    ],
+    "pen_xy_mm": [
+      0.3,
+      -43.2022252053
+    ],
+    "arm_direction": "World -Y; holder long edges parallel to guide rails",
+    "pen_holder_ink_line_xyz_mm": [
+      [
+        0.3,
+        13.7977747947,
+        121.25
+      ],
+      [
+        0.3,
+        15.2977747947,
+        121.25
+      ]
+    ],
+    "bar_ink_line_xyz_mm": [
+      [
+        0.3,
+        18.7977747947,
+        109.25
+      ],
+      [
+        0.3,
+        20.7977747947,
+        109.25
+      ]
+    ]
+  },
+  "test_domain": {
+    "s_mm": [
+      -5,
+      5
+    ],
+    "theta_deg": [
+      -5,
+      5
+    ],
+    "within_verified_domain": true,
+    "controller_enforced": false,
+    "speed_verified": false
+  },
+  "note": "Reference sketches indicate where to mark with a thin ink line. No physical engraving, material removal, switches or firmware changes."
+}

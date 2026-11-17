@@ -1,0 +1,24 @@
+{
+  "name": "Rack Bar Spacer 4mm:1",
+  "dimensions_mm": [
+    14.625,
+    20,
+    4
+  ],
+  "hole_diameter_mm": 3.4,
+  "hole_spacing_mm": 12,
+  "volume_mm3": 1097.3663778490009,
+  "world_bbox": {
+    "min": [
+      -67.625,
+      -2.9022252053021846,
+      90.5
+    ],
+    "max": [
+      -53.0,
+      17.097774794697816,
+      94.50000000000001
+    ]
+  },
+  "joint": "Spacer rigid to Rack"
+}

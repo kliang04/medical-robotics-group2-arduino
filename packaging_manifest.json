@@ -1,0 +1,826 @@
+{
+  "date": "2026-11-17",
+  "scope": "CAD and Project Progress files copied byte-for-byte from the project workspace; repository README and Git settings are not part of this manifest.",
+  "files": 162,
+  "total_bytes": 55389537,
+  "exclusions": [
+    "__pycache__",
+    ".mplconfig",
+    "*.pyc",
+    "local Git clones",
+    "historical before_doc_* backups",
+    "course PDFs and unrelated project materials"
+  ],
+  "items": [
+    {
+      "path": "Project Progress/Design Review-2026-11-16/check_current_contacts.py",
+      "bytes": 3192,
+      "sha256": "fc6f988221a2675152d3637bdc5ea7e0a26ae75c56a7b2e1459ad8198493cb74"
+    },
+    {
+      "path": "Project Progress/Design Review-2026-11-16/current_design_inspection.json",
+      "bytes": 1963553,
+      "sha256": "850e3521df439a82aa06fc26e24cf24d65b5077dc71cd5deadd8919d84ee6172"
+    },
+    {
+      "path": "Project Progress/Design Review-2026-11-16/current_pose_contacts.json",
+      "bytes": 578085,
+      "sha256": "1b224f09247ce482e4d7b5958602e385e7e26275b611cfc50156dbd9ea7e3f77"
+    },
+    {
+      "path": "Project Progress/Design Review-2026-11-16/inspect_current_design.py",
+      "bytes": 3588,
+      "sha256": "28e11f5ae450ed186de56342a05a05e30cba84079a8b372fd2afd37ccf80fa11"
+    },
+    {
+      "path": "Project Progress/GitHub Sync-2026-11-17/archive_validation.json",
+      "bytes": 6659,
+      "sha256": "34dceb7fb3fdb39e1dc5a090044978271bbadf9b9ab3f595b4e63cdc1531be10"
+    },
+    {
+      "path": "Project Progress/GitHub Sync-2026-11-17/export_result.json",
+      "bytes": 7711,
+      "sha256": "3c4a1f73b5ddd077e4bab28212dde5ac412e883c059c03b4243b2011763e2dee"
+    },
+    {
+      "path": "Project Progress/GitHub Sync-2026-11-17/export_v8.py",
+      "bytes": 2198,
+      "sha256": "8c92a217e9322f2e3754637cce3b687955ca0afcfc63740ee8bb9a982c82d431"
+    },
+    {
+      "path": "Project Progress/Independent Copy-2026-11-16/copy_after.json",
+      "bytes": 36720,
+      "sha256": "94057176fc630861bc68fe01fbfca5364ecbf9a63df65758c13c5cb76ba35a7f"
+    },
+    {
+      "path": "Project Progress/Independent Copy-2026-11-16/copy_and_verify.py",
+      "bytes": 13605,
+      "sha256": "a3dab4a7618acc43ede8015e8732f7aae1f4b51a61035e81a0b8a60bb59f8d46"
+    },
+    {
+      "path": "Project Progress/Independent Copy-2026-11-16/copy_status.json",
+      "bytes": 591,
+      "sha256": "7869f1d96162c29fe1f322786026f6060c75a918b0c14625cb36da4075f1c242"
+    },
+    {
+      "path": "Project Progress/Independent Copy-2026-11-16/destination.json",
+      "bytes": 141,
+      "sha256": "d9090ff8e8158aed2790d01c5ac236a357242d6a10bb65e078c8be799d0c1bc8"
+    },
+    {
+      "path": "Project Progress/Independent Copy-2026-11-16/parts_copied.json",
+      "bytes": 5977,
+      "sha256": "0b859e6e91b80b8fa14f7e836f95225d62c3718fad9333d858d6073a91b9df4f"
+    },
+    {
+      "path": "Project Progress/Independent Copy-2026-11-16/pose_restoration.json",
+      "bytes": 199,
+      "sha256": "f8b6cd8ed958baf07f0a184f51eed80633703bddd90197eb9544b6bef4e18278"
+    },
+    {
+      "path": "Project Progress/Independent Copy-2026-11-16/reopened.json",
+      "bytes": 533,
+      "sha256": "36b5f8df84324576eafaaaaa487ff0bad47ed0ad97348323d6a37cdee2ae4eb2"
+    },
+    {
+      "path": "Project Progress/Independent Copy-2026-11-16/replacement_status.json",
+      "bytes": 6284,
+      "sha256": "d7fbdc9b89baa15e4796340a8e936c7dc2ac7cc74f228daf31d7d5db6eb94b1c"
+    },
+    {
+      "path": "Project Progress/Independent Copy-2026-11-16/source_after.json",
+      "bytes": 36514,
+      "sha256": "aba858d877e470501ec4f3b56f766a737768b4e31623ea165eb4d85052b6236d"
+    },
+    {
+      "path": "Project Progress/Independent Copy-2026-11-16/source_before.json",
+      "bytes": 36514,
+      "sha256": "aba858d877e470501ec4f3b56f766a737768b4e31623ea165eb4d85052b6236d"
+    },
+    {
+      "path": "Project Progress/Independent Copy-2026-11-16/verification.json",
+      "bytes": 30452,
+      "sha256": "5ecfedf3b3ec5782432af9e884230f47c8fb35d4375f082b03ecb58ee4dc6aca"
+    },
+    {
+      "path": "Project Progress/Manual Zero-2026-11-17/assembly_after.json",
+      "bytes": 41194,
+      "sha256": "d29f06cd0de360a1c28c92bdc57e52dc71a8d6bec1900efe59e2e7828d4da9c7"
+    },
+    {
+      "path": "Project Progress/Manual Zero-2026-11-17/assembly_before.json",
+      "bytes": 39577,
+      "sha256": "b3b989190f4f85edc513f53c0c1ac6e41a6b8c11a5955daf4bb08e287678075b"
+    },
+    {
+      "path": "Project Progress/Manual Zero-2026-11-17/completion.json",
+      "bytes": 1382,
+      "sha256": "020bd0478c238313d855d090be72982233691820978df7e3158009def89c9a53"
+    },
+    {
+      "path": "Project Progress/Manual Zero-2026-11-17/inspection.json",
+      "bytes": 575155,
+      "sha256": "ba3f36897d17475fbecc9a4ea7738e98439742d0a05fc61b15c10e124fea9bbd"
+    },
+    {
+      "path": "Project Progress/Manual Zero-2026-11-17/last_error.json",
+      "bytes": 558,
+      "sha256": "b85b3c4d296e99c6a832d013e7a81edb18acfc84a95e1060106cd15ef7e238e7"
+    },
+    {
+      "path": "Project Progress/Manual Zero-2026-11-17/manual_zero.py",
+      "bytes": 16192,
+      "sha256": "f8eefcdf6f31d8b176c661309dd959b287d14e606a9e4be821713eb76f1d72e9"
+    },
+    {
+      "path": "Project Progress/Manual Zero-2026-11-17/manual_zero_definition.json",
+      "bytes": 1282,
+      "sha256": "d6d9b779af00a044d6b00c8b96d43cb23e31efd85ee9f78b92d2a4617a1d451a"
+    },
+    {
+      "path": "Project Progress/Manual Zero-2026-11-17/manual_zero_top.png",
+      "bytes": 160791,
+      "sha256": "32756b0cbaa2172d8c36d1cacd43c628871e2b4d1c6033b92e9f6a7407d344a8"
+    },
+    {
+      "path": "Project Progress/Manual Zero-2026-11-17/original_files_before.json",
+      "bytes": 6962,
+      "sha256": "756342504e7e682829aa5adf380837178bc1107a03fc5219a4c31c1e12b8988f"
+    },
+    {
+      "path": "Project Progress/Manual Zero-2026-11-17/pre_save_verification.json",
+      "bytes": 886,
+      "sha256": "03bd81890e56cc5d7fb778d5361cb8fab19344dcf815f0e83918f48c2817535f"
+    },
+    {
+      "path": "Project Progress/Manual Zero-2026-11-17/ready_to_save.json",
+      "bytes": 886,
+      "sha256": "03bd81890e56cc5d7fb778d5361cb8fab19344dcf815f0e83918f48c2817535f"
+    },
+    {
+      "path": "Project Progress/Manual Zero-2026-11-17/reference_signature_before_save.json",
+      "bytes": 19096,
+      "sha256": "d261bc6c02171d25b5e03ad29dc248a5d3cc3d7e07a6641be96f5657430377d3"
+    },
+    {
+      "path": "Project Progress/Manual Zero-2026-11-17/reference_signature_reopened.json",
+      "bytes": 19096,
+      "sha256": "d261bc6c02171d25b5e03ad29dc248a5d3cc3d7e07a6641be96f5657430377d3"
+    },
+    {
+      "path": "Project Progress/Manual Zero-2026-11-17/reopened_verification.json",
+      "bytes": 887,
+      "sha256": "28861ec5e0e32139b1a776e18744ef9b086e1a2871dfbb19e780ce883f88e669"
+    },
+    {
+      "path": "Project Progress/Manual Zero-2026-11-17/saved_verification.json",
+      "bytes": 887,
+      "sha256": "28861ec5e0e32139b1a776e18744ef9b086e1a2871dfbb19e780ce883f88e669"
+    },
+    {
+      "path": "Project Progress/Manual Zero-2026-11-17/手动零位与初测说明.txt",
+      "bytes": 3516,
+      "sha256": "a72181521f177d0e5005e1e6153382dc6ed8355b87a91cc12cc739bcb5b4e5e2"
+    },
+    {
+      "path": "Project Progress/Pen Holder Fit-2026-11-17/assembly_before.json",
+      "bytes": 39422,
+      "sha256": "707bde51a4d9131c1f421c42754722471fb824433a168a3ddfa4540ced2246f1"
+    },
+    {
+      "path": "Project Progress/Pen Holder Fit-2026-11-17/assembly_verification.json",
+      "bytes": 5715,
+      "sha256": "f092617bdf3d2d4ad5f1caa3131aa0bb3ef5e03c48cba9f9e9185dcc559392c2"
+    },
+    {
+      "path": "Project Progress/Pen Holder Fit-2026-11-17/candidate.json",
+      "bytes": 9788,
+      "sha256": "c8d0b1165120a9065f2cd0720db53d4633a10825e7acf7801b047ece3b039f14"
+    },
+    {
+      "path": "Project Progress/Pen Holder Fit-2026-11-17/completion.json",
+      "bytes": 1650,
+      "sha256": "2c3e11ecc4ab2d911dd3c2f0e04234eb4d69ab40abfd7306d4cd207e8854b83a"
+    },
+    {
+      "path": "Project Progress/Pen Holder Fit-2026-11-17/constraint_diagnosis.json",
+      "bytes": 209110,
+      "sha256": "bdf95c6bd985c7ce2092010130d22cffa0fadee1f69723dfb5b97f9039a9b6d9"
+    },
+    {
+      "path": "Project Progress/Pen Holder Fit-2026-11-17/inspection.json",
+      "bytes": 20650373,
+      "sha256": "cf3cc7b63e7dc858a82b22ddb82461ae7749fb28b43f2b65aaebff599bfe82cb"
+    },
+    {
+      "path": "Project Progress/Pen Holder Fit-2026-11-17/last_error.json",
+      "bytes": 246,
+      "sha256": "8661e555c132438025d5b75eeea176bcbca20a26ff6934508da8f255ae3cea1f"
+    },
+    {
+      "path": "Project Progress/Pen Holder Fit-2026-11-17/mesh_validation.json",
+      "bytes": 1696,
+      "sha256": "786d029bd46a5f7efe278ddcc0422b4c73df88e05077aa33daa7a40a36f556ad"
+    },
+    {
+      "path": "Project Progress/Pen Holder Fit-2026-11-17/original_files_before.json",
+      "bytes": 3733,
+      "sha256": "0927e4fc6529a2fcce7b43730575a016aed633e4545a52aea6fcb029db7d695e"
+    },
+    {
+      "path": "Project Progress/Pen Holder Fit-2026-11-17/part_verification.json",
+      "bytes": 1611,
+      "sha256": "2268d130566596de581f8b85c7d619d1e2b0d0e1f081cca4a8767aca9bb03f60"
+    },
+    {
+      "path": "Project Progress/Pen Holder Fit-2026-11-17/Pen_Holder_V2_Before.f3d",
+      "bytes": 138221,
+      "sha256": "00113d55be193f432cd8819955beb91e49d079c7fc80a8b5214ce1ccea3a1972"
+    },
+    {
+      "path": "Project Progress/Pen Holder Fit-2026-11-17/Pen_Holder_V2_Fit.f3d",
+      "bytes": 149934,
+      "sha256": "916b148ca7b821d2d57a9ef42a798c6deee2fac91623f49bab97274ad305574e"
+    },
+    {
+      "path": "Project Progress/Pen Holder Fit-2026-11-17/Pen_Holder_V2_Fit.stl",
+      "bytes": 117384,
+      "sha256": "cc041b690fb5a07a9226a32249fbd7a13b65390013ecc70a6765be9b647e1ec0"
+    },
+    {
+      "path": "Project Progress/Pen Holder Fit-2026-11-17/pose_state.json",
+      "bytes": 55,
+      "sha256": "9cd8e03fdb3774164271ebde5c63193de98d1d143a839e6400bc96b378be0d54"
+    },
+    {
+      "path": "Project Progress/Pen Holder Fit-2026-11-17/ready_to_save.json",
+      "bytes": 13730,
+      "sha256": "4e40ec2bfe0d4a5df5b09607fd7ad3a6c265bceef3d72119f52c20a1efcbc448"
+    },
+    {
+      "path": "Project Progress/Pen Holder Fit-2026-11-17/recompute_verification.json",
+      "bytes": 196,
+      "sha256": "904ddf40de629f7532d3115227e36f0e777588adf4523d63f18971e635588d56"
+    },
+    {
+      "path": "Project Progress/Pen Holder Fit-2026-11-17/reopened.json",
+      "bytes": 39619,
+      "sha256": "a53217f14ea6a257a87650e72766b81f1ab4f6f4a3e7b82d03c24d9c4acdcca2"
+    },
+    {
+      "path": "Project Progress/Pen Holder Fit-2026-11-17/revise_holder.py",
+      "bytes": 25559,
+      "sha256": "eeecb54da050f334a4385d51aa8768765fe6509f8de6e3fa73ee864954370194"
+    },
+    {
+      "path": "Project Progress/Pen Holder Fit-2026-11-17/save_state.json",
+      "bytes": 93,
+      "sha256": "640eaaa9fab0438aa7f0b0f4cdfecd7f5a96787d3193729f8f9528ff6d05b643"
+    },
+    {
+      "path": "Project Progress/Pen Holder Fit-2026-11-17/static_verification.json",
+      "bytes": 218,
+      "sha256": "e8fc094c611dd6c7c027383ed8f163e942725effb1bdd1b1d4df62e6a9a37f85"
+    },
+    {
+      "path": "Project Progress/Pen Holder Fit-2026-11-17/validate_mesh.cjs",
+      "bytes": 4734,
+      "sha256": "d4cc2c521b955c34a9494412d2c7d0f5f4559a7f1b0879a0542f7fd4334eb2bb"
+    },
+    {
+      "path": "Project Progress/Plate 5mm-2026-11-16/assembly_verification.json",
+      "bytes": 753,
+      "sha256": "33802ff540f29afa7a476b7bab900defa0532cf4e5899587e4b71a82a8e4fbc5"
+    },
+    {
+      "path": "Project Progress/Plate 5mm-2026-11-16/before.json",
+      "bytes": 41821,
+      "sha256": "103ab49e1d286ead9b3ee9b6483f40477191714980e6f0ca425436bc0fec7d61"
+    },
+    {
+      "path": "Project Progress/Plate 5mm-2026-11-16/plate_verification.json",
+      "bytes": 961,
+      "sha256": "ddfd1c3cd51188db3c18d693115e705a1676c406e2d350056edcec94d3ab33c7"
+    },
+    {
+      "path": "Project Progress/Plate 5mm-2026-11-16/reopened.json",
+      "bytes": 1034,
+      "sha256": "ed7e212f13ede8204ff2f7a0aff8cdd886766140b46bdbe236c9cdb1568c0804"
+    },
+    {
+      "path": "Project Progress/Plate 5mm-2026-11-16/set_depth.py",
+      "bytes": 7094,
+      "sha256": "7abad083d2599c3ac2a4dad8b4792bec05f62a54d9edc7696ee1d1a3a9167658"
+    },
+    {
+      "path": "Project Progress/Plate Half Depth-2026-11-16/assembly_after.json",
+      "bytes": 36328,
+      "sha256": "b86af8bc357d7353062515eb12296c39f9fba4ec36a78cdf7ca7debb78b18fcd"
+    },
+    {
+      "path": "Project Progress/Plate Half Depth-2026-11-16/assembly_before.json",
+      "bytes": 36720,
+      "sha256": "94057176fc630861bc68fe01fbfca5364ecbf9a63df65758c13c5cb76ba35a7f"
+    },
+    {
+      "path": "Project Progress/Plate Half Depth-2026-11-16/assembly_verification.json",
+      "bytes": 5142,
+      "sha256": "e9baa4ebac2bc435b14d8eb24ee82a306d4cac262f11d280d4b1ef798142463b"
+    },
+    {
+      "path": "Project Progress/Plate Half Depth-2026-11-16/edit_plate.py",
+      "bytes": 13987,
+      "sha256": "3bd3b2b7aaf525c3062954b497b2d6e537838f79e80fbe9934d76613b5db1370"
+    },
+    {
+      "path": "Project Progress/Plate Half Depth-2026-11-16/original_versions_before.json",
+      "bytes": 1079,
+      "sha256": "2d9aea9fcbaee36cc87c4e5294b6c40d4046fbc339c868d312957f5ba7b3b46e"
+    },
+    {
+      "path": "Project Progress/Plate Half Depth-2026-11-16/plate_before.json",
+      "bytes": 78508,
+      "sha256": "cbff207d16cce327d299ec5d8d7d6d8ed17d3a4fe65113400220b82e490dbac0"
+    },
+    {
+      "path": "Project Progress/Plate Half Depth-2026-11-16/plate_verification.json",
+      "bytes": 3384,
+      "sha256": "507a97d1e0756d1ad7344b36d73f91f65192375715e2205003fd86a60478ee58"
+    },
+    {
+      "path": "Project Progress/Plate Half Depth-2026-11-16/reopened.json",
+      "bytes": 1034,
+      "sha256": "11c41e8ea1d91f0242796666fa791a6c834f8aa6837d1acbe34214267c5c632e"
+    },
+    {
+      "path": "Project Progress/Progress Log.md",
+      "bytes": 59141,
+      "sha256": "ccff600bf11904edef6ebb2e02a3ccf3a85143985a5e3868996fa5f2658da7d3"
+    },
+    {
+      "path": "Project Progress/Rack Pinion Review-2026-11-16/assembly_before.json",
+      "bytes": 36331,
+      "sha256": "10b257b2172c35cde7f72e1b9809e73c6d3eecdc6d4f10078f7b2e6ad9d639db"
+    },
+    {
+      "path": "Project Progress/Rack Pinion Review-2026-11-16/current_mesh.json",
+      "bytes": 1022249,
+      "sha256": "064b696a99eadcd25340acd60297a684c1e46f2d7b24077bf36baa966f167a41"
+    },
+    {
+      "path": "Project Progress/Rack Pinion Review-2026-11-16/inspect_mesh.py",
+      "bytes": 8851,
+      "sha256": "7596846485b9b86768c6596423fd82fb35288b84c0ca6688d6d5083661d9aac0"
+    },
+    {
+      "path": "Project Progress/Rack Pinion Review-2026-11-16/mesh_sweep.json",
+      "bytes": 18766,
+      "sha256": "47af9ef96c7f00ae344e497eba4983f4b3b2aa7bb58d3f3df4e10747b229f020"
+    },
+    {
+      "path": "Project Progress/Rack Pinion Review-2026-11-16/travel_clearance.json",
+      "bytes": 8812,
+      "sha256": "28b8c0fc6aa4ce547a7b0d149ee78968be63d6d1efa4ef4b2f4b5b0afbbcbe72"
+    },
+    {
+      "path": "Project Progress/Rack Pinion Review-2026-11-16/unchanged.json",
+      "bytes": 588,
+      "sha256": "5e7a7fa9e90aac6708a575c988b447446197b744a9f3976dd94571d167268e58"
+    },
+    {
+      "path": "Project Progress/Rack Spacer-2026-11-16/apply_change.py",
+      "bytes": 11182,
+      "sha256": "f5f631cca5ec841bae621b9e65df12cfedeec477b94bfb348bbd4bd404bb2911"
+    },
+    {
+      "path": "Project Progress/Rack Spacer-2026-11-16/assembly_after_before_save.json",
+      "bytes": 37559,
+      "sha256": "3605f212acafb7144e5d5779bd79866964bed7065526339de275163b8707a194"
+    },
+    {
+      "path": "Project Progress/Rack Spacer-2026-11-16/assembly_before.json",
+      "bytes": 36331,
+      "sha256": "10b257b2172c35cde7f72e1b9809e73c6d3eecdc6d4f10078f7b2e6ad9d639db"
+    },
+    {
+      "path": "Project Progress/Rack Spacer-2026-11-16/existing_components_verification.json",
+      "bytes": 3038,
+      "sha256": "9e8425450b24bfbc5c9293a5901a5a1914201570dfad126cecc6facdc75d0b62"
+    },
+    {
+      "path": "Project Progress/Rack Spacer-2026-11-16/inspect_error.json",
+      "bytes": 489,
+      "sha256": "cb6d82450466cb1d632b53e721322ffeada1c893d359e51bcaf26f53d28e13cc"
+    },
+    {
+      "path": "Project Progress/Rack Spacer-2026-11-16/inspect_setup.py",
+      "bytes": 5745,
+      "sha256": "aa65c7a80ca8aae3040d6ad6337807c20b649d4bd0e8442edb161c75e21b4577"
+    },
+    {
+      "path": "Project Progress/Rack Spacer-2026-11-16/motion_verification.json",
+      "bytes": 7900,
+      "sha256": "53049acbbee18a7793f634183d1a1aa44deffa6613be42a9aac9977138bd530e"
+    },
+    {
+      "path": "Project Progress/Rack Spacer-2026-11-16/original_files_before.json",
+      "bytes": 3733,
+      "sha256": "0927e4fc6529a2fcce7b43730575a016aed633e4545a52aea6fcb029db7d695e"
+    },
+    {
+      "path": "Project Progress/Rack Spacer-2026-11-16/pinion_history.json",
+      "bytes": 11552,
+      "sha256": "9959ad09f628f15052316e2a3c9fc01a771ed4ce517bedc94a483cc0cead4541"
+    },
+    {
+      "path": "Project Progress/Rack Spacer-2026-11-16/pinion_verification.json",
+      "bytes": 795,
+      "sha256": "f4d743f35a3aff6aaba2a47de7d93eb8dfdb0bc868eb6439e6d531ef61ccb971"
+    },
+    {
+      "path": "Project Progress/Rack Spacer-2026-11-16/pose_check.json",
+      "bytes": 1135,
+      "sha256": "3e0bb78b2de26c38e3b84799e90547ac1cd13cd1a15376a9a3a3dfdd1e34da3a"
+    },
+    {
+      "path": "Project Progress/Rack Spacer-2026-11-16/rack_offset.json",
+      "bytes": 89,
+      "sha256": "e416b2c2b2cd23ba8a4fef91d34ac5bc877a30c96539a753a6a59d573db749ef"
+    },
+    {
+      "path": "Project Progress/Rack Spacer-2026-11-16/relations_before.json",
+      "bytes": 90176,
+      "sha256": "c7cb338899fde28d5b7e14c1745b4df74cb4904840fd039688faf9dbf854724b"
+    },
+    {
+      "path": "Project Progress/Rack Spacer-2026-11-16/reopened.json",
+      "bytes": 42292,
+      "sha256": "7d13f312d957e9ca2dfb349828223c3af94115176abb253ed63288e49c3c1393"
+    },
+    {
+      "path": "Project Progress/Rack Spacer-2026-11-16/spacer_created.json",
+      "bytes": 413,
+      "sha256": "2ea1a1a1714f8a6dc97f886f6d9744811b1bda937f03014105b684f5e91a4192"
+    },
+    {
+      "path": "Project Progress/Rack Spacer-2026-11-16/static_verification.json",
+      "bytes": 2193,
+      "sha256": "093caa19ed8bc7872d5889156d24cede2c458e614ea9d65d8d60baefa8ca43c6"
+    },
+    {
+      "path": "Project Progress/Rack Spacer-2026-11-16/verification_error.json",
+      "bytes": 732,
+      "sha256": "fceac02377f57e290fb09687ca6896afed822957483acfff6f4c4935ad3b5ff9"
+    },
+    {
+      "path": "Project Progress/Rack Spacer-2026-11-16/verify_result.py",
+      "bytes": 8701,
+      "sha256": "ce35f91bf542b87f7261ef6fa682ac047b6955cb1c6a4bcc3a0f2d54c5fed205"
+    },
+    {
+      "path": "Project Progress/Rectangular Rail Slots-2026-11-17/assembly_before.json",
+      "bytes": 38591,
+      "sha256": "998fc3b6079bbe6e11909c596ccec0574aef469915080290d2eb5b091904848a"
+    },
+    {
+      "path": "Project Progress/Rectangular Rail Slots-2026-11-17/assembly_verification.json",
+      "bytes": 4977,
+      "sha256": "ef8db4531aa71c82372f2c9db4ff409bf80112f5018ef56093719147e1ff967b"
+    },
+    {
+      "path": "Project Progress/Rectangular Rail Slots-2026-11-17/Bar_V3_Rectangular_Rail_Slots.f3d",
+      "bytes": 207347,
+      "sha256": "5bcfa1cbfcbf737acf2329739d139d14ce7063fdf03c007f2bac207c35dc9259"
+    },
+    {
+      "path": "Project Progress/Rectangular Rail Slots-2026-11-17/Bar_V3_Rectangular_Rail_Slots.stl",
+      "bytes": 104084,
+      "sha256": "50f5149c48aef6f40961026ce5cf348a417f8b91b9688d706cf41b81144b03b1"
+    },
+    {
+      "path": "Project Progress/Rectangular Rail Slots-2026-11-17/completion.json",
+      "bytes": 1305,
+      "sha256": "df644d7b2ff7954d406448b4e5dd4f8ce05c468da32c92d4837dbda06ae46e13"
+    },
+    {
+      "path": "Project Progress/Rectangular Rail Slots-2026-11-17/last_error.json",
+      "bytes": 1051,
+      "sha256": "8375f20b878843b1ba9cbc0af3bac2f12d01e763f070015439353be601e7af16"
+    },
+    {
+      "path": "Project Progress/Rectangular Rail Slots-2026-11-17/mesh_validation.json",
+      "bytes": 3256,
+      "sha256": "4b89d07e9f275bcb9edccb7dd67c1f983d248323b409732c8d48e7760e5b09d3"
+    },
+    {
+      "path": "Project Progress/Rectangular Rail Slots-2026-11-17/motion_verification.json",
+      "bytes": 2751,
+      "sha256": "0198cc5cb11b61b291e79fab3c98118e406bea2fc7d21266af763f2f831be869"
+    },
+    {
+      "path": "Project Progress/Rectangular Rail Slots-2026-11-17/original_files_before.json",
+      "bytes": 3733,
+      "sha256": "0927e4fc6529a2fcce7b43730575a016aed633e4545a52aea6fcb029db7d695e"
+    },
+    {
+      "path": "Project Progress/Rectangular Rail Slots-2026-11-17/part_before.json",
+      "bytes": 229992,
+      "sha256": "0bafb8f9af77bd0e653621060b716354f0174aae66ef24798421947b8c9cecee"
+    },
+    {
+      "path": "Project Progress/Rectangular Rail Slots-2026-11-17/part_verification.json",
+      "bytes": 2246,
+      "sha256": "f2a02d72266cae5da6adb1207220a2660a8284e6c470c344347fe454b9779fce"
+    },
+    {
+      "path": "Project Progress/Rectangular Rail Slots-2026-11-17/recovery.json",
+      "bytes": 1058,
+      "sha256": "6757ca1f3e27629b376ecd78dd589bb9e56a5724d9922e7ae6d33b5eaf2cea73"
+    },
+    {
+      "path": "Project Progress/Rectangular Rail Slots-2026-11-17/reopened.json",
+      "bytes": 43125,
+      "sha256": "291f6921f5fda098ab8651d43dee7af105f55e5f980ac3fa9ee762d2b74c4bfa"
+    },
+    {
+      "path": "Project Progress/Rectangular Rail Slots-2026-11-17/repair_stage.json",
+      "bytes": 83,
+      "sha256": "56ef728dab58e51ef9b5b439df804a30b682d27e247e71581707e7045ae92cbe"
+    },
+    {
+      "path": "Project Progress/Rectangular Rail Slots-2026-11-17/replacement_stage.json",
+      "bytes": 70,
+      "sha256": "e6a3a5c1e6c2eab2c8a509bdccad17e7b1787501a53c8bd3ffb69a2345dcdb84"
+    },
+    {
+      "path": "Project Progress/Rectangular Rail Slots-2026-11-17/revise_bar_v3.py",
+      "bytes": 27930,
+      "sha256": "287558f866b4dad8b4dde168d90c22926d03948448a0dc606cfed18a097c8b37"
+    },
+    {
+      "path": "Project Progress/Rectangular Rail Slots-2026-11-17/slot_constraint_offsets.json",
+      "bytes": 471,
+      "sha256": "4e500fa07d709989ca0c824bf4df59dbe04b725427f11533350c3ece0c300244"
+    },
+    {
+      "path": "Project Progress/Rectangular Rail Slots-2026-11-17/update_stage.json",
+      "bytes": 67,
+      "sha256": "1d58a0a1d25999e86378e9fd833066f8030b830be3a1a8f1a459cd9dc9d0fb81"
+    },
+    {
+      "path": "Project Progress/Rectangular Rail Slots-2026-11-17/validate_mesh.cjs",
+      "bytes": 5081,
+      "sha256": "ba223954f588da6e3402756130a8fa85441ecb9acf0ebf06d9940144f8321843"
+    },
+    {
+      "path": "Project Progress/Workspace Review-2026-11-17/angular_scan.json",
+      "bytes": 33868,
+      "sha256": "b96b44c47082f8fcdec683230109ed9ef81cb4c7a825d0b1e076c49254d00de0"
+    },
+    {
+      "path": "Project Progress/Workspace Review-2026-11-17/assembly_after.json",
+      "bytes": 39619,
+      "sha256": "a53217f14ea6a257a87650e72766b81f1ab4f6f4a3e7b82d03c24d9c4acdcca2"
+    },
+    {
+      "path": "Project Progress/Workspace Review-2026-11-17/assembly_before.json",
+      "bytes": 39619,
+      "sha256": "a53217f14ea6a257a87650e72766b81f1ab4f6f4a3e7b82d03c24d9c4acdcca2"
+    },
+    {
+      "path": "Project Progress/Workspace Review-2026-11-17/axial_scan.json",
+      "bytes": 14567,
+      "sha256": "8e049fcb0d9817efa879e68e3226052d1ce6c079cfbf9d8fc83c58fbb10ba1f5"
+    },
+    {
+      "path": "Project Progress/Workspace Review-2026-11-17/boundaries.json",
+      "bytes": 15843,
+      "sha256": "64f83741da0eeba455f6c0047b149a0ff7c256da01a46b372e91588609b98f1f"
+    },
+    {
+      "path": "Project Progress/Workspace Review-2026-11-17/check_workspace.py",
+      "bytes": 17893,
+      "sha256": "01622e19788185154f362f94ffefa5bef1942276905b872a57065cd8ba877c33"
+    },
+    {
+      "path": "Project Progress/Workspace Review-2026-11-17/completion.json",
+      "bytes": 1393,
+      "sha256": "e836440fd32c31529cf7d2b3deaf7e96ca6dfe3bd979f42b3b4bf43af5d9ca60"
+    },
+    {
+      "path": "Project Progress/Workspace Review-2026-11-17/configuration_samples.csv",
+      "bytes": 101458,
+      "sha256": "fb2380a9a8ec0bf065e9655f473ee49999b0361225c7d351f5c35de3b00b7029"
+    },
+    {
+      "path": "Project Progress/Workspace Review-2026-11-17/configuration_space_v7.pdf",
+      "bytes": 99254,
+      "sha256": "b4d05cf2dfcd3c16c040384993578cb4e682c8445961f229e7002e1f3b8bbe58"
+    },
+    {
+      "path": "Project Progress/Workspace Review-2026-11-17/configuration_space_v7.png",
+      "bytes": 269595,
+      "sha256": "dada8cb0eb0359058b88379ad4bb27ccb8b07bd33e994ba51c8c74a26298e1cf"
+    },
+    {
+      "path": "Project Progress/Workspace Review-2026-11-17/configuration_space_v7.svg",
+      "bytes": 382651,
+      "sha256": "ca047781c2994083f10f674c0ca054fac192e50a4690deab9336f9a57743c10b"
+    },
+    {
+      "path": "Project Progress/Workspace Review-2026-11-17/conservative_domain.json",
+      "bytes": 78235,
+      "sha256": "b9371b9cf136bae0bd56a88b9e910c1d5afda09e4ccf188d81dbe90e7873a1a6"
+    },
+    {
+      "path": "Project Progress/Workspace Review-2026-11-17/grid_00.json",
+      "bytes": 39337,
+      "sha256": "7fe9333846a5e9dd5b9c02d4906ba55044cab74f2f3bef59a15740c11e5b79ea"
+    },
+    {
+      "path": "Project Progress/Workspace Review-2026-11-17/grid_01.json",
+      "bytes": 82003,
+      "sha256": "3265986ef80bfed9c4075733777feaae802a072fc9b19d219947e4b53c57eb87"
+    },
+    {
+      "path": "Project Progress/Workspace Review-2026-11-17/grid_02.json",
+      "bytes": 54237,
+      "sha256": "38c9bb11b602ff1509b5930142c7b1851e48b1f5fef047ac6a49c8f97b27a932"
+    },
+    {
+      "path": "Project Progress/Workspace Review-2026-11-17/grid_03.json",
+      "bytes": 39837,
+      "sha256": "e5419d5cd1af4095f00a0cde029729666b95e0ed8ce997c9508e9193a6800f33"
+    },
+    {
+      "path": "Project Progress/Workspace Review-2026-11-17/grid_04.json",
+      "bytes": 37476,
+      "sha256": "4c143f0cdbb182e8e30eb03108e9c2ec759fd4d8c9fcf92e9301b49f73ad86b3"
+    },
+    {
+      "path": "Project Progress/Workspace Review-2026-11-17/grid_05.json",
+      "bytes": 58894,
+      "sha256": "47fec8cf2bb340bb1cebb9565f5f97eb8df528784a5b949100c0220395d28161"
+    },
+    {
+      "path": "Project Progress/Workspace Review-2026-11-17/grid_06.json",
+      "bytes": 37624,
+      "sha256": "68f39442a51d6327350e9273bc2d0656f0f1320850b4e8bb0dc0b8cad34626b1"
+    },
+    {
+      "path": "Project Progress/Workspace Review-2026-11-17/grid_07.json",
+      "bytes": 12082,
+      "sha256": "03dbcea01c5b53b8d874284f03e86ac73c6db2010f1c6f251ba4458a0f5b4afa"
+    },
+    {
+      "path": "Project Progress/Workspace Review-2026-11-17/grid_analysis.json",
+      "bytes": 3912,
+      "sha256": "afcf9d9621830766382d5eb6fb8c4c54e1c5b9538b1b2d18e71b7b2862dc6c68"
+    },
+    {
+      "path": "Project Progress/Workspace Review-2026-11-17/motion-limits-demo.html",
+      "bytes": 100265,
+      "sha256": "1d51d5670a58674ce4152d9f57613d97f3bb5b7d8d973bb1702f0b428e50ca16"
+    },
+    {
+      "path": "Project Progress/Workspace Review-2026-11-17/plot_verification.json",
+      "bytes": 3581,
+      "sha256": "f97a3d8bec5015c4ddeb72e4659375dfdeea34f275259c052c789821ed122a7c"
+    },
+    {
+      "path": "Project Progress/Workspace Review-2026-11-17/plot_workspace.py",
+      "bytes": 12157,
+      "sha256": "46445be2d444ccfa356569b8f3c23a2097aaa64af2e8a1a39028a3412cc66bb2"
+    },
+    {
+      "path": "Project Progress/Workspace Review-2026-11-17/progress.json",
+      "bytes": 76,
+      "sha256": "0d8a482766fd9143adcdc725dd197137101b8576a4d852d22e8a5882571a51d8"
+    },
+    {
+      "path": "Project Progress/Workspace Review-2026-11-17/recommended_domain.json",
+      "bytes": 249,
+      "sha256": "925aebf78cf2915ee3b496f2e0a7953c50e111bb1afb509017afe47b790c048a"
+    },
+    {
+      "path": "Project Progress/Workspace Review-2026-11-17/setup.json",
+      "bytes": 7069,
+      "sha256": "f4fce6e424403c8d27aa8bb0dad72e33c05f36b261f4d8afc9d5fcbdfef3fd31"
+    },
+    {
+      "path": "CAD_Models/redone/Medical-Robot-V3-Redone/2026-11-17/archive_manifest.json",
+      "bytes": 6659,
+      "sha256": "34dceb7fb3fdb39e1dc5a090044978271bbadf9b9ab3f595b4e63cdc1531be10"
+    },
+    {
+      "path": "CAD_Models/redone/Medical-Robot-V3-Redone/2026-11-17/Assembled_Robot_V3_Redone_v8.f3z",
+      "bytes": 6722044,
+      "sha256": "ccf66c7275e07f2edbac861ebe3012f4ab19aaded791cbf8d03f4886cec8a3c0"
+    },
+    {
+      "path": "CAD_Models/redone/Medical-Robot-V3-Redone/2026-11-17/Assembled_Robot_V3_Redone_v8.step",
+      "bytes": 6991104,
+      "sha256": "2ec42e905cfd68a7ff256564c81ed24dd61efcc7fcc190b5ea7b7cfad0135f55"
+    },
+    {
+      "path": "CAD_Models/redone/MotionClearanceRevision-2026-11-11/Assembled_Robot_Redone_Motion_Clearance.step",
+      "bytes": 8772049,
+      "sha256": "c69819ed3c1ee732174d651c0ff79ff6a04c6d4b1554407855be47a6579a7a3a"
+    },
+    {
+      "path": "CAD_Models/redone/MotionClearanceRevision-2026-11-11/assembly_revision_validation.json",
+      "bytes": 1349,
+      "sha256": "ce27cee9eebb3704cfa60844bdd6d43f27afd41d91d70ddf68d70f13b5ef017c"
+    },
+    {
+      "path": "CAD_Models/redone/MotionClearanceRevision-2026-11-11/bar_stl_contact_validation.json",
+      "bytes": 477,
+      "sha256": "a625b4cac8d13050223078d59fbba4516d9f85b465942b53b9bb0b749ac9987c"
+    },
+    {
+      "path": "CAD_Models/redone/MotionClearanceRevision-2026-11-11/fused_bar_print_stl_validation.json",
+      "bytes": 2456,
+      "sha256": "26413b321128bbb85c7ef2a4cb40d3ca68bab1616ea1d01364086ae6865ad77b"
+    },
+    {
+      "path": "CAD_Models/redone/MotionClearanceRevision-2026-11-11/independent_stl_dimensional_validation.json",
+      "bytes": 2646,
+      "sha256": "5c59cc5822bbb86675d3f02d9dec10aa64c2d6919fcba032acc7e9a52a3809a1"
+    },
+    {
+      "path": "CAD_Models/redone/MotionClearanceRevision-2026-11-11/independent_stl_validation.json",
+      "bytes": 3109,
+      "sha256": "d4683bb75156f0d51e13f0e2de7c7ebb65dd0ca3337e4b6a4200af4e4cf94ce8"
+    },
+    {
+      "path": "CAD_Models/redone/MotionClearanceRevision-2026-11-11/inspect_assembly.py",
+      "bytes": 5086,
+      "sha256": "cc92a4229258c360dc8234b11e2848592c0c496b677867becff82c11650355ba"
+    },
+    {
+      "path": "CAD_Models/redone/MotionClearanceRevision-2026-11-11/live_assembly_inspection.json",
+      "bytes": 2460790,
+      "sha256": "6599fce74954a582d44e26c0373d9e23011e5e0a16149fcfd07883d18540855e"
+    },
+    {
+      "path": "CAD_Models/redone/MotionClearanceRevision-2026-11-11/Redone_Bar_Matched_Rectangular_Rail_Openings.f3d",
+      "bytes": 394662,
+      "sha256": "2152fde469a2cc090e530f404e50f09c71d5b86c43fe817d18525e80a5f442ec"
+    },
+    {
+      "path": "CAD_Models/redone/MotionClearanceRevision-2026-11-11/Redone_Bar_Matched_Rectangular_Rail_Openings.stl",
+      "bytes": 215484,
+      "sha256": "6532bce6ee0588df34130008c894f0ea04139da3cfc13b029228fce491e5a4c4"
+    },
+    {
+      "path": "CAD_Models/redone/MotionClearanceRevision-2026-11-11/Redone_Bar_Rectangular_Openings_Preview.png",
+      "bytes": 175467,
+      "sha256": "47a3dbfec79c0147a96b863419c87bd45d69ecd0f211765bfd946b464bc55ed2"
+    },
+    {
+      "path": "CAD_Models/redone/MotionClearanceRevision-2026-11-11/Redone_Bar_Rectangular_Rail_Openings_Print.stl",
+      "bytes": 191484,
+      "sha256": "f3a39df1c7c651809af3a5e0875eeafcc98aee6c484a92d03ef8a872c050dab3"
+    },
+    {
+      "path": "CAD_Models/redone/MotionClearanceRevision-2026-11-11/resume_bar_revision.py",
+      "bytes": 1012,
+      "sha256": "2d36ae279aadca10a595b28a5eb865a6be54729c3c1abd50e38f3a266a8962fe"
+    },
+    {
+      "path": "CAD_Models/redone/MotionClearanceRevision-2026-11-11/revise_sources.py",
+      "bytes": 10976,
+      "sha256": "08ebd4109cde8d27587fb97631cc029ad4b172f98d253b4f29845a631a332768"
+    },
+    {
+      "path": "CAD_Models/redone/MotionClearanceRevision-2026-11-11/save_source_versions.py",
+      "bytes": 1587,
+      "sha256": "43853e8d02be656ffb774a808381682bf832f5a07f4243e673936af5442c8755"
+    },
+    {
+      "path": "CAD_Models/redone/MotionClearanceRevision-2026-11-11/saved_source_versions.json",
+      "bytes": 416,
+      "sha256": "9f7a02959f2f1355a44775d01421d6c2a99d3b48867ae6f7a6765415923a2562"
+    },
+    {
+      "path": "CAD_Models/redone/MotionClearanceRevision-2026-11-11/source_revision_report.json",
+      "bytes": 2887,
+      "sha256": "90e6c4abcc412a896e6c214b4207499c6c372d0e927070f5a28d494de08576ee"
+    },
+    {
+      "path": "CAD_Models/redone/MotionClearanceRevision-2026-11-11/Top_Plate_Redone_10mm_Depth_Slider_Reliefs.f3d",
+      "bytes": 368265,
+      "sha256": "4e4437259403a8bc19cd60d03af6048c9295bef230ebfc9d2b555fb3d75f16e6"
+    },
+    {
+      "path": "CAD_Models/redone/MotionClearanceRevision-2026-11-11/Top_Plate_Redone_10mm_Depth_Slider_Reliefs.stl",
+      "bytes": 112884,
+      "sha256": "e97e7b929e2cd73d526ea09f8225a4f8055624716ed01c8cc2eaa9f4918fbe7e"
+    },
+    {
+      "path": "CAD_Models/redone/MotionClearanceRevision-2026-11-11/verify_assembly_and_export.py",
+      "bytes": 6044,
+      "sha256": "a8703999503d7711cffd5ead4de1c21c1be523b4ce3d6ca02ef66bc191328083"
+    }
+  ]
+}

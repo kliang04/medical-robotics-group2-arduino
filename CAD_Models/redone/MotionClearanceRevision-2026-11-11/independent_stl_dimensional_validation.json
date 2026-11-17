@@ -1,0 +1,128 @@
+{
+  "bar_channels": [
+    {
+      "Name": "Left",
+      "ChannelWidth_mm": 8.5,
+      "ChannelHeight_mm": 8.5,
+      "ThroughY_mm": [
+        0,
+        30
+      ],
+      "Faces": [
+        {
+          "Axis": "X",
+          "Level_mm": 3.25,
+          "Area_mm2": 255.0,
+          "Triangles": 2,
+          "ExpectedArea_mm2": 255.0
+        },
+        {
+          "Axis": "X",
+          "Level_mm": 11.75,
+          "Area_mm2": 255.0,
+          "Triangles": 2,
+          "ExpectedArea_mm2": 255.0
+        },
+        {
+          "Axis": "Z",
+          "Level_mm": 1.75,
+          "Area_mm2": 255.0,
+          "Triangles": 2,
+          "ExpectedArea_mm2": 255.0
+        },
+        {
+          "Axis": "Z",
+          "Level_mm": 10.25,
+          "Area_mm2": 255.0,
+          "Triangles": 2,
+          "ExpectedArea_mm2": 255.0
+        }
+      ]
+    },
+    {
+      "Name": "Right",
+      "ChannelWidth_mm": 8.5,
+      "ChannelHeight_mm": 8.5,
+      "ThroughY_mm": [
+        5,
+        25
+      ],
+      "Faces": [
+        {
+          "Axis": "X",
+          "Level_mm": 185.25,
+          "Area_mm2": 170.0,
+          "Triangles": 2,
+          "ExpectedArea_mm2": 170.0
+        },
+        {
+          "Axis": "X",
+          "Level_mm": 193.75,
+          "Area_mm2": 170.0,
+          "Triangles": 2,
+          "ExpectedArea_mm2": 170.0
+        },
+        {
+          "Axis": "Z",
+          "Level_mm": 1.75,
+          "Area_mm2": 170.0,
+          "Triangles": 2,
+          "ExpectedArea_mm2": 170.0
+        },
+        {
+          "Axis": "Z",
+          "Level_mm": 10.25,
+          "Area_mm2": 170.0,
+          "Triangles": 2,
+          "ExpectedArea_mm2": 170.0
+        }
+      ]
+    }
+  ],
+  "top_sockets": [
+    {
+      "Quadrant": [
+        -1,
+        -1
+      ],
+      "LipArea_mm2": 475.0,
+      "RoofArea_mm2": 1800.0,
+      "Depth_mm": 10.0,
+      "LipPlane_mm": -9.5,
+      "RoofPlane_mm": 0.5
+    },
+    {
+      "Quadrant": [
+        -1,
+        1
+      ],
+      "LipArea_mm2": 431.25,
+      "RoofArea_mm2": 858.8499365265598,
+      "Depth_mm": 10.0,
+      "LipPlane_mm": -9.5,
+      "RoofPlane_mm": 0.5
+    },
+    {
+      "Quadrant": [
+        1,
+        -1
+      ],
+      "LipArea_mm2": 475.0,
+      "RoofArea_mm2": 1800.0,
+      "Depth_mm": 10.0,
+      "LipPlane_mm": -9.5,
+      "RoofPlane_mm": 0.5
+    },
+    {
+      "Quadrant": [
+        1,
+        1
+      ],
+      "LipArea_mm2": 431.25,
+      "RoofArea_mm2": 1563.75,
+      "Depth_mm": 10.0,
+      "LipPlane_mm": -9.5,
+      "RoofPlane_mm": 0.5
+    }
+  ]
+}

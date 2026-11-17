@@ -1,0 +1,88 @@
+{
+  "verified": true,
+  "assembly": {
+    "name": "Assembled Robot V3 Redone",
+    "id": "urn:adsk.wipprod:dm.lineage:8x7h0e3pSD-xEBMJdair7g",
+    "version": 7,
+    "latest_version": 7,
+    "folder": "Medical Robot V3 Redone",
+    "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+    "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOjh4N2gwZTNwU0QteEVCTUpkYWlyN2c"
+  },
+  "count": 1971,
+  "theta_deg": {
+    "min": -180,
+    "max": 180,
+    "step": 5,
+    "count": 73
+  },
+  "s_mm": {
+    "min": -70,
+    "max": 60,
+    "step": 5,
+    "count": 27
+  },
+  "statuses": {
+    "carriage collision": 365,
+    "clear sampled pose": 1080,
+    "external collision": 218,
+    "internal rotation collision": 308
+  },
+  "independent_crosschecks": [
+    "unique complete 73 x 27 grid",
+    "axial and angular scan coverage",
+    "status precedence and contact consistency",
+    "engagement-only labels",
+    "boundary bracket width"
+  ],
+  "conservative_engagement_s_mm": [
+    -62.43177479469794,
+    49.23622520530207
+  ],
+  "recommended_region": {
+    "domain": {
+      "s_min_mm": -38.0,
+      "s_max_mm": 44.0,
+      "theta_min_deg": -55.0,
+      "theta_max_deg": 55.0,
+      "verified": true,
+      "note": "Initial geometry-based candidate only; establish physical homing and verify stopping margin before controller use.",
+      "s_mm": [
+        -38.0,
+        44.0
+      ],
+      "theta_deg": [
+        -55.0,
+        55.0
+      ],
+      "label": "几何包络检查域＊"
+    },
+    "sampled_points": 368,
+    "statuses": {
+      "clear sampled pose": 368
+    }
+  },
+  "scope": "Discrete samples only. Not a continuous or complete mechanism safety certification.",
+  "notes": [
+    "Grid status uses first applicable category; simultaneous causes can be hidden by precedence.",
+    "External checks are skipped when a carriage or internal-rotation collision is already present.",
+    "Height is saved model tip Z=0. Manual lifting is not included in this grid.",
+    "Negative and positive 180 degrees are equivalent orientations, shown at both ends."
+  ],
+  "sha256": {
+    "setup.json": "f4fce6e424403c8d27aa8bb0dad72e33c05f36b261f4d8afc9d5fcbdfef3fd31",
+    "axial_scan.json": "8e049fcb0d9817efa879e68e3226052d1ce6c079cfbf9d8fc83c58fbb10ba1f5",
+    "angular_scan.json": "b96b44c47082f8fcdec683230109ed9ef81cb4c7a825d0b1e076c49254d00de0",
+    "boundaries.json": "64f83741da0eeba455f6c0047b149a0ff7c256da01a46b372e91588609b98f1f",
+    "grid_00.json": "7fe9333846a5e9dd5b9c02d4906ba55044cab74f2f3bef59a15740c11e5b79ea",
+    "grid_01.json": "3265986ef80bfed9c4075733777feaae802a072fc9b19d219947e4b53c57eb87",
+    "grid_02.json": "38c9bb11b602ff1509b5930142c7b1851e48b1f5fef047ac6a49c8f97b27a932",
+    "grid_03.json": "e5419d5cd1af4095f00a0cde029729666b95e0ed8ce997c9508e9193a6800f33",
+    "grid_04.json": "4c143f0cdbb182e8e30eb03108e9c2ec759fd4d8c9fcf92e9301b49f73ad86b3",
+    "grid_05.json": "47fec8cf2bb340bb1cebb9565f5f97eb8df528784a5b949100c0220395d28161",
+    "grid_06.json": "68f39442a51d6327350e9273bc2d0656f0f1320850b4e8bb0dc0b8cad34626b1",
+    "grid_07.json": "03dbcea01c5b53b8d874284f03e86ac73c6db2010f1c6f251ba4458a0f5b4afa",
+    "conservative_domain.json": "b9371b9cf136bae0bd56a88b9e910c1d5afda09e4ccf188d81dbe90e7873a1a6",
+    "recommended_domain.json": "925aebf78cf2915ee3b496f2e0a7953c50e111bb1afb509017afe47b790c048a"
+  }
+}

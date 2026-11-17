@@ -1,0 +1,270 @@
+{
+  "file": {
+    "name": "Assembled Robot V3 Redone",
+    "id": "urn:adsk.wipprod:dm.lineage:8x7h0e3pSD-xEBMJdair7g",
+    "version": 7,
+    "latest_version": 7,
+    "folder": "Medical Robot V3 Redone",
+    "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+    "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOjh4N2gwZTNwU0QteEVCTUpkYWlyN2c"
+  },
+  "holder_file": {
+    "name": "Pen Holder V2",
+    "id": "urn:adsk.wipprod:dm.lineage:-eiZFav-SdCCMwx2cDefHg",
+    "version": 2,
+    "latest_version": 2,
+    "folder": "Medical Robot V3 Redone",
+    "folder_id": "urn:adsk.wipprod:fs.folder:co.na5XXoODR_KKhngt_9Q0yw",
+    "url": "https://mykcl3376.autodesk360.com/g/projects/202609301148369201/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28ubmE1WFhvT0RSX0tLaG5ndF85UTB5dw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOi1laVpGYXYtU2RDQ013eDJjRGVmSGc"
+  },
+  "issues": [],
+  "constraints": [
+    {
+      "name": "\u7ea6\u675f 1",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 2",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 3",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 4",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 5",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 6",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 7",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 8",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 9",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 10",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 11",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 12",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 13",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 14",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 15",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 16",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 17",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 28",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 29",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 30",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 31",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 34",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 35",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 36",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 37",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 25",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 26",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 27",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 32",
+      "health": 0,
+      "suppressed": false
+    },
+    {
+      "name": "\u7ea6\u675f 33",
+      "health": 0,
+      "suppressed": false
+    }
+  ],
+  "parameters": {
+    "\u7ea6\u675f 32": [
+      {
+        "name": "d42",
+        "expression": "0 mm"
+      }
+    ],
+    "\u7ea6\u675f 33": [
+      {
+        "name": "d43",
+        "expression": "0 deg"
+      }
+    ]
+  },
+  "shifts_mm": {
+    "Motor Case V2:1": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Empty Stand:1": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Top Plate V3:1": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Empty Stand:2": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "EMG30:1": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Pinion:1": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Guide Rail:1": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Guide Rail:2": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Rack:1": [
+      5.7648888704255004e-15,
+      0.0,
+      0.0
+    ],
+    "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder:1": [
+      1.8388068845354155e-15,
+      4.440892098500626e-15,
+      0.0
+    ],
+    "Bar V3:1": [
+      -1.6306400674181987e-15,
+      4.440892098500626e-15,
+      0.0
+    ],
+    "Pen Holder V2:1": [
+      -0.026017505252793963,
+      0.10000000000669029,
+      0.0
+    ],
+    "Pen:1": [
+      -0.026017505252792436,
+      0.10000000000669473,
+      0.0
+    ],
+    "Rack Bar Spacer 4mm:1": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "holder_collisions": [],
+  "axis_offset_mm": 7.603156646222549e-15,
+  "D_flat_gap_mm": 0.09999999999999121,
+  "holder_bottom_z_mm": 105.99999999999996,
+  "pen_height_unchanged": true,
+  "arm_centres_mm": 50.0,
+  "originals_unchanged": true,
+  "all_references_in_copy_folder": true,
+  "bar_support_contact_preserved": true,
+  "continuous_motion_validated": false,
+  "verified": true
+}

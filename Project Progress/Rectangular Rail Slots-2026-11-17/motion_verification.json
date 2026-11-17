@@ -1,0 +1,145 @@
+{
+  "method": "Temporary bar BRep translation +/-65 mm in 5 mm steps. Compare all fixed parts with the original bar; static interfaces to the moving group checked separately. Discrete samples only; not physical or continuous validation.",
+  "samples": [
+    {
+      "travel_mm": -65,
+      "contacts": [
+        {
+          "other": "Top Plate V3:1",
+          "before_mm3": 41.19036540574775,
+          "after_mm3": 38.21063684448081
+        }
+      ]
+    },
+    {
+      "travel_mm": -60,
+      "contacts": []
+    },
+    {
+      "travel_mm": -55,
+      "contacts": []
+    },
+    {
+      "travel_mm": -50,
+      "contacts": []
+    },
+    {
+      "travel_mm": -45,
+      "contacts": []
+    },
+    {
+      "travel_mm": -40,
+      "contacts": []
+    },
+    {
+      "travel_mm": -35,
+      "contacts": []
+    },
+    {
+      "travel_mm": -30,
+      "contacts": []
+    },
+    {
+      "travel_mm": -25,
+      "contacts": []
+    },
+    {
+      "travel_mm": -20,
+      "contacts": []
+    },
+    {
+      "travel_mm": -15,
+      "contacts": []
+    },
+    {
+      "travel_mm": -10,
+      "contacts": []
+    },
+    {
+      "travel_mm": -5,
+      "contacts": []
+    },
+    {
+      "travel_mm": 0,
+      "contacts": []
+    },
+    {
+      "travel_mm": 5,
+      "contacts": []
+    },
+    {
+      "travel_mm": 10,
+      "contacts": []
+    },
+    {
+      "travel_mm": 15,
+      "contacts": []
+    },
+    {
+      "travel_mm": 20,
+      "contacts": []
+    },
+    {
+      "travel_mm": 25,
+      "contacts": []
+    },
+    {
+      "travel_mm": 30,
+      "contacts": []
+    },
+    {
+      "travel_mm": 35,
+      "contacts": []
+    },
+    {
+      "travel_mm": 40,
+      "contacts": []
+    },
+    {
+      "travel_mm": 45,
+      "contacts": []
+    },
+    {
+      "travel_mm": 50,
+      "contacts": [
+        {
+          "other": "Top Plate V3:1",
+          "before_mm3": 17.559634594252547,
+          "after_mm3": 16.289363155519446
+        }
+      ]
+    },
+    {
+      "travel_mm": 55,
+      "contacts": [
+        {
+          "other": "Top Plate V3:1",
+          "before_mm3": 150.7947866321579,
+          "after_mm3": 140.26349998963377
+        }
+      ]
+    },
+    {
+      "travel_mm": 60,
+      "contacts": [
+        {
+          "other": "Top Plate V3:1",
+          "before_mm3": 296.99575306633255,
+          "after_mm3": 275.9068697803909
+        }
+      ]
+    },
+    {
+      "travel_mm": 65,
+      "contacts": [
+        {
+          "other": "Top Plate V3:1",
+          "before_mm3": 382.2486184720804,
+          "after_mm3": 354.992506624872
+        }
+      ]
+    }
+  ],
+  "new_or_increased_collisions": [],
+  "verified": true
+}

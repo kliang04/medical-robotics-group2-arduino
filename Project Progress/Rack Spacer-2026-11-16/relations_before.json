@@ -1,0 +1,2287 @@
+[
+  {
+    "name": "\u7ea6\u675f 1",
+    "health": 0,
+    "suppressed": false,
+    "index": 5,
+    "relationships": [
+      {
+        "type": "adsk::fusion::GeometricRelationship",
+        "entityOne": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/7WYvY7kRBDHQ1LySyxdBrLUXdUfdnI6gVhEQojIVh5/SEjo7oQgAYlHQSIgIkQ8ARHiXUh4AWzPznqqyv2/8elWsztjd//qX93V7SrbrqLKV5yqqZ9CP6Wm9kSuDk0c6i6Mvu6ase1TnqbsmsrN7MK75Yia+chXYWlJ1V///fvBp8+++PWX5/nvLz9//mwmaNEdXN+OfhzrkBzPX7P46eS6OtA08Ym89zmdR0B9iKfAXT00aaiDa7q6OdFQn/IwdMwd0fjg65+7b7/+6cOXP/752x+/v/j5o48vvpJLOXehr53rcj2rNfWpjVMd09iS68Yu9Wkde6i4yinEav4Ny5TWeS2zY7f8bqc+rL/rTNcGDqu3+TA9GKSzweU0X/rjlcHVaVT9F4eXU9b6JPV5Hf9yKPv5qn879UGePnoP0jpo7yxHz6XRJzn6rPWT1M9K/9LPsp/UCoiGuDGsGbZM0EywTNRMtEzSTLJM1ky2TKOZxjKtZtpKrd9loo1c3/aiQeeLdNPYGuLGeM14y7BmTIxJx5hsjEnHj2z8SMePbPyCjk3QsaF18QQT7dyj3l9bwxXDmjFzj3rvRLt3op57tHOPeu7Rzj3qvRPt3ok6PtHGJ+n4bA1XjNeM2RtJxzDZGCYdw2RjmPT+SWL/uOr0+odXwzjcT10/3n839t+8Ge+H7vuu+uSuqu7WINTzdd1Un83H89H5j7au5eCh7aszwmsbic5HfPEpOBbdjwYLh1zyjksgtc8FM7QdlxIqubRSgotmaAG4jMglkBJcMlwELhNyCaT2uXxLYPNNLq2U4IIZWn7XtQRS+1xzyyydoEsurZTgWjO05haX7Y5LILXPeXdomn4vtEhMgFu/t3kDut3LQVBNkmTC4lEeUrz2i9QkuZOzCPll6BepSdJu9rNxyS+8cqCaJG328igTepgKoZokbQrzKB16mA+hmiSzJRPyC5MiVJNkY0mUGBWv/SI1Sdr04lGqUrz2i9QKJOkMc36SXp5Lw8MH5RHC47hBXd4FeTMDerSk1Y7W/+VsZ1zKXt9jHVGXljZDEcp3BPMdVCuQT7FOh9Slpc2cx9YJ5uVD6tLSZlZCeZpgnoZqBRJG8jzu4+t0RF1a2oy/H0kqrBOsJ4fUpaWtCITqC8H6AtUKJIykXz/H1+mIurS0lWovksXrnGAdPKQuLW0lI1QXFa/HgdQK5JPkvSPq0tJW2L1IFvcPwfp9SF0+Vztr2YJ1Urx+SkdqBfIp8t4hdWl5a6Uv5D1lr8d1RF1a2srP6D6C4X0EVCuQb4kkv9M6HVGXlrdV+uL1xPA+4pC6tLSVn9F9BOO3XkhNkraiMnreY1ifoZokbQVlVI8Z1mOoJklbmRg97zGsc1BNkrYSMapritd+kZokbYZn9LzHsF5ANfnizGZ0RvVB8fo1HFIrkO/j/RRU23+brize5pZ2vN78cqr8Cv9/SGMPt9weAAA=",
+          "occurrence": "Motor Case V2:1",
+          "component": "Motor Case V2",
+          "bbox": {
+            "min": [
+              -97.30000000000001,
+              -97.30000000000001,
+              74.0
+            ],
+            "max": [
+              -52.7,
+              97.30000000000001,
+              74.0
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin": [
+            -7.5,
+            0.0,
+            7.4
+          ]
+        },
+        "entityTwo": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/61UPY/UMBAt+RHXWLraYmbsjJ0K6RCHuIKSdhXnQ0KgAyH4HfQUSDS0FHS0VPyZa/gDOE68u5P15oJgd7Xxm3l+742jBBQpVIYVI/uqH4IOQxW0NW2r6wCkre9qYjIRNAoid+TDuCIfV6jsWGH18/fdg8cXz758vnS/nj+9vIgMGnU7aOse+15bBhP/CHSIUtrSMJhAiOh4ThA/0PhO14112oYKdaiaXg+egStDoa27yavBTz9ev7p59P0h33y9+/Yxe7WDrToeQOPQcVRwTjeWvLauGTqoKTBQym6VUYTkVLxi3KrSJON0JjHSmAk6EJA5XhPdTAWc+xniBKt5NyWzdGazAowKouDEFiYJTRouLlkGyjDFPq7kATI0AqKXsBaQWMI5mpugZQmdILP0TcHn0WE5ei7MCl7q+yN9mjbgUgGPFNLxWHk8GWLu5/NkebzL/blvl30j+2bZZ9nnoz6o8ObDbdd3u6Fp+927vn35tt91zftGXV0rdZ0G1nEmo57EdVxNPzq0xkWqoXoxUehQ27NATePi/B3xmiJNtVnRHGqCZSZpkDx7wqPMK1hKNm2WKvOqxdRFSxDsc5anUoK3b/NfWXLBckXqnhvAK5aSfe5euv9p6dYs4cTSr1ueRitY+k2We1ZdtFyJVrCsN1nuWVg+2ZVsBU+ETaYHGuK6ayFeyRa32aIY5rxrKd+/39Tya2gtXcHTbHpc7nn1nc/2BzsdAL1OCQAA",
+          "occurrence": "Top Plate V3:1",
+          "component": "Top Plate V3",
+          "bbox": {
+            "min": [
+              -97.5,
+              -97.5,
+              74.0
+            ],
+            "max": [
+              50.0,
+              100.0,
+              74.0
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "origin": [
+            0.0,
+            0.0,
+            7.4
+          ]
+        },
+        "isMate": true,
+        "isFlipped": false,
+        "parameter": {
+          "name": "d3",
+          "expression": "0.00 mm",
+          "value": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "name": "\u7ea6\u675f 2",
+    "health": 0,
+    "suppressed": false,
+    "index": 6,
+    "relationships": [
+      {
+        "type": "adsk::fusion::GeometricRelationship",
+        "entityOne": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/5WSv6oUMRTGS1v72xy4nRI4OTn5M81FFFdsLMVuySQZEMQroo2CjyJYWFmKT2AlvouNL2Cys7M72RnCCMPMSb4v5/clGQQCCcrAEAYOg3FCEqFgp6PwnKTwLnXB2GGw6ACzt/ixVORyJYHLjIGff//ceXT19Mvna/vr2ZPrq+yg0jdi6JJMSbBBlV+5ed+jF0zDoHqSUlozJqDAumflRXQmCkbnhespit7G6JXyROnI+r179eLj3Qcffnz9/u3m0737E8ugsdZzEIjeitzNib7Tg9AmdYQ+eRPMITuDAsnSQvmWxTmBOexOIeXvbKjgqNtxQuGoT0M56arW1aVuat1c6rrW9aXOtc4znWfAKb+a5T8PJddDPXWnejXN7BIO93zW53GnBXqGQ+hv37+OKe4HH9L+bQov36R99O88PNwB7KD8SEJCB49zmYvxobNSiuPc89GiznOVi0pRkOs+VS0ovhZStZDLVpXvJPN/IXkF2WhV+XDh01uQegXZaLXu04sLaCGphVy22nrnK0hTuS+QJ9G2D9YskG7LLm1rlydk10Yuo60gu9YusSJV6bdGa+3StQ52eWAbo/0D7JbwpYgGAAA=",
+          "occurrence": "Motor Case V2:1",
+          "component": "Motor Case V2",
+          "bbox": {
+            "min": [
+              -97.30000000000001,
+              97.30000000000001,
+              0.0
+            ],
+            "max": [
+              -52.7,
+              97.30000000000001,
+              74.0
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            1.0,
+            -0.0
+          ],
+          "origin": [
+            -5.2700000000000005,
+            9.73,
+            3.7
+          ]
+        },
+        "entityTwo": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/41RsU7EMAwd+YhbIt0c4TiJ005IIA5xAyPrKWkSCYEAIfgOdgYkFlYGNlYmfuYWfoAkR6ERpVBV9bP9/F7cAEMmmCRGghodouMuaseV7DreOkCuGt8ioUyJZZC4mQ8ZYZOQYCpXiL2+r7f2ZocP93PzdnQwnyUGZl0PXRtECFwRyPRB4C5JcYUxSodCCEOfJ0gP2Mbz1irDldOCO20Djw0BaYmua/3Gy4q7l7PT5c7zNi0f10+3vVcXlfYUgYvoKSkYw63Chitjo4cWHQGWsysmsx1LQafR5E9lN0k5DlJTYtm6FIwqXhnWA3IwUPq67utBX7Ly40qhHGigD1VapoG5i5tzH/wq2i6srkJ3chlW3l5btrtgbMGaROH5IvYTTGDz4ncng8/a8YYi6yZWrGw5zhM9kD1vxFL2JJiy/ClV8VQl8pflF0mNWE5IjfOwGvjFEqe2nJD65wV8AJpI+i2YAwAA",
+          "occurrence": "Top Plate V3:1",
+          "component": "Top Plate V3",
+          "bbox": {
+            "min": [
+              -97.5,
+              97.5,
+              69.00000000000001
+            ],
+            "max": [
+              -52.5,
+              97.5,
+              74.0
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            1.0,
+            -0.0
+          ],
+          "origin": [
+            -5.25,
+            9.75,
+            6.875
+          ]
+        },
+        "isMate": true,
+        "isFlipped": false,
+        "parameter": {
+          "name": "d4",
+          "expression": "0.00 mm",
+          "value": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "name": "\u7ea6\u675f 3",
+    "health": 0,
+    "suppressed": false,
+    "index": 7,
+    "relationships": [
+      {
+        "type": "adsk::fusion::GeometricRelationship",
+        "entityOne": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/62TvUoEMRDHS1t7m4CdEphMZpNcI6J4YmMpdkc2HyCIimij4KMIFlaW4hNYie9i4wuY7N15l9t1PVDY3Uxm/jO/yccCQyaYVCy6SC4qwwUicDKV55aC4NaEgVM6Rg2GQdJmPWQLTbIEo+xR7PXzY2V37eDhfl2/He6vryUF5roe3CCIEDgpkOmTitc1WE4Yo6xRCKHVuAN0VNUkLfdGeU5gLDc1el5r762UFjFMWO/D0+Pb1e2bl8fnp627jc0pS4HS2pLjAFbzVM3welBFXqkwQLDBKqea3onJ1D9olkaTclMDVbM4CZjGualsas8ckoq4rKZxLPMnU0HTOJX5tJgvy7hcjFNZn+b6E6w5iFm8SVBlgppLAFafX5/54EfRujC6DO7kIoy8vbJsZ8jYkOWT5iINe+lNxvjBWSQbE9/RWCJnvkKF2cjIbp0sErKuDyn7kO1ShQ5aOloGSR3InlLdOmrtRh8S+5A4Nap/QFbFlv2E/FapfmS7tb5Vqg6kbl2fX5Dt1vqQ+g9I3VrlUje26yyX/Ul+Rn4BFIMR2rYFAAA=",
+          "occurrence": "Motor Case V2:1",
+          "component": "Motor Case V2",
+          "bbox": {
+            "min": [
+              -54.617400360107425,
+              -97.10000000000001,
+              0.0
+            ],
+            "max": [
+              -54.617400360107425,
+              97.5,
+              74.0
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "origin": [
+            -5.461740036010743,
+            -9.71,
+            3.7
+          ]
+        },
+        "entityTwo": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/42RvU7DMBDHRx6ii6XOJ87nr2RCAlFEB0bWyp8SAgFC8BzsDEgsrAxsrEy8TBdeANsh0NCoJYriu/P//j9fjIwYZ0IzzXWjYnLgknIghffQOiSQTWhJk8iJZZi1RY8loiZHnMlS0ez9c7lzMDl+epyaj5Oj6SQrqPgG9G3kMYLUKPKHEFy2AkkpCUecc6O/T5AftE2A1koD0ikOTtkIqdGolSDn29CxLH94uzif773u6vnz8uW+Z/kkVdAJgaegs4MxYCU1II1NAVtyGqmeXTJRcCwvKrdmvqqziVzD1dTUtU5dC0ZWVh27K2DX0Kf8z35vKFcMBas/rhbqgVb8cZDWbmTu6u4yxLBI1sfFTfRn13ER7K1l+zPGZqzJEiiIwxzmoHvpd6cE37XTTiKGmzRQFeS4jveB6HUjSNGLcBNy3WqgkwOTbcgfkRxBbrAa19GgYRuSNiHXrf55AV9QYHF1mAMAAA==",
+          "occurrence": "Top Plate V3:1",
+          "component": "Top Plate V3",
+          "bbox": {
+            "min": [
+              -52.5,
+              -97.5,
+              69.00000000000001
+            ],
+            "max": [
+              -52.5,
+              80.0,
+              74.0
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "origin": [
+            -5.25,
+            -9.75,
+            6.875
+          ]
+        },
+        "isMate": true,
+        "isFlipped": false,
+        "parameter": {
+          "name": "d5",
+          "expression": "0.00 mm",
+          "value": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "name": "\u7ea6\u675f 4",
+    "health": 0,
+    "suppressed": false,
+    "index": 8,
+    "relationships": [
+      {
+        "type": "adsk::fusion::GeometricRelationship",
+        "entityOne": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/42UPWocMRiGq+BDuBG4Fuj7Gf20duLgJqVxt0gzmpDGNiYpfAOfIUUglQ/iKpcJAV/A0mx2E42Wj4VhRrx69n2kHTFGoQJFVsWUwBBlzTwPmrMbdJqi0wxsR+/ABkrKFLbypo7QlxEorolVL6+/Ty5Or37+OHO/Pn08Oy0E1t7JjCFDLr3WULmh0SmZqBnnmRICgLN/VwCWyGSv5xgK7iJpj+U2htkiB8YEaev6/pTe+Zv3f541n3x+foSdK9s5x1wMJtWGHIP2jllPE9oRmMllv6ydFZUex6o+y6WWfdXdkRmWZ7lCG+Cy1y4yfQR9hH1Ea18X+HXA62BYB3YduP8Co9Ldt9spT5s5jnnzkMcv93kzxa9RnV8qdbkIdVk/qg9lXEbbC5epZbhnUF1vEVoy3E22VHU2HDXT+x9U7oCSJKVQ1XDccSQoWVIKVQ03dBwLykFSClUNZztuEJRWUgpVh9/5nrOCEiWlUHXsMTugdJLS7yZdV9VwoVuaE5RBUgpVDQemA4PgXOF4fFkLQgeC9O+C+EEQ21qyf/kgfRRAPEli2+ED8A9EQeslq9R15Kl7AwgAdrWJBwAA",
+          "occurrence": "Empty Stand:2",
+          "component": "Empty Stand",
+          "bbox": {
+            "min": [
+              57.50000074505806,
+              -97.50000074505806,
+              73.99999999999997
+            ],
+            "max": [
+              102.50000074505805,
+              -52.50000074505806,
+              73.99999999999997
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            -0.0,
+            0.0,
+            1.0
+          ],
+          "origin": [
+            8.000000074505806,
+            -7.5000000577420005,
+            7.399999999999998
+          ]
+        },
+        "entityTwo": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/42SMUvEMBTHRz/ELYGbg8lL8pJMguKJNzi6HkmTgCgqop/D3UFwcXVwc3Xyy9ziFzDpeeXaK6GltC/5vb7fP1BGgHAikCBHo2Ly1CflqRRNQ61nQKUJFhBEXjjCcm/pZ6UCkytOZNlB8v27PjiZnb+9zvXPxdl8ljugzA2ssZHHSCUykR/AqM+jqISUhAfOucb/BPlizgRqndRUesWpVy7SZJChEuAbGzYux1++bq6XR5+HuHxffzxvXU2SKmBilKeAeYLW1EkwVGqXArPgkUGbXRJBrFQkv3SWt6cqZxPKtLNKubOxs7RbbvrcDLnscznkus/1kGOf45CrPlc7nBF/93QbYlgl18TVQ2yu7uMquEdHjheELNqwtMw8zWUuNje0pC27FiCXmxbR7kEPdu1F2esTPdx9UPpGlDBJKfdGTY02opQ1ZQfVROV+tBGlqik7iHVlJdqIEmvKDoq6shJtRClqyspvMTHaHw/q7b6vBAAA",
+          "occurrence": "Top Plate V3:1",
+          "component": "Top Plate V3",
+          "bbox": {
+            "min": [
+              52.5,
+              -97.5,
+              74.0
+            ],
+            "max": [
+              97.5,
+              -52.5,
+              74.0
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin": [
+            7.5,
+            -7.5,
+            7.4
+          ]
+        },
+        "isMate": true,
+        "isFlipped": false,
+        "parameter": {
+          "name": "d6",
+          "expression": "0.00 mm",
+          "value": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "name": "\u7ea6\u675f 5",
+    "health": 0,
+    "suppressed": false,
+    "index": 9,
+    "relationships": [
+      {
+        "type": "adsk::fusion::GeometricRelationship",
+        "entityOne": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/62QvUoEMRCAK7mHuCZwdSCTmc1P68+JjaXYLclmVmxURAvfwGewEKzuQax8GRF8AZOsd7J6JwcKIRkmX+abiRJagEAjQoygEFkS9Y0kto2MKVhJQKZzFozHKFRmC69KpF2OQFDJGPH8/jrZmx49Pc7sy/HhbJoJXeom1XkGznWNwrxpJWNUQZLue4waAKz57AAMomIn++AzbgNKp/PW+d5o8qQjxMH1cB933On+20LS5GxxB0sXm54DZ4OKpQIHL50lkilp0wERWna1dxIoGg+iHFmel6uzoWrqWcccErBM4HfCbnrSVEe8vL1InNo+dNxec3d+xW0KN0HszoWYV6Esv3eQwxwMS9ebGq4QLU4GBL9yI0qXoCjXczh6ULg1Sv2vylU1+kWpRtAmJY3G+KMSt5ry54dt2doHCmtN9E0DAAA=",
+          "occurrence": "Empty Stand:2",
+          "component": "Empty Stand",
+          "bbox": {
+            "min": [
+              57.50000074505806,
+              -97.50000074505806,
+              2.499999999999999
+            ],
+            "max": [
+              102.50000074505805,
+              -97.50000074505806,
+              73.99999999999997
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            6.123233995736765e-17,
+            -1.0,
+            0.0
+          ],
+          "origin": [
+            5.750000074505806,
+            -9.750000074505806,
+            0.0
+          ]
+        },
+        "entityTwo": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/6VQu0pDQRAt/Yg0C6kHZ2cf995KUIyYwtI27BNEURH9DnsLwcbWws7Wyp9J4w84u3mYSxJRvCx3zs6cOWdmUZCQQllhpW1Nyh58Nh60CgE6jwS6jR1ZUnxxAplb+FgQtYyk0CVjxfvndOdgcPz0OGw+To6GA2ZQ0Y0YuiRTAm1R8Y8QPEuBppyVJyllY+cT8IeujdA53YD2RoI3LkFuLVqjyIcuzrycfHi7OB/vve7a8fP05X7hFbI20WYEmaNlhaYBp6kF3bgcsSNvkersWihhuYGD4da6RdlNmZbjyrWrsW5dE42uXgxNv8GsNNS66tfVFsFaR+Gv7i5jipPsQprcpHB2nSbR3TqxPxJiJAoJylSHDBnMDn1XCpjnTmcUVXPUKy7pxbLHwzWeWvA2WKqeGP1aajNvqaZ/sMQeaZvlutTm18A/WdI/Hna75RelsqCbegMAAA==",
+          "occurrence": "Top Plate V3:1",
+          "component": "Top Plate V3",
+          "bbox": {
+            "min": [
+              52.5,
+              -97.5,
+              69.00000000000001
+            ],
+            "max": [
+              97.5,
+              -97.5,
+              74.0
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "origin": [
+            5.25,
+            -9.75,
+            6.875
+          ]
+        },
+        "isMate": true,
+        "isFlipped": false,
+        "parameter": {
+          "name": "d7",
+          "expression": "0.00 mm",
+          "value": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "name": "\u7ea6\u675f 6",
+    "health": 0,
+    "suppressed": false,
+    "index": 10,
+    "relationships": [
+      {
+        "type": "adsk::fusion::GeometricRelationship",
+        "entityOne": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/62QvUoEMRCAK7mHuGbg6kAmM5uf1p8TG0uxO5JNIjYqooVv4DNYCFb3IFa+jAi+gEnWWzhPRVFYkmHmm/kmK0EBAmnwIaAkSoI5d4KT6USI3ghG1r01qB0FkIWtvKyRsiVC4JrR8Pj6PNmZHjzcz8zT4f5sWghV50bZu4SpzNWSyqGkCEF6wSpnCgoRjX7fADWRTFZk7wpuPAmrytG7rBU7VgHD4Lq7DVv2ePdlKXhysrzBlSvpnHwqBhnqhOSdsIZZxKh0j8xkkm27MxB0DqFeRV797W0ku3a3Zw4JXCX4I2G/aumaI5xfn8UUF9n3aXGZ+tOLtIj+ysP2HGDeukWdulfCEgyfapUWjoiCowGhllNrxRGvyjWO1spjQ+U+UY7D1B+UI8e/UvInStpQ8n8q6Tvl5g/74WpvUUdvI00DAAA=",
+          "occurrence": "Empty Stand:2",
+          "component": "Empty Stand",
+          "bbox": {
+            "min": [
+              102.50000074505805,
+              -97.50000074505806,
+              2.499999999999999
+            ],
+            "max": [
+              102.50000074505805,
+              -52.50000074505806,
+              73.99999999999997
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            6.123233995736766e-17,
+            -0.0
+          ],
+          "origin": [
+            10.250000074505804,
+            -9.750000074505806,
+            0.0
+          ]
+        },
+        "entityTwo": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/6VQu04DMRAs+Yg0llJbrNf23l2FBCKIFJS0kZ8SAgFC8B30FEg0tBR0tFT8TBp+gLXzIKckCMTJuh3vzM7YBoFCCU2CFLU2ZS99tl4aHYLsPKA0beyQUPPGCWBt0UNB2DJSwpQOiffP6c7B4Pjpcdh8nBwNB6zA4hshdEmlJA2B5h+C9GwlDeasPSqlGpqfgD9wbZSdM4003irprUsytwRkNfrQxVmWUw9vF+fjvdddGj9PX+4XWSEbGymDVDkSOzSNdAZbaRqXI3ToCbCe3QgtiAe4WB7lfFvvpm3LdWXb1VpvXRuNqVkMqT9AKwOVN33ebDGsPAh/dXcZU5xkF9LkJoWz6zSJ7taJ/ZEQI1FEspgcMmQwW/jNFDDvnc4kuvawRy7lJbKngzWdXug2ROqeGf7aarNu6WZ+iISeaFvkutXm14A/ReI/HnZ75BcxG5eNegMAAA==",
+          "occurrence": "Top Plate V3:1",
+          "component": "Top Plate V3",
+          "bbox": {
+            "min": [
+              97.5,
+              -97.5,
+              69.00000000000001
+            ],
+            "max": [
+              97.5,
+              -52.5,
+              74.0
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "origin": [
+            9.75,
+            -9.75,
+            6.875
+          ]
+        },
+        "isMate": true,
+        "isFlipped": false,
+        "parameter": {
+          "name": "d8",
+          "expression": "0.00 mm",
+          "value": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "name": "\u7ea6\u675f 7",
+    "health": 0,
+    "suppressed": false,
+    "index": 11,
+    "relationships": [
+      {
+        "type": "adsk::fusion::GeometricRelationship",
+        "entityOne": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/42Uu2ocMRSGq+CHcCNwLdA5OqNL6ytuUoZ0izQ6Y9wkxiSF3yDPkMLgyg+SKi8TAn4Ba2bZTTRaDgvDjvj1zf9JO2KMQgXKOpVyBmMta6Jp0MR+0LkkrwnIjcGDizYrU9mZN/MIQx2Bojlx6tfbn5OL09uX5zP/++PN2WklcO4tZowMXHudsfUHjc7ZJE04TTYjAHi3XYE1kApPRRfmUOfzoKMlo0cXAUqO3iBvXT9/5A/h8+XfV00nd69PsHOxmzhxNZgcq5BT1MET6VLQjUBkPYdl7aRs7fGk5nu91LKveXfWDMu9XrENcNlrF5k+gj7CPrJrXxeEdUDrYFgHbh34/wKj8tfvXwqXzZRG3jzyeP/Am5K+JXV+rdT1ItR1/aiu6riOthcuU8twz6D6tEXskuFusqVmZ8PZZnr/wMwdUFpJKVQ1HHWcFZQkKYWqhhs6jgTlICmFqoZzHTcISicpharD73zPOUGJklKoOvaYHVB6SRl2k76rarjYLc0LyigphaqGA9OBUXCucDy+rAWhA0H6d0H8IIhtLdm/fJA+CiCeJLHt8AH4B6KgDZJV6jry1L0DY1Nak4kHAAA=",
+          "occurrence": "Empty Stand:1",
+          "component": "Empty Stand",
+          "bbox": {
+            "min": [
+              52.50000074505807,
+              57.50000074505806,
+              73.99999999999997
+            ],
+            "max": [
+              97.50000074505806,
+              102.50000074505805,
+              73.99999999999997
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin": [
+            7.5000000577420005,
+            8.000000074505806,
+            7.399999999999998
+          ]
+        },
+        "entityTwo": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/42SMUvEMBTHRz/ELYGbg8lL8pJOguKJNzi6HkmTgCgqop/D3UFwcXVwc3Xyy9ziFzDpeeXSK6GltC/5vb7fP1BGgHAikCBHo0J01EXlqBRtSxvHgErjG0AQaWEJS725n+UKTKo4kXkHyffv+uBkdv72Otc/F2fzWeqAPNeztgk8BCqRifQARl0aRSXEKBxwzjX+J0gXs8bTxkpNpVOcOmUDjQYZKgGubfzGZfnL18318ujzEJfv64/nrauNUnmMjPLoMU3QmloJhkpto2cNOGTQZZdEkEYqkl46ybtT5bMJxbpZudzZ2FnyLTclN0MuSy6HXJdcDzmWHIdclVztcEbc3dOtD34VbRtWD6G9ug8rbx8tOV4QsujC0jzzNJWp2NzQka7sW4BcblpEtwcF7NuzsugTBe4/yH0jSpiklHujpkYbUcqasodqonI/2ohS1ZQ9xLqyEm1EiTVlD0VdWYk2ohQ1ZeW3mBjtD6HaeZCvBAAA",
+          "occurrence": "Top Plate V3:1",
+          "component": "Top Plate V3",
+          "bbox": {
+            "min": [
+              52.5,
+              52.5,
+              74.0
+            ],
+            "max": [
+              97.5,
+              97.5,
+              74.0
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin": [
+            7.5,
+            7.5,
+            7.4
+          ]
+        },
+        "isMate": true,
+        "isFlipped": false,
+        "parameter": {
+          "name": "d9",
+          "expression": "0.00 mm",
+          "value": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "name": "\u7ea6\u675f 8",
+    "health": 0,
+    "suppressed": false,
+    "index": 12,
+    "relationships": [
+      {
+        "type": "adsk::fusion::GeometricRelationship",
+        "entityOne": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/62QvUoEMRCAK7mHuGbg6kAmM5tsWn9ObCzF7kg2s2KjIlr4Bj6DhWB1D2Lly4jgC5hkuYXzTlEUlmSY+Wa+yWowgEAWQoyoiUQx941icY2KKTjFyLZrHVpPEXRmC69LZNocIXDJWHh+f53sTY+eHmfu5fhwNs2EKXOT7ryg5LlWUz6MVjHqoNj0PUWDiM4OG5DGkKRPKom0uR4b5Ym16qxHTNE7bWRwPdzHnfZ0/22peHK2vMOVS2wvQbJBR5+FErxqHbNKydgOmclJW3dnIGg8QrmyvPjr20g39a7PHBK4SvBnov2qpamOeHl7kSQt+tDJ4lq68ytZpHATYHcOMK/dqkw9yGEOhs/USg1HxMDJgFDNmbXiiBflGkdr5bGhcFuU4zDzB+XI8a+UvEVJG0r+TyV9p9z8YT9c7QOg+w3dTQMAAA==",
+          "occurrence": "Empty Stand:1",
+          "component": "Empty Stand",
+          "bbox": {
+            "min": [
+              52.50000074505807,
+              102.50000074505805,
+              2.499999999999999
+            ],
+            "max": [
+              97.50000074505806,
+              102.50000074505805,
+              73.99999999999997
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            1.0,
+            -0.0
+          ],
+          "origin": [
+            9.750000074505806,
+            10.250000074505804,
+            0.0
+          ]
+        },
+        "entityTwo": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/6VQu0pEMRAt/YhtAlsHJ5NkklsJiituYWm75AmiqIh+h72FYGNrYWdr5c9s4w+YZB/uZXdF8RJuTuacOScZYMgEk8RIkNUpe+6z9lzJEHjnAbmysUNCWQ6OQdFWPVSEtiDBVK0Qe/+c7hwMjp8eh+bj5Gg4KAqsvhFCl0RKXBHI8kPgvlhxhTlLj0IIQ/MblA+cjbxzynDlteBeu8SzJSAt0YcuzrKceHi7OB/vve7S+Hn6cr/IClnpSBm4yJGKgzHcKbRcGZcjdOgJsN1dMcmoNJRNl9aSb9rbpK7sylG0vb26FYxqWQXafoNdaWg89XnaYth4YP7q7jKmOMkupMlNCmfXaRLdrWP7I8ZGzZ3XUR8WWMBs4TdTwbx2OpPIVsMeuZTXyJ4O1nRyodsQKXtm+Gurzbqlm/ohEnqibZHrVpunAX+KxH8MdnvkFzDs/h96AwAA",
+          "occurrence": "Top Plate V3:1",
+          "component": "Top Plate V3",
+          "bbox": {
+            "min": [
+              52.5,
+              97.5,
+              69.00000000000001
+            ],
+            "max": [
+              97.5,
+              97.5,
+              74.0
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            1.0,
+            -0.0
+          ],
+          "origin": [
+            9.75,
+            9.75,
+            6.875
+          ]
+        },
+        "isMate": true,
+        "isFlipped": false,
+        "parameter": {
+          "name": "d10",
+          "expression": "0.00 mm",
+          "value": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "name": "\u7ea6\u675f 9",
+    "health": 0,
+    "suppressed": false,
+    "index": 13,
+    "relationships": [
+      {
+        "type": "adsk::fusion::GeometricRelationship",
+        "entityOne": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/62SO07EMBCGK8QhtrG0tSWPZ2LHLU/RUCK6lR1PEA0gBAU34AwUSFR7ECoug5C4APZmH+RBtAgkJx79/vN/M0mU0AIEGuFDAIXIkqguJLEtZIjeSgIyVWnBOAxCJW/2q1zpMlUgKCtGvH6+7+5PTl6ep/bt9Hg6SQ6dc6OqHAOnXKMw3bSSISgvSdc1Bg0A1jQdoAIfuY4yMpfpPBTSISlZGQcQg7NKc8N6egw75fnBx1zS7sX8AVYsNjV7TgQVXAKyd7K0RDJGbSogQsvloncSKBLZibS7RF+MkYdDVSz2tEwjAKyEoitgV6CuoJeh3YwNBbuC/iYoEa7vryLHWe0rnt1ydXnDs+jvvNg7EuJI5GkkpO0wXalolt6c5GKpnTUW3Ggtl85FRg77sPVA9o0hcQzZj2r5qNcaboOkAeRIVMunez7aBqkHkCNR236AAWTRcneQphdVDCLXx7bnG5vS/AG59pW/+n3KAaTqRdl/QNqW6Sdk/4Vt2doXtRMeTl4FAAA=",
+          "occurrence": "Empty Stand:1",
+          "component": "Empty Stand",
+          "bbox": {
+            "min": [
+              54.82081406749785,
+              67.49999988824133,
+              2.5000000000000258
+            ],
+            "max": [
+              54.82081406749785,
+              97.50000000000003,
+              74.0
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            -1.0,
+            1.1175870853752382e-08,
+            0.0
+          ],
+          "origin": [
+            5.482081487774849,
+            9.750000000000004,
+            2.6645352591003757e-15
+          ]
+        },
+        "entityTwo": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/41Ru04DMRAs+Yg0llKvWK9fdxUSiCBSUNJGfkoRCBCC76CnQKKhpaCjpeJn0vAD2E4Ocsolyul0Hu/Mznh9yIhxJjTTXDcqJgcuKQdSeA+tQwLZhJY0ibyxDLO26LEgajLiTJaKZl8/i4OT0fnry9h8X5yNR1lBxTegbyOPEaRGkT+E4LIVSEpJOOKcG706QX7QNgFaKw1Ipzg4ZSOkRqNWgpxvwzLL8ufP66vp0cehnr4t3p+6LJ+kCjoh8BR0djAGrKQGpLEpYEtOI9WzSyaYzg15Ubk15zd1NqEKu7blda1T14KRNavAfoNYa6i86fNmi2Hlkbnbx5sQwyxZH2f30c/v4izYB8uOJ4xN6nGgXPVphhksX/pnCljVLpcS0SeppyqRwzreAdHpBiJFJ8JdkZtWw7o/N7kjEnuibZGbVsM62buWLZG015SbVnv+gF/bblo/egMAAA==",
+          "occurrence": "Top Plate V3:1",
+          "component": "Top Plate V3",
+          "bbox": {
+            "min": [
+              52.5,
+              67.5,
+              69.00000000000001
+            ],
+            "max": [
+              52.5,
+              97.5,
+              74.0
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "origin": [
+            5.25,
+            9.75,
+            6.875
+          ]
+        },
+        "isMate": true,
+        "isFlipped": false,
+        "parameter": {
+          "name": "d11",
+          "expression": "0.00 mm",
+          "value": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "name": "\u7ea6\u675f 10",
+    "health": 0,
+    "suppressed": false,
+    "index": 15,
+    "relationships": [
+      {
+        "type": "adsk::fusion::GeometricRelationship",
+        "entityOne": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/02PvUpEMRCFS/EZthnYOjCZ5CbZVnFFELGyXTL5ARsVcd9ELAULG3sLa7HwKQTB1kawsnCS61UhJIfJx5lzEAg0GAfEGatHrwL6ouwisOJISXFi9ql6HkoEFLbx2BQFURpsmzh4/Hjf2J7t3VzP/fPB7nwmBDXfjGlRdBFLh0YuQsWMUVmq1TBprb0bE9jBJBMjqeKz4MmwCqawGkpwmowjqm7c9bK+un263D+833y4+3r7fJ12VdIx1uLFXGxsJCvxg1dYYmYzGOdT7NktGPGxIE+r03u0bspgrwZTx2mCwKfrk1zyqsZUVuclHZ+VVY4XEbaWAEsIgqhmsyNSxHio/3T5DzkaEfqb/VLYo1C/f0J9A+xN1rKiAQAA",
+          "occurrence": "EMG30:1",
+          "component": "EMG30",
+          "bbox": {
+            "min": [
+              -13.75,
+              -13.75,
+              25.9
+            ],
+            "max": [
+              13.75,
+              13.75,
+              25.9
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "origin": [
+            0.0,
+            0.0,
+            2.59
+          ]
+        },
+        "entityTwo": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/72bvYo0RRSGQ1Nzk4YvUxq6Tv12IqK4YmIoZh/zC4KoiCYKXopgYGQoXoGReC8m3oA9Mzun5vzM+fY0y7LL7kydZ96qfrfmreru2WmAIQyxDMfdMe2OpY0BYBpTy/txkw5h3LTDvCv1eKxTG6aFPfHT6RG05VEY0qmlDH/99+9bH73z6a+/vKp/f/bJq3cWAk66+2k3H8LhMKYyxeXHIr7dTpsxwfEYtxBCqOUyAtilvE1xM+5b2Y9papuxbWE/but+v4lxA3B47Oufh6+++OntD37887c/fn//53ffu/ZVplLrJu3GadrUcVFr43bOxzGXwwzT5rApu3IeexriECpMaVgezG159flQTocXpxPSn4Z2Vl++MzadJEhDuDDLw5sX3Tydz78XZNRkJy47UVlYxtso0xtumMqZKpnMmSyZxJkkmciZKBngDEgmcCZIZuKM8Gf5I1KmN9wwjTPCw8g9jNLDOBTOFMlkzgifI/c5Sp8j9zlKnyP3OUqfI/c5Sp8j97k3IAPcZ5A+A/cZpM/AfQbpM3CfQfoM3GeQPgP3GaTPwH0G6TNwn3vDDRM4I3wG7nNvQCZwn4P0OXCfg/Q5cJ+D9Dlwn4P0OXCfg/Q5cJ+D9Dlwn4P0OXCfe8MNEzgjfA7c596AcU1cFh4zh4W/zF3hLXNW+MpcFZ4yR4WfzE3Fy8a9bNLLxr3sDTfMxBkxZyufs1XO2crnY5XzsfL5WOV8rHyuVTnXKp9rVfpT+JiLHHPh77Mi32eFH1eRx1X4cRV5XJn3lWVfmfeVZV+Z95W1vjJnlOy8SqeB5XS+Mgkte2R6Q+46hesUySTOJMlEzkTJBM4EyUycmTgT+HEFeVw9EpBpkqmcER4G7k+Q/vR4QCZLJnFGeBi4h0F62CMXGaAMvui6Xb4+rdd6ovXE65nWM68XWi+0fppA7FiLPNbCj7XIYy38WAs/1lNT4IyYU4XPqd6ATOZzKss5lfmcynJOZT6nspxTmc+pLOdU5nMqyzmVuYdZepi5h1l62E9rkLn1Zxq23/zw9f6wf33c7A6vvzvsvvz28Hq/+X4zfPgwDA9nE8ZlnYdp+Hh5sjy8fEOvPZzXrnPb5xck9jZCwVnqLBQfdS6DuTkFOX/pOokInl5pDSlZQ5JShEtkxN0FZeiPp+KYd5ywhpiVIeY1rqXzl65TXK4Va0hSinDF51p4fOR1rSpDrD7X4PG3cA11msu1Zg1JShGuvYxrszLE+ZlcQ50wuWy74PcGpYjRN3PXCb5u1bSy1CiJ9QC+fkHr11KjJNZD9PUbtX4tNUpiPfgSOKgRbKlREush+/rVctVUoyTWgy87gxaepholsR6qr18tEU01SmI9+FIvaLFnqlES62H29atlmalGSayDL65AiytTjZC9Dr68Ai2vTDVKYh18eQVaXplqlMQ6+PIKtLwy1SiJdfDlFWh5ZapRsu8afXkFWl6ZapTEOvjyCrS8MtUo2fd7vrwCLa9MNUpiHXx5BVpemWqU7Ds1X16BllemGiWxHn15FbW8MtUI2evRl1dRyytTjZJYj768ilpemWqUxHr05VXU8spUoyTWoy+vopZXpholsR59eRW1vDLVKIn16MurqOWVqUZJrEdfXkUtr0w1SmI9+vIqanllqlES69GXV1HLK1ONklhPvrxKWl6ZavSiTRfy5VXS8spUo2S/quTLq6TllalGSawnX14lLa9MNUpiPTmvyGl5ZapREuvJl1dJyytTjZJYT768SlpemWqUxHry5VXS8spUoyTWky+vkpZXpholsZ58eZW0vDLV6OVNmiv9JW+8fKvllal2h8y+vMpaXplqlOxncAR80xVHjTCHqcVbBmHPk645RnF9G4WyL/2yln6mGiWjz73LAVy+XO5pYZmTz73r3QHpHgplX5Zm9Z6FpUbJ/ELuqfcxyhr3lDtSXSj7kjlryWyqUbK+kHtakOe2xj1t7qFQ9uV81nLeVKPkvMa9FXf11GE677Xcdw+Fim93XdTVylKjN/eml3FPHSYb3Hr3ulDxrblFW3NNNUo619y179yirbnFueZe3RP3+bpQ8a25RVtzTTVKrlpzV8w9dZhxnXty7qFQ8Z03FW0rYKpR8oU+zaAP87l2LF2o+HYsRduxmGqUXLVjub9bjmSUVJMP0rlfuQ0NKuTcN9xufExrtV3W840ahYrvPLRo2xdTjZJtjVv+86Oi7RPKys9kyPcLClXfPqGqU9FSI2Sd1rnn/hSQtiDXsMY9ZYffharvml7VFmBTjZLwQu5pK111rnT33UOh6lvpqraEmGqUxHr1rRFVWyNMNUpivfquEFYtQE01SmK9+s5Dq/oZOkuNklivvmSuWjKbapTEevWdOVYtak01SmK9+bK0aVlqqhGy19uTzlYYxfpt8jSghefp19zGNBkrlxfIfq0Rav1Gs1+59by8QPZrjVDrNz2tX8W9p4/Q//eVHx2+9/e1RmjOZy0nHf0i2Xw52bScNNUoifXmy8mm5aSpRsn+GWBfTjYtJ001SmK9+XKyaTlpqlES67MvJ2d1PltqhOz12TefZ20TaapREuuzb5c4a7tEU42Sq3aJ/qtJs7ZLnFftErVPjaPQ7Nslztou0VSjpPN6yNrzu1kLy9n5/x13z++60OzL0lnLUlONkqv+y2PF3NOid171fx7KGUoXKr4VodjDUtSe60rM/4/sYCM0RAAA",
+          "occurrence": "Motor Case V2:1",
+          "component": "Motor Case V2",
+          "bbox": {
+            "min": [
+              -95.30000000000001,
+              -94.60000000000001,
+              2.5
+            ],
+            "max": [
+              -55.0,
+              95.0,
+              2.5
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "origin": [
+            -7.4799999999999995,
+            0.019999999999999574,
+            0.25
+          ]
+        },
+        "isMate": true,
+        "isFlipped": false,
+        "parameter": {
+          "name": "d12",
+          "expression": "0.00 mm",
+          "value": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "name": "\u7ea6\u675f 11",
+    "health": 0,
+    "suppressed": false,
+    "index": 16,
+    "relationships": [
+      {
+        "type": "adsk::fusion::GeometricRelationship",
+        "entityOne": {
+          "type": "adsk::fusion::BRepEdge",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/02Qu0oFMRCGS/EZTjNw6oGZSTbJ1qIiiFjZHnKZFTsRfROxFCxs7C2sxcKnEARbG8HKwiR7vJAh+fPzZS4hEGAwDkbnKY6FUVUd2jBGTJoDRpupjCzB+gBU2cZTUxKqYrDNcfD48b6xtdi7uV7654Pd5aIS0vIWyqOyKlpHpm5CmBJFtDJNJgkzezd3YAeTTYyC6kvFs0kYjCYcNDgW40QmN9d6ubi6fbrcP7zffLj7evt8/ak1Ccc4qa/JaxobxWLKwSNpLMkMxvkce+8WDLBlqEcbp4bvs6GhPlpzwn+HQMuxrs40n5zqqsTzCNuVQF6HwE5/UGUT3WM4mhH5834p6r8o69Xv3zpIjMSLAQAA",
+          "occurrence": "EMG30:1",
+          "component": "EMG30",
+          "bbox": {
+            "min": [
+              -104.94698266983033,
+              -28.499860572814946,
+              76.6
+            ],
+            "max": [
+              -74.94698266983033,
+              1.5001394271850543,
+              76.6
+            ]
+          },
+          "geometry": "adsk::core::Circle3D",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "center": [
+            -8.994698266983033,
+            -1.3499860572814946,
+            7.66
+          ]
+        },
+        "entityTwo": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/41Qu07EMBAs+YhrVrp6hXftrJMKCcQhrqCkPdmxLSEQIATfQU+BRENLQUdLxc9cww/gx72QKIijeGZ3PDuxAgYCLSAkfReTR586j0aPIw5eMZo+DCysM3GgsrboVUHcZ0RgSkXg83u5dzQ5fXme2q+zk+kkK7j4BjUOkWJEI0rnDyv02QoNp6Q9E5GVVYL8KNcHHJyxaHxH6DsXMfWipNPsxyG0WY6ePq4u5wfv+zJ/Xb49rmeNyXRBkkJKQbKDtegM92isS0EN7EVxzW5Ag2aCsuVV5td/01S6O5Qa7Rq15XSVUytUu3onra9+UZG6bwur6f7m4TrEsEhujIu7OF7cxkVw9w4OZwAz6LMEy5njDDNoL9dOhRsJwXmT8La2UakakmvYdeA/HPlfjrzruF5Z9QNrc0NCPwIAAA==",
+          "occurrence": "Top Plate V3:1",
+          "component": "Top Plate V3",
+          "bbox": {
+            "min": [
+              -95.5,
+              -20.5,
+              74.0
+            ],
+            "max": [
+              -64.5,
+              10.499999999999998,
+              79.0
+            ]
+          },
+          "geometry": "adsk::core::Cylinder",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin": [
+            -8.0,
+            -0.5,
+            7.65
+          ]
+        },
+        "isMate": true,
+        "isFlipped": false,
+        "parameter": {
+          "name": "d13",
+          "expression": "0.00 mm",
+          "value": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "name": "\u7ea6\u675f 12",
+    "health": 0,
+    "suppressed": false,
+    "index": 18,
+    "relationships": [
+      {
+        "type": "adsk::fusion::GeometricRelationship",
+        "entityOne": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/6WUTWrdMBDHlz1EKAy8ZRDMl2VrVWjpC9lk2VXhYUsydNOW0t6gtygUuusBcoNkk8tk0wtUkt9L65chpCnY1uin8ej/H38gMBCIB/W9oo7kZvLkNI/BDSF7N6Rp6nGIaRQFLLk1H2vEQ4kItBIPV79un706Of/xfdPfXJxtTkoG17oJY8iUs1OPUi6MbppwdMrzLBMTUe8XBYnHGH3qXUYfnHbz4KYuqCOMsx98zjnGZa/zF9vLzc+Lt18Zv13z89PDXgP7bp5ScnPWWiF1LmTOjilQSKKdx9i0KwiQCEMZtezebFRzwlzHDprRRrCOf027P1NpU8G+nIONg4kJbUw2ZhuLjdXGtu7STRP3NrZdku2S22tSF+Rec2ndXFo3l+zmHuNg4kNzjzHZmG0sNlYb27oPzT3GvY1tl2S7bM1FmD58eZ9y2s1jzLtPOb77mHdp/DzCyy3AFmpJV1/u1yUswXJwW2nhXQrDmyVF1ou8ylp+ANo+IN0/Nfs+XBXA/a9C6oe6vxqS+CFJ8nDpg7j/sWJIkkdJskvzfqwbPNXKk7v0j5Ie/+B+A3/Rc3YzBgAA",
+          "occurrence": "Pinion:1",
+          "component": "Pinion",
+          "bbox": {
+            "min": [
+              -2.55,
+              -2.55,
+              0.0
+            ],
+            "max": [
+              2.55,
+              1.5500000000000003,
+              6.000000000000001
+            ]
+          },
+          "geometry": "adsk::core::Cylinder",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "entityTwo": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/7VRsUoEMRAtxW+4ZuDqQGYmm822iieCiJXtkWSzYKMi3p+IpWBhY29hLRZ+hSDY2ghWFibZXbw7luMUZHdnh5c3L29mJBAgsIZKl9JWNYoQghbKVFa44I2wysu6QjKqNCAjN/FlysjEDEElRMPjx/vG9mjv5npcPh/sjkeRQUm3lr4KGIJQWnIMJIVz0gpFTcOOELHUrQNVsGdrSYSyjnTPThgOThTBaCTWRI1u73qZXd0+Xe4f3m8+3H29fb72dzWE1jahjOJRRllSwnlTChls7bhgXXqbvStgMKgg/op4earOXSEIlrm5FqMBTA1gvIQh6HlEgjudndShnjbWh+l58MdnYVrbCwtbE4AJpMkKjF52YhqT9qWfk5R02FFL4YxRf7jIknkzRd4VdXG4DhcE2v0W3SxU7naVJfoPSzxoibtBp7jKEq9liecttX0W+fsPS+tN6ZeW/rQ4tVCEvfSSX9UryqjYPomM304e2tMsBAAA",
+          "occurrence": "EMG30:1",
+          "component": "EMG30",
+          "bbox": {
+            "min": [
+              -82.5,
+              -2.0000000000000013,
+              79.1
+            ],
+            "max": [
+              -77.5,
+              3.000000000000001,
+              89.1
+            ]
+          },
+          "geometry": "adsk::core::Cylinder",
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "origin": [
+            -8.0,
+            0.04999999999999993,
+            8.91
+          ]
+        },
+        "isMate": true,
+        "isFlipped": false,
+        "parameter": {
+          "name": "d14",
+          "expression": "0.00 mm",
+          "value": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "name": "\u7ea6\u675f 13",
+    "health": 0,
+    "suppressed": false,
+    "index": 19,
+    "relationships": [
+      {
+        "type": "adsk::fusion::GeometricRelationship",
+        "entityOne": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/7WaTa7jRBSFhyyihWTpDZEl31t/9ggJxEM96SEjpFYSOxITQAh2wC6QkJixAHYAEzbDhA2Q2J2qJKqTd6qKJ3W/dsq+57t2qurLU2fotJPO+M76YAe7k/4oXnq77KZ+nBbfj/N+H4bxMO+M7YbTtefrh/ORjqcj6ex5xHd//vvPR5+/efvbr0/h73dfPr05XaHn3Hk4TIssS2/9YE4/dOj3+2HXWz0ezV5FJPitg1l3h4OfQ78MfuqtO4793k22l+Fw9KNfluVw2FhvP33+4+n3d1//rMMvf+nHn1xYo3p33M9zf1zsOWF2/bTo0qtMMs3GOj8c1t5tZzqxIZjudBBcJ65b7+x8f2Y4/3v10qWXZn1phnD6O+aHp+ywDPlhyQ9rftjkh21+ON/36fFlh0N+OH+Xkr9LXedFt06K9dmpXgbM7YB2/TqNLo/7+po04FH8ePXW3JS6uwbSgLsf8PcDY+YNjuHZExadcOiERyfu4ROCTwg+IfiE4BOAywDgMgB4OuHQCY9O3MMFwQXBBcEFwQXBFcEVwRXB0SxOJ+7hBsENghsENwhuENwiuEVwi+AWwS2COwR3CO4Q3CE4WufiEdwjuEdwj+AewQOCBwQPCB4QPCA42uEE7XCCdjhBO5ygHU7QDidohxO0wwna4QTtcIp2OEU7nKIdbj0xdPvvfvp2Xub3x91hef/Dcvjm++X9vPtx13323HXPK78/teG7L07Hp6Ptj6ZT54MPY19tl5jbk3pz1fZJzK6fZGy3vc7XyU3A+TpZq/R8F+vPRy3po5Zejq69lXNL5qYje6kZHnXkLgfr5bc5QyRtvT16aJHmUY7EjrefmYfoqZbLUfmcSAvXD1XjLWdbDFSLL0fn62L6uNXp1a1s70F637e0TIsj1WI5Kp8TadN1zpZwqX7xqU5Uy+WofE6kyXC9DK/vPdOjDFSTRDjYG24nOFqKaNGfr8h1LVTXcU1t16NFdf2swV1EnsQ9jpgAolSbTDqoTFuoaVhbW/HLfVbQQFIEim1YYMLZoIYGktKMciWLzHF9EumgkhPe5Vb1wzR4aZUVmksequvyecDgu4g8KZGXcPZi0kFlBEiLwYRTWA0NJEWgtGhMOI/V0EBSBGqJypRTGZMOPq+WuIxeZVroMqVcZuHTTTwtcZlyLmPSQWUEaIvLlHNZDQ0kRaC2uEw5l9XQQFKaUSUuU85lTDqoLHEZ/YlRC12mhMsePt3I0xKXKecyJh1URoC2uEw5l9XQQFIEaovLlHNZDQ0kRaApcZnhXMak5yvN7ZT/n1aZKXSZafy9LPFMicsM5zImHVRGgGlxmeFcVkMDSRFoWlxmOJfV0EBSmlElLjOcy5h0UPkqLjOFLjONLks8U+Iyw7mMSQeVEWBaXGY4l9XQQFIEmhaXGc5lNTSQFIG2xGWWcxmTDib6q7jMFrrMNros8WyJyyznMiYdVEaAbXGZ5VxWQwNJEWhbXGY5l9XQQFKaUSUus5zLmHRQ+Sous4Uus40uSzxb4jLLuYxJB5URYFtcZjmX1dBAUgTaFpdZzmU1NJAUga7EZY5zGZMO/uf6VVzmCl3mGl2WeK7EZY5zGZMOKiPAtbjMcS6roYGkCHQtLnPktycqaCApzagSlznOZUw6qHwVl7lCl7lGlyWeK3GZ41zGpIPKCHAtLnOcy2poICkCXYvLHOeyGhpIikBf4jLPuYxJB98XehWX+UKX+UaXJZ4vcZnnXMakg8oI8C0u85zLamggKQJ9i8s857IaGkhKM6rEZZ5zGZMOKstclrsi13bptxYbXZZ4vsRlnvzmIpEOKiPAt7jMcy6roYGkCPQtLvOcy2poICkCQ4nLAucyJh18sbTMZeQqC4UuC40uS7xQ4rLAuYxJB5UREFpcFjiX1dBAUgSGFpcFzmU1NJCUfgcpWGScyYhs8EGTWmFXX9r/D445jii1OgAA",
+          "occurrence": "Pinion:1",
+          "component": "Pinion",
+          "bbox": {
+            "min": [
+              -92.0,
+              -11.289462504156557,
+              89.91330454349517
+            ],
+            "max": [
+              -68.0,
+              12.289462504156559,
+              89.91330454349517
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin": [
+            -8.0,
+            0.04999999999999993,
+            8.991330454349518
+          ]
+        },
+        "entityTwo": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/71RPUsEMRAtxd9wzcDVgclMNsm2iieCiJXtkY9ZsFER75+IpWBhY29hLRb+CkGwtRGsLEx29zgPrhby8Xh5M/NmgkCggS201mFos1YiYpXxbVBRklfBJMytJm+cByzaqseKyBekwVTGwvPX59bu5ODudupej/ank6KgmjdjakWLKGORy0GoYsSgDHUdR9JaOzs4MA0nDoGUuFzkiaPyLFE14q0mtkSdHWq9LW7uX64Pjx+3nx5+Pr7fl7U60iF04kryksYEMiom7xRKyJEbti6F3rsBBoMI5eJSvEaXXbtTjH1zA2c2cPovhxDPF2dZ8rwLSeaXkk4vZJ7DVYCdGcAM6sxUHdpegQUMi1YvFYzcySDhFVcBLUEvx37mTf8LNJ6b43AtwfBzzei+73+TpfVi/27pF6OAOh6OAgAA",
+          "occurrence": "EMG30:1",
+          "component": "EMG30",
+          "bbox": {
+            "min": [
+              -82.5,
+              -2.0000000000000013,
+              89.1
+            ],
+            "max": [
+              -77.5,
+              1.9999999999999996,
+              89.1
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin": [
+            -8.0,
+            0.04999999999999993,
+            8.91
+          ]
+        },
+        "isMate": true,
+        "isFlipped": false,
+        "parameter": {
+          "name": "d15",
+          "expression": "0.00 mm",
+          "value": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "name": "\u7ea6\u675f 14",
+    "health": 0,
+    "suppressed": false,
+    "index": 21,
+    "relationships": [
+      {
+        "type": "adsk::fusion::GeometricRelationship",
+        "entityOne": {
+          "type": "adsk::fusion::BRepEdge",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/01QrU6EMRCUGDTmzCZnabK77dcfTTiCQWIv/dkSHCFn7hmQBEvCcyBRPADB4TEYDJK2HxykTXc6me7MFoGBQFtIWmdTsqgSRJQxHlWIPigkqbo6nIgRsGm7fiD2DRGYzlh4+vzYO1qcPtwv3fPZyXLRFNz7FsxBqLe0qNvBqFLCqAzXqhMTkbNzghqczkReRWy+RlJLIGJUluqiKSUGK7PXW9we3O2vDm8eX8PL7df7r1fVUtFNolxOzcGH1oGrqIR2coEdF2NGdgMaSAdopY/T/cdsGmnUf8T8QMqFrK8lX17JusRNhGPwoOhnM6zaFTvsYHAE57OE/7idCscf8m411TdG75pziQEAAA==",
+          "occurrence": "Guide Rail:1",
+          "component": "Guide Rail",
+          "bbox": {
+            "min": [
+              98.35000000000001,
+              7.350000000000001,
+              166.0
+            ],
+            "max": [
+              101.64999999999999,
+              10.649999999999999,
+              166.0
+            ]
+          },
+          "geometry": "adsk::core::Circle3D",
+          "normal": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "center": [
+            10.0,
+            0.9,
+            16.6
+          ]
+        },
+        "entityTwo": {
+          "type": "adsk::fusion::BRepEdge",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/01QvU6DMQwceYguljpb2E7iL5kYECA6MLJWyZekQjAgxHuwMyCxsDKwsTLxMl14AZK0/CRRfD6dz3EIBBiMgrJ6V2rCVF1Ca+YZQyJB63MQFdOSCNS0XU8diW+IwXZG4eNre3C8OH9+Wk6fF2fLRVNI9800h8KloFUy7RLC1KzQSq0mCTNPun9BWxR9xhDthDY5xuRiweqV1BlJc8i7XpEf32+uV0dvh7p62b4+/PSaq3VZKyHXrM1hmjBa8WinWDMFSUoy3m7BADsLLfRxxlR9NiMyvDrcEca3+C8No77kTVnflfnqtqxzvI9wAh6Q90fgFHpZgx0MjuFyJ5E/7ldF40tlv0f+DUWY3maYAQAA",
+          "occurrence": "Top Plate V3:1",
+          "component": "Top Plate V3",
+          "bbox": {
+            "min": [
+              89.65,
+              -92.35,
+              97.0
+            ],
+            "max": [
+              92.35,
+              -89.65,
+              97.0
+            ]
+          },
+          "geometry": "adsk::core::Circle3D",
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "center": [
+            9.1,
+            -9.1,
+            9.7
+          ]
+        },
+        "isMate": true,
+        "isFlipped": false,
+        "parameter": {
+          "name": "d16",
+          "expression": "0.00 mm",
+          "value": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "name": "\u7ea6\u675f 15",
+    "health": 0,
+    "suppressed": false,
+    "index": 22,
+    "relationships": [
+      {
+        "type": "adsk::fusion::GeometricRelationship",
+        "entityOne": {
+          "type": "adsk::fusion::BRepEdge",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/0VQrU6EMRCUGDTmzCZnabK77dcfTTiCQWIv/dlecIRg7hlOEiwJz4FE8QAEh8dgMEjafnCkTXc6me7MFoGBQFtIWmdTsqgSRJQxHlWIPigkqbo6nIgRsGm7fiD2DRGYzlh4/vo8OFmcPz4s3cvF2XLRFNz7FsxBqLe0qNvBqFLCqAzXqhMTkbNzghqczkReRWy+RlJLIGJUluqiKSUGK7PXe9we3R+ujndPb+H17vvjz6tqqegmUS6n5uBD68BVVEI7ucCOizEjuwENpAO00sfp/mM2jTTqGGsm5gdSNrK+kXx1LesSbyOcggdFv5th1a7YYQeDI7icJfzP7VU4/pD3q6l+APt/cuaJAQAA",
+          "occurrence": "Guide Rail:1",
+          "component": "Guide Rail",
+          "bbox": {
+            "min": [
+              89.35000000000001,
+              89.3500028461218,
+              96.99999999999997
+            ],
+            "max": [
+              92.64999999999999,
+              92.65000284612178,
+              96.99999999999997
+            ]
+          },
+          "geometry": "adsk::core::Circle3D",
+          "normal": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "center": [
+            9.1,
+            9.100000284612179,
+            9.699999999999998
+          ]
+        },
+        "entityTwo": {
+          "type": "adsk::fusion::BRepEdge",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/01Qu05EIRAt/YhtJtl64swAc7mVhVHjFpa2G7jAxmhhjP9hb2FiY2thZ2vlz2zjDwjc6wMInHM4zAMCAQajoKze5RIxFhfRmmnCMZKg9WkUFVNJAKre5qeGxFfEYJui8PG1PzhenT8/rYfPi7P1qjqkxU00jZlzRqtk6iaEsYZCK6WYKMw86FJBHRR8wjHYAW10jNGFjMUrqTMSpzHNuQI/vt9cb47eDnXzsn99+Mk1FeuSFkIuSWuEYcBgxaMdQkk0SlSSXrsFA+ws1KO107tqvRnRHqvBWbDt4h81/X1Ou7y9y9PVbd6mcB/gBDwgL0vgtFJqsIGuMVzOFvnTfl3Uv1SW2fk3bMP55ZgBAAA=",
+          "occurrence": "Top Plate V3:1",
+          "component": "Top Plate V3",
+          "bbox": {
+            "min": [
+              89.65,
+              89.65,
+              97.0
+            ],
+            "max": [
+              92.35,
+              92.35,
+              97.0
+            ]
+          },
+          "geometry": "adsk::core::Circle3D",
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "center": [
+            9.1,
+            9.1,
+            9.7
+          ]
+        },
+        "isMate": true,
+        "isFlipped": false,
+        "parameter": {
+          "name": "d17",
+          "expression": "0.00 mm",
+          "value": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "name": "\u7ea6\u675f 16",
+    "health": 0,
+    "suppressed": false,
+    "index": 24,
+    "relationships": [
+      {
+        "type": "adsk::fusion::GeometricRelationship",
+        "entityOne": {
+          "type": "adsk::fusion::BRepEdge",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/0VQq05FMRCUGDTmmk2uZZN99JyeasIlGCT25rTdEhwhGL4BSbAkfAcSxQcQHB6DwSBpe3ikTXc6me7slECAQUeIqsnlZJiDGTo3EYZ5CkhsRYungYWAqrbpO5KpIgbXmBGePj92DlbHD/dr/3xytF5VhbS+mVIwbi1H0noIYYw0o5NSNAoz+3GZwMS5YMroVTI644LzoBljzsl7Z5osLl5v8/Xe3e5m/+bxNbzcfr3/ehW1Qn4w9ClWhynUDFIMI42DD+IlO9dnd6DAGqCWFqf592xK3GuPtRDLA8tntr20dH5h2zxfzXAIEyD/bIFNvVKDDXSO4XSRyD/3p6L+h/K3quobCvvR4IkBAAA=",
+          "occurrence": "Guide Rail:2",
+          "component": "Guide Rail",
+          "bbox": {
+            "min": [
+              -1.6500000000000001,
+              189.3500028461218,
+              256.0
+            ],
+            "max": [
+              1.6500000000000001,
+              192.65000284612177,
+              256.0
+            ]
+          },
+          "geometry": "adsk::core::Circle3D",
+          "normal": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "center": [
+            0.0,
+            19.10000028461218,
+            25.6
+          ]
+        },
+        "entityTwo": {
+          "type": "adsk::fusion::BRepEdge",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/01Qu04EMQws+YhrLF1tETuON1tRIEBcQUl7SjbJCUGBEP9BT4FEQ0tBR0vFz1zDD5Bkl0cSxePRZGzHAAOBVVBS73KJGIuLKHaacIyGUXwaWdnWJICp2qY3DbGviEAao/DxtT84Xp0/P62Hz4uz9aoquPkmM42ZckZRY+vFBmO1QuFSbGQiGnTpoC4TfMIxyIASHWF0IWPxatRZjtOY5lqBHt9vrjdHb4e6edm/PvzUmoq4pMUglaTVYRgwCHuUIZRkRo5quPcuYIGcQA1tnD5Vm82S714NzoSVGv+lrr/PaZe3d3m6us3bFO4DnIAHpOUwnELzqbCBzhFczhL+435Vpn8pL7vn3ygF4PeYAQAA",
+          "occurrence": "Top Plate V3:1",
+          "component": "Top Plate V3",
+          "bbox": {
+            "min": [
+              -92.35,
+              89.65,
+              97.0
+            ],
+            "max": [
+              -89.65,
+              92.35,
+              97.0
+            ]
+          },
+          "geometry": "adsk::core::Circle3D",
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "center": [
+            -9.1,
+            9.1,
+            9.7
+          ]
+        },
+        "isMate": true,
+        "isFlipped": false,
+        "parameter": {
+          "name": "d18",
+          "expression": "0.00 mm",
+          "value": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "name": "\u7ea6\u675f 17",
+    "health": 0,
+    "suppressed": false,
+    "index": 25,
+    "relationships": [
+      {
+        "type": "adsk::fusion::GeometricRelationship",
+        "entityOne": {
+          "type": "adsk::fusion::BRepEdge",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/01QLU8EMRCVGDTmzCRnmWQ+ututJhzBILGXbTslOELO3G9AEiwJvwOJ4gcQHB6DwSBpd+EgbTqvL6/z5pVAgEF7iKrJ5WSYgxk6NxCGcQhIbEWLp46FgKq26SckQ0UMrjE9PH1+7B0tTh/ul/757GS5qAppfTOlYNxa9qT1EMIYaUQnpWgUZvb9PIGJc8GU0atkdMYFx04zxpyT9840WZy93sbtwd3+6vDm8TW83H69/3oVtUK+M/QpVoch1AxSDCP1nQ/iJTs3ze5AgTVALS1O85+yKfFU/xHzA8sXtr62dHll6zxuRjiGAZB/tsCqXqnBBiaO4XyWyB+3U9H0h7JbVfUNt2s5dYkBAAA=",
+          "occurrence": "Guide Rail:2",
+          "component": "Guide Rail",
+          "bbox": {
+            "min": [
+              -92.64999999999999,
+              -92.6500028461218,
+              96.99999999999997
+            ],
+            "max": [
+              -89.35000000000001,
+              -89.3500028461218,
+              96.99999999999997
+            ]
+          },
+          "geometry": "adsk::core::Circle3D",
+          "normal": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "center": [
+            -9.1,
+            -9.100000284612179,
+            9.699999999999998
+          ]
+        },
+        "entityTwo": {
+          "type": "adsk::fusion::BRepEdge",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/01Qu04EMQws+YhrLF1tYTuON1tRIEBcQUmLkk2CEBQI8R/0FEg0tBR0tFT8zDX8AMnu8UiiZGY0sj0hEGBwBsYWfKkJU/UJ1U0TjokENeRRTFwjEah5u586ktAQg3bF4ONru3e4On1+Wg+fZyfrVXNIr5tpGguXgmrk2iWEqZVClVpdEmYebDdBWxRDxjHqgJo8Y/KxYA1G5p2kacxLr8iP7zfXm4O3fdu8bF8ffnpNVX22Ssg1W6swDBhVAuoQa6ZRkpHMsys4YK/Qnh5nTtWzOda5VoeL4Lr9H12yl3xZLu7KdHVbLnK8j3AEAZB3R+C4Ueqwg1ljOF8s8qf9umj+UtntmX8DnL0faJgBAAA=",
+          "occurrence": "Top Plate V3:1",
+          "component": "Top Plate V3",
+          "bbox": {
+            "min": [
+              -92.35,
+              -92.35,
+              97.0
+            ],
+            "max": [
+              -89.65,
+              -89.65,
+              97.0
+            ]
+          },
+          "geometry": "adsk::core::Circle3D",
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "center": [
+            -9.1,
+            -9.1,
+            9.7
+          ]
+        },
+        "isMate": true,
+        "isFlipped": false,
+        "parameter": {
+          "name": "d19",
+          "expression": "0.00 mm",
+          "value": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "name": "\u7ea6\u675f 25",
+    "health": 0,
+    "suppressed": false,
+    "index": 29,
+    "relationships": [
+      {
+        "type": "adsk::fusion::GeometricRelationship",
+        "entityOne": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/62TvYoVMRTHSx/AcpvA1oHknOQk0yqubKPdYiFc8gk2KqIvIyLY2FrY2wiCb+ETbLMvYJLZ8d7D7A4XvDB3cj7+Ob9/chklQGiBJKaC1ZTgZCxRSZNLkoGSkwi2QIhkMSuhmrbrRwS+RVqYXiHx8+b6weOzyy+fz93vZ0/Pz5oC+tys0lR0KdKQwvYCJWNUQRqoFSNorR3NDmwFP9lYJFC20tQMMgZLMqMNGPyUzaRn1s3Vp5dffzz/9fHyz/frby8eLqwUs9EBq0yEprE0yal6kNUQpex9NCYN70ag0OhAtNW3vc0AjcMh9PUgdWN2D+eCue0vqRvruJZ9H3vB8YHuYOB+v+936cS4xlFQMPeXFFmqFU81Tz1PJ3aUgRpHsdyZPXDmDjYsVohbIW6FuBXiVohbMfdYMdzKuFUl4psPr3PJuxpS2b0r6dXbssvhfRCPLoS4EB0hdVuetF8L5gf2nR7c1q5mCfImMFVHMh0ubbXSbSHxDqRZjcITIPnU+5CWqVbIDWt3IO0pkLRC2g0kbSGJmT4VcvO//EdyRyLX1raQ7j+QaqWDY5Cw9ZGsRx35Mf0Faw8wAlsGAAA=",
+          "occurrence": "Bar V3:1",
+          "component": "Bar V3",
+          "bbox": {
+            "min": [
+              85.75000000000001,
+              -10.0,
+              96.75
+            ],
+            "max": [
+              96.25,
+              10.0,
+              96.75
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "origin": [
+            9.625,
+            0.0,
+            9.675
+          ]
+        },
+        "entityTwo": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/62QrU4EMRSFJQaNWXOTtTS5be+0UwthCQaJ3XTa2wQDhIDgGZAES8JzIFE8AMHhMRgMknYGZn+zgSyZyfTm9PR8Z4qgQII20GgdKAYW0TELohqF87UTKDnpZLGSCgGzt/jbSdV5kkBFMfD48b6xOzi4vxvap8P94SA7VMmNGBzLEmlQ549C0TToBamUdKOklNZ0DZKzOkhZC4+ZS9zkBswkAifrKUbvDHesV3+1dbs52r5+eHHPN59vP6ykOaGtWNjQZELtcoJKLBo0lXXKqkjUdifQYGsHZcnwwm//TaNs1ymBfgSaF+T8EZoXzLygpgSE5vTyJHIcJx94fM7h+IzH0V942BkBjKDOFlFC9vKYh+5Vk50ytJqEo86iJlrvwrao6p/iWpWoliSqtRJ1p30n6lajmcTeVa5lxlfNbE9VwJVIWgPZ+8yfkGYJslpAmv9EVquQixf2y2pfkMbZMxMEAAA=",
+          "occurrence": "Guide Rail:1",
+          "component": "Guide Rail",
+          "bbox": {
+            "min": [
+              87.0,
+              -100.0,
+              96.99999999999997
+            ],
+            "max": [
+              95.0,
+              100.0,
+              96.99999999999997
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "origin": [
+            9.5,
+            -10.0,
+            9.699999999999998
+          ]
+        },
+        "isMate": true,
+        "isFlipped": false,
+        "parameter": {
+          "name": "d27",
+          "expression": "0.00 mm",
+          "value": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "name": "\u7ea6\u675f 26",
+    "health": 0,
+    "suppressed": false,
+    "index": 30,
+    "relationships": [
+      {
+        "type": "adsk::fusion::GeometricRelationship",
+        "entityOne": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/62Qv0rEQBDGSx/A8pqFqxd2Z2YnSat4co12h4Vw7F+wURF9GRHBxtbC3kYQfAuf4Jp7ATcJxsvlTCWE7Jf5vpnfbJQAoQWyqCImiraQLjolKUQvLftCIpgI1rHBoITK2TrfKCiz0oLqCov39WrvcDJ/epwWnyfH00lOQD03KF9FHaMkVphfoKRzykqClNCB1rrgdgOToKyMixI4GEkpgHTWsAxoLNqyClTplrVePJw/v51+3M+/XlcvZ/s/LO8CaYtJekbKLM2ySiXIRMw+lKUj8s3uJFAws8iHya2Zz83dECCfG5/YjP4tKO75qvjxi35/sd1v+r7Z9qk/nzbmK+Gu7i5DDMtkfVzeRH9xHZfB3lpxMBNiJsockXXPUZZZtA80TiO7CIhFG8GmBj2zi9fIXq6zcZDbgezSMIakHnuAHFltB5LGbqkGSBxHDlfbgcT/QP79Y78BT0PF9ZgDAAA=",
+          "occurrence": "Bar V3:1",
+          "component": "Bar V3",
+          "bbox": {
+            "min": [
+              -97.3333226442337,
+              0.8910202980041504,
+              96.99999999999997
+            ],
+            "max": [
+              -88.83332264423372,
+              60.89102029800415,
+              96.99999999999997
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "origin": [
+            -8.883332264423371,
+            3.089102029800415,
+            9.699999999999998
+          ]
+        },
+        "entityTwo": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/62QrU4EMRSFJQaNWdNkLU1ub++0UwthCQaJ3Uzb2wQDhIDgGZAES8JzIFE8AMHhMRgMknYGZn+zgSyZyfTk9Mz5bgsChRLaCK91oBhYRscsiWqQrqmdBMVJJwuVQhCQsyXfKqyzUoKKY8Tjx/vG7uDg/m5onw73h4OcwNIbIThWpdKAzh8E6T00kjAl7VEpZU03ASORY62k1RglsUqyqXSUPsZgLbEO7DvWa3O1dbs52r5+eHHPN59vP6ykOYGtWNrgM6F2+QyYWHowlXVoMRK1s5PQwtZOlCXDC789mwbVrlMG/Rg0b6j5X2jeMPMGThkg/OnlSeQ4Tk3g8TmH4zMex+aiETsjIUaizhFZSvayzKJ7cbJTROspcdRFcOL1KWgHxf4pqVWNuKQR12rUnffdqFuPZhr7VLmWmVw1sz01AqxE0hrIPmf+hDRLkNUC0vwnslqFXLywX472BbqXCrATBAAA",
+          "occurrence": "Guide Rail:2",
+          "component": "Guide Rail",
+          "bbox": {
+            "min": [
+              -95.0,
+              -100.00000284612179,
+              96.99999999999997
+            ],
+            "max": [
+              -87.0,
+              99.99999715387821,
+              96.99999999999997
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "origin": [
+            -8.7,
+            -10.00000028461218,
+            9.699999999999998
+          ]
+        },
+        "isMate": true,
+        "isFlipped": false,
+        "parameter": {
+          "name": "d28",
+          "expression": "0.00 mm",
+          "value": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "name": "\u7ea6\u675f 27",
+    "health": 0,
+    "suppressed": false,
+    "index": 31,
+    "relationships": [
+      {
+        "type": "adsk::fusion::GeometricRelationship",
+        "entityOne": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/62QoU4EMRCGJQaNOTPJWZpMZ7rbrYVwBIPEXrbtNMEAISB4BiTBkvAcSBQPQHB4DAaDpN3lgD0OcgkkTfvn79/5ZopAoIFr8MzBxCAqOhFlTIPKtY1TqCVxslhpQsCcLflOUZOVBlOcGm5fnlc2RzvXV2N7t7s9HuUElboRgxNdStbIeSNU3mOrDKXEnrTWtu47EDLGCWtlmaIyopNqK47KxxisNcJBfM96bM/WLlcn6+c3D+7+4vVpxkosCW0lygafCY3LM1AS5bGurCNL0ZiudwMMldNQjgzPq+5mY9Td2Q02Z/C8Uc0b9MVA8IenB1HiNLVBpscS9o9kGtuTFjYmABNockSV39vKMot+0edNEe/eXh/hBZdFUBEFuTjHgwcltwBJsxD+B/KjmvkFiYPQT0gzGOOPSF5qyu8ftmRrb0wRPBhNAwAA",
+          "occurrence": "Guide Rail:2",
+          "component": "Guide Rail",
+          "bbox": {
+            "min": [
+              -87.0,
+              -100.00000284612179,
+              96.99999999999997
+            ],
+            "max": [
+              -87.0,
+              99.99999715387821,
+              104.99999999999999
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "origin": [
+            -8.7,
+            -10.00000028461218,
+            10.499999999999998
+          ]
+        },
+        "entityTwo": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/62Qv0oEMRDGSx/A0iZwdSCZmczutoon12h3WAhH/oKNiujLiAg2thb2NoLgW/gE19wLmN1lj9vbu62EJfmS75v5TVYJEFogiypiomgL6aJTkkL00rIvJIKJYB0bDEqonK3zjYIyKy2ovmHxtVoenBzNXl8mxc/52eQoJ6DuG5Svoo5REivMCyjpnLKSICV0oLUuuJ3AJCgr46IEDkZSCiCdNSwDGou2rAJVumWt5s9Xb58X30+z34/l++Vhx/IukLaYpGekzNIsq1SCTMTsQ1k6It/MTgIFM4u8mVya+aZ5GwLkfeOITessub1Q3Prdsdjyu3rerqe+T3v8rj9t9FfC3T7ehBgWyfq4uI/++i4ugn2w4ngqxFSUOSLrmtMss2g/aJxGriMg5m0Emzvomet4jezl9CCHXW4Hch2CMST1eg6QI6PtQNLYK9UAiePI4Wg7kPgfyP0/9g9VXDrXmAMAAA==",
+          "occurrence": "Bar V3:1",
+          "component": "Bar V3",
+          "bbox": {
+            "min": [
+              -88.83332264423372,
+              0.8910202980041504,
+              96.99999999999997
+            ],
+            "max": [
+              -88.83332264423372,
+              60.89102029800415,
+              105.49999999999997
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "origin": [
+            -8.883332264423371,
+            3.089102029800415,
+            10.549999999999997
+          ]
+        },
+        "isMate": false,
+        "isFlipped": false
+      }
+    ]
+  },
+  {
+    "name": "\u7ea6\u675f 28",
+    "health": 0,
+    "suppressed": false,
+    "index": 32,
+    "relationships": [
+      {
+        "type": "adsk::fusion::GeometricRelationship",
+        "entityOne": {
+          "type": "adsk::fusion::BRepEdge",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/02Qu0qEMRCFSx9im4GtBzKTeyeKKxZaWNguuUzETkR8A30EG0HwQaxExDexsrGzMvl/XZeE5OTwMTMnChgItANVrVPZEXK0jCZ4wkBNo0+luhZ1SzGA6uzg1VAcuiIww3Hw8vW5s784enpc+veTw+WiEzzqVlWikAgap3Q/WGHOKqHh1nRmIvJunqA59j5wQy02o2kcMWlTUBWJZNhLq37udXpz9/G22n19frjdS8ff93+9OlGdlN6r2IjG1oyxuIDBWamSpLWkptkNaCBroF8jzpRqZNOKp1pDzgYNfOs5Z5d6LusrKReXsq7pOsEBBED63QwrGH/V5RCTR3A2I/zvbSg1fSlvVqd+AF9UtgiYAQAA",
+          "occurrence": "Rack:1",
+          "component": "Rack",
+          "bbox": {
+            "min": [
+              -61.7,
+              4.300000000000002,
+              94.25
+            ],
+            "max": [
+              -58.3,
+              7.7,
+              94.25
+            ]
+          },
+          "geometry": "adsk::core::Circle3D",
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "center": [
+            -6.0,
+            0.6000000000000001,
+            9.425
+          ]
+        },
+        "entityTwo": {
+          "type": "adsk::fusion::BRepEdge",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/21Qu0pEMRAt/QDLbQa2Hkgmk9zcWlS20W6xEJY8JmIn4teICDa2FvY2guBf+AXb7A+Y5O6CF4Qwc87kMHNmFBBoMA5GMYUlDBglKuQsCYNLAxqyQiE6a7ICVbVN3xH5ijRwqzj43G2PTharl+fl8H1xvlxUBbW+WaVRtAiyU6YGUhijCshUiomktR7c5MAW8qONguSyRS6ZMAbrMBsbTPBj5lFPs3brp+vXj8uvx9XP+/bt6vgwK8XMOpiCyRmus7TDsXjCws6l7H1kTt07gwHSDC2Bhb5H280oqvkPdTOq1ZzynPruo8GpMOzlBzrdTfKNbO4l3d7JJoeHAKfgAfX+EZxB61NhA72mYT1J/vtU3QD1OGX6Bcc1bSLUAQAA",
+          "occurrence": "Bar V3:1",
+          "component": "Bar V3",
+          "bbox": {
+            "min": [
+              -61.7,
+              57.24172717630863,
+              94.49999999999997
+            ],
+            "max": [
+              -58.3,
+              60.64172717630862,
+              94.49999999999997
+            ]
+          },
+          "geometry": "adsk::core::Circle3D",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "center": [
+            -6.0,
+            5.8941727176308625,
+            9.449999999999998
+          ]
+        },
+        "isMate": true,
+        "isFlipped": false,
+        "parameter": {
+          "name": "d29",
+          "expression": "0.00 mm",
+          "value": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "name": "\u7ea6\u675f 29",
+    "health": 0,
+    "suppressed": false,
+    "index": 33,
+    "relationships": [
+      {
+        "type": "adsk::fusion::GeometricRelationship",
+        "entityOne": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/52Ty6rVMBSGhz7EmQSOIgiBrKxcp4pHnOjM6aa5FC+gIvogvoDgUzhXJ76Fc0EHvoBJs+vebdLSbrIv6d+Vf31/mjLCCRBUJDrZaSE9ZUZ3VMTe0o5hoCh6EwBRdkoSlmpzPcszbtIMiMiKIt/+/r714Orx50/X+seTR9dXqYJn38C8jRAjFYph+uGMOsdSB9736DgAaFUIRBSeR50IrEiV0XtqdReoiUpob2zPnC69bv98ee/rnaffP/557l59+XV37AXgAgsWqdGYM3Rp5rxLDa1SzoZe+cIuCBIOSpH0D7n9kCIPHDJSZEPEky4XdLWgiwVdL+hmQbdNHcsTaOgw0zP5nDFrc46szZmzNt+P3GO+F7mu1XfCyIh78+F1iOHQdz4e3kX/4m08hO59R+7fEHIz7ABNB0qSh2meZuXDT7fy5Kg9KyU4aHy8Oa0qh/X0YPN3sg6qdTiuy0cEjiNfryHxBpKorPm59SLSjihrSKKBJCtrcW5dspYGl0ZZQ5INJFVZy9paDOPSKGtIqoGkK2tVW5frS6OsIekGkqmsdX1MG2dpR5Q1JLOGhJMe07SNXdoRZQ0JG0g7XuZLozSQ7GTRf+sZrx0dx1PJjzQNR2CbLIHt8YRtnnDuCWej5cm3efLac/HNBNzmiXs4xTZPsYdTbvOUC57/AN3i1+p1CQAA",
+          "occurrence": "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder:1",
+          "component": "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder",
+          "bbox": {
+            "min": [
+              -3.6981230895426256,
+              -5.000000000000125,
+              115.13270369943103
+            ],
+            "max": [
+              8.30187691045759,
+              5.0000000000001235,
+              115.13270369943103
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            -6.642507221835594e-17,
+            6.7076093941414e-17,
+            -1.0
+          ],
+          "origin": [
+            0.8301876910457588,
+            -0.49999999999998657,
+            11.513270369943104
+          ]
+        },
+        "entityTwo": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/42TvUoEMRSFSx/AcpvA1oHk3iQzaRVXttFusRCW/IKNiujLiAg2thb2NoLgW/gE2+wLmGRcmewOw8Iwc5Nzcr9zB8IIEE5QER0wimAaaoNlVPjgqFGuoQgygLFKomeEJW/2lwraVHEi8o4in+vVwfFk/vI8bb7PTqeT5IDc1zOnAw+BCsUwvYBRa5mhAmJEC5zzRnUJZIRWSxsoKC+piB6oNVJRj9KgabUXmnes9eLp8vXj/Otx/vO+ers43LCc9YIbjNQpFInFFdWxBRqFUs63rRXCleyCIGm0JvmT4GWOPBuiKL3KWN1GtveWfKNjreO2Lmtdbuuq1lVPT4GA0N1I2NvoLWUZyd48XPvgl9G4sLwL7uo2LL25N+RoRsiMtMlCc4yTVKaie6Aopfy3AFl0FqxFqFwZWflwI/Md3wASxpCiEv/tO8iRaANIsRcSx6cciTaAxDHkyA/bN1pGyoqoKg/fdBoW+8e7u83K7eZ/txx+AeMM2ukdBAAA",
+          "occurrence": "Bar V3:1",
+          "component": "Bar V3",
+          "bbox": {
+            "min": [
+              -9.525000000000002,
+              43.416727176308626,
+              104.74999999999997
+            ],
+            "max": [
+              9.525000000000002,
+              62.46672717630864,
+              104.74999999999997
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin": [
+            0.0,
+            5.294172717630863,
+            10.474999999999998
+          ]
+        },
+        "isMate": true,
+        "isFlipped": false,
+        "parameter": {
+          "name": "d30",
+          "expression": "0.00 mm",
+          "value": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "name": "\u7ea6\u675f 30",
+    "health": 0,
+    "suppressed": false,
+    "index": 34,
+    "relationships": [
+      {
+        "type": "adsk::fusion::GeometricRelationship",
+        "entityOne": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/51SS0oEMRBdeojZFIwiCIEklc5nqzjiRnduh/waP6AiehAvIHgK9+rGW7gXdOEFzMcebaadYSRNd+XlvapXqabAgQFKiK6xSjSeUK0sEbE1xFIMBEWrA0NsrGyAJm7m0xxxnSIGIiMSnj7f13ZG+/d3Y/VysDceJQbPeQP1JrIYiZAU04tT4hxNFXjbouOMMSWrAxGF51ElB0YkZvSeGGUD0VEK5bVpqVO11vrr6dbjxuHz7cexO3t42+xqMeYCDQaJVph7sCly3qWCRkpnQit99S4AQTUC0qdJxUsPeYnSIUFaGvzB8Q+8GcSx3NAQzn/jFNzFzXmIYdpaH6dX0Z9cxmmw1xa2JwAT0IlC8gXvpjAF9eHlpIQzCoejSsGC8e6wz6LFlyhTY98eezrs0WcJOl3tue4HLM1EOGBphdQ9nZjTYafL46qLl90iS2LA0gqph3V87nZZ+bOwTHqZJb7I0vLU/xz4FyGQNQ/wAwAA",
+          "occurrence": "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder:1",
+          "component": "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder",
+          "bbox": {
+            "min": [
+              -2.091809526086019,
+              52.01718185842048,
+              103.94999999925494
+            ],
+            "max": [
+              -2.091809526085846,
+              60.01718185842048,
+              104.74999999999994
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            1.9616253066345728e-14,
+            -9.469092783561028e-17
+          ],
+          "origin": [
+            -0.20918095260860403,
+            6.1017181858420475,
+            10.474999999999994
+          ]
+        },
+        "entityTwo": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/62RvUoDQRDHSx/AMs1C6oXdmdnJXasYSaNdsBDCfoKNiujLiAg2thb2NoLgW/gEafIC7u0ZzJKPKnDszuz/P/Ob4ZQAoQWyaCMminYkXXRKUoheWvYjiWAiWMcGgxIqezt/iaDJkRbUvbD4XMwPjgeTl+fh6PvsdDjIDuj6BuXbqGOUxArzAUo6p6wkSAkdaK1H3E9gEjStcVECByMpBZDOGpYBjUXbtIFa3bMW06fL14/zr8fJz/v87eJwyfIukLaYpGekzNIs29SATMTsQ9M4Il9mJ4GCWxb5Mrk0803ZDbFTV1Jd7rJn/0CFVdauCmiloOhc67yim5WGCnp9mXKValWnVKdNWcbdPFyHGGbJ+ji7i/7qNs6CvbfiaCzEWHQm2Q14ksMc9B/8K13w9zbtLViLULk6ZOXDpazWfLuQuAFJa61wD8i66zYkVK415I7RNiBhH8jtP+AXakVH4bYDAAA=",
+          "occurrence": "Bar V3:1",
+          "component": "Bar V3",
+          "bbox": {
+            "min": [
+              6.3,
+              47.64172717630863,
+              94.49999999999997
+            ],
+            "max": [
+              6.3,
+              58.24172717630863,
+              104.74999999999997
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "origin": [
+            0.63,
+            4.764172717630863,
+            10.199999999999998
+          ]
+        },
+        "isMate": true,
+        "isFlipped": false,
+        "parameter": {
+          "name": "d31",
+          "expression": "0.00 mm",
+          "value": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "name": "\u7ea6\u675f 31",
+    "health": 0,
+    "suppressed": false,
+    "index": 35,
+    "relationships": [
+      {
+        "type": "adsk::fusion::GeometricRelationship",
+        "entityOne": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/51RO0oEQRANPYRJwSqC0NDd1dOfVHHFRDPTpX+DH1ARPYgXEDyFuZp4C3NBAy9g9fS667AfZen5vKl5r+pVFQcJAlBDDo03qomMW+OZyq1jnmNiqFqbBGLjdQOcuIXPC5KWkABVIhqevz7WdtcPHu4H5vVwf7BODFnyJh5dFjkzpTnSQ3IWAqcKsm0xSCGE0dWByirKbMiBU8TMMTJnfGI2a2WidS0PptbaeDvbfto8ern7PAnnj+9bP7WECIknh8waLD14QiEGKui0Di61OlbvChBMo4BeDRXveqAMtS9gyCuYxOXcuAS3gC8W8PF3nEO4vL1IOY1aH/PoOsfTqzxK/sbDzhBgCJYorAx4jyCBesnpnwLGseNKwWmsx5IF1O2V3rHrabEOewn4eM9Vp7p7mSVcZunv1D3dhK5mdGWNojvYjXaOpb5Irpy6p+Mzut50xfiU7zmW5DJLqy7u/5a+AVS9LIDwAwAA",
+          "occurrence": "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder:1",
+          "component": "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder",
+          "bbox": {
+            "min": [
+              -4.700000000000001,
+              49.41394558548928,
+              103.94999999944098
+            ],
+            "max": [
+              5.299999999999994,
+              49.41394558548928,
+              104.74999999999997
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            -2.012279232133097e-15,
+            -1.0,
+            -5.319830613361119e-17
+          ],
+          "origin": [
+            0.6299999999999996,
+            4.941394558548928,
+            10.474999999999998
+          ]
+        },
+        "entityTwo": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/62RvUoEMRDHSx/A8prA1YFkZpLdbRVPrtHusBCOfIKNiujLiAg2thb2NoLgW/gE19wLmGQ93HAf1cGSzOT/n/nNsIIBkww16wJGCqbhNljByQfHjXYNR1ABjNUKvWAiebO/RNCmSDLKL5p9LhcHx6Ppy/O4+T47HY+SA3JfL1wXZAictMB0gODWCsMJYkQLUspG9xOoCG2nbOCgveIUPXBrlOYelUHTdp462bOWs6fL14/zr8fpz/vi7eJwxXLWkzQYudNIiSU172ILPJLWzretJXJldmLIdKdZulQqLVvk3RCzOkhlucue/QMVVg7rAhwUFF3VuhroatBQQK+vUl2lUtQp1WlblrE3D9c++Hk0Lszvgru6DXNv7g07mjA2YdnE80YnKUxB/8G/koO/t1lvwVqEypWRlQ9Xsljz7ULiBiSttcI9IOuu25BQudaQO0bbgIR9ILf/gF/6EVfltgMAAA==",
+          "occurrence": "Bar V3:1",
+          "component": "Bar V3",
+          "bbox": {
+            "min": [
+              -6.3,
+              47.64172717630863,
+              94.49999999999997
+            ],
+            "max": [
+              6.3,
+              47.64172717630863,
+              104.74999999999997
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "origin": [
+            -0.63,
+            4.764172717630863,
+            10.199999999999998
+          ]
+        },
+        "isMate": true,
+        "isFlipped": false,
+        "parameter": {
+          "name": "d32",
+          "expression": "0.00 mm",
+          "value": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "name": "\u7ea6\u675f 32",
+    "health": 0,
+    "suppressed": false,
+    "index": 37,
+    "relationships": [
+      {
+        "type": "adsk::fusion::GeometricRelationship",
+        "entityOne": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/41QS0oEMRBdeojZFIzgKpBUqpP01s8Ms3HpdsgXBFERBa/gJQTP4soDeA03s9GVJumxmWaaZqDp+r2q9144IAiQCqJOAb1UzImmZeSEYsZIYiqEINByZzACz9iC5yVDkzMBVDoK3jdfR2ez1dvrXH9cLuezjMByN3DfRhEjI8Vl/iFnznHLCFOSDoUQWnUKfOZphNTMKk6MTFOQ2jJJjU5KmaYoqFzHUv98b1a/L+fLk09/8/zP5XQkbENi2QdnxBPPHpRnRlAUydvWCl+1E0hQmkMOTV4t/NWbbEyOO2VbY3XdNahyVduDBdpZyHOsFDuI3UbBSKiPVxtye2NbEg5LVSW7u6fbEMM6WR/XD9Ff38d1sI8WThcACygnWJFxkdOcdB/WSU17CMJVB5G1h4NhDy+UA5wcjPuFghuh7I/hCCXtUeIo5YS0EUqactkP5Z76Q6VNuZQjlBMPdqC0P9h3IlqcAwAA",
+          "occurrence": "Pen Holder V2:1",
+          "component": "Pen Holder V2",
+          "bbox": {
+            "min": [
+              -1.0920164833921158,
+              1.1000000000000005,
+              -4.647871495087157
+            ],
+            "max": [
+              1.0920164833920913,
+              1.1000000000000005,
+              13.352128504912882
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            -4.447941772497139e-16,
+            1.0,
+            1.1728242499043567e-30
+          ],
+          "origin": [
+            -0.1092016483392092,
+            0.10999999999999995,
+            0.43521285049128666
+          ]
+        },
+        "entityTwo": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/71TS0oDQRBdeohsClQEoaG7qqd7eqsYcaM7t6F/gx9QET2IFxA8hXt14y3cC7rwAnb3ZMYkThaKSIXkpeb1e6+qEw4IAkhBdJXVsvKM19oyGRvDLKfASDZ1EESVVRXwxM18nhHWCQmQuaPg8eNtZXu0d3e7qp/3d1dHiYFZN3BvooiRScUpvSFnzvHkgE1DDoUQWrUJZJQeo04JjEzM6D0z2gZWRyW1r03DnW691l5ONh/WD55u3o/c6f3rRuclhAs8GGK1pjyDTch5lwyNUs6ERvk2uwSCWktIH9m8zEBFJU/IiJcBoXTlQi9zEUyq730q6sP8eglfzPY5uPPrsxDDpLE+Ti6jP76Ik2CvLGyNAcZFheWl7ySYQPvC8qTAnoJw2FLoq5cBdqDQ2xtV5VYRqlLTc3L+XK9OHZCtQD6abq+UKoXTb10NZJXDWf/Oc1iwt60WtoAzAjQtNd0HlhoYYj7nsoWLuc3z8qdRiYS90X9kxeGF/zbrT39Unxiotj1oBAAA",
+          "occurrence": "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder:1",
+          "component": "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder",
+          "bbox": {
+            "min": [
+              -0.8180339887499466,
+              53.64172717630862,
+              105.74999999981497
+            ],
+            "max": [
+              1.4180339886721427,
+              53.64172717630862,
+              114.70000000049038
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            2.012279232133094e-15,
+            1.0,
+            5.319830613360549e-17
+          ],
+          "origin": [
+            -0.08180339887499984,
+            5.364172717630862,
+            11.474999999999998
+          ]
+        },
+        "isMate": true,
+        "isFlipped": false,
+        "parameter": {
+          "name": "d33",
+          "expression": "0.00 mm",
+          "value": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "name": "\u7ea6\u675f 33",
+    "health": 0,
+    "suppressed": false,
+    "index": 38,
+    "relationships": [
+      {
+        "type": "adsk::fusion::GeometricRelationship",
+        "entityOne": {
+          "type": "adsk::fusion::BRepEdge",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/21RO0oFQRAMPcRLGp4iCAM9073ziUXFRDNTmd/6S0S8iBcQPIW5mngLc0EDL2DP7D7wyaOXnaKmuqp7F8GABrJQ0xAdD1mhd1FxHYOKSEURj75ooiHaAVC0TY8NGS9IAzfGwuvP19b+4vjpceneT46WC1GY5lswh6prVWyR5GVQpYSSYMaRktFaOztNwJWzqU4mCCzKmrMKLhblq2WXfRgxuSlr++N672Xn9O3h+zLdPH/urrK0TgVLIOUdtR2ioJSTBAZrUyijzdPsDASkNcgxSHjfgbpL21AR9gWhs/yPa1oDQWoz7zfw1OEfHqGWi3p+V/PVbT0v8T7CgXQqPT8GDruRwAZm7myS0IbLBkwD2H+KFVGLnWru4/U+WgFec8K+B8+1srDyoVq1O/MLx2/QazUCAAA=",
+          "occurrence": "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder:1",
+          "component": "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder",
+          "bbox": {
+            "min": [
+              1.4180339886721405,
+              53.64172717635209,
+              105.74999999981497
+            ],
+            "max": [
+              1.4180339886721427,
+              53.64172717635209,
+              114.70000000049373
+            ]
+          },
+          "geometry": "adsk::core::Line3D",
+          "startPoint": [
+            0.14180339886721405,
+            5.364172717635209,
+            10.574999999981497
+          ],
+          "endPoint": [
+            0.1418033988617571,
+            5.364172717625178,
+            11.470000000049371
+          ]
+        },
+        "entityTwo": {
+          "type": "adsk::fusion::BRepEdge",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/2WQPUpEMRDHSw+xzcAKVgOZzLwkr/Zj2cbSdsmnCBYiFl7BSwiexcoDeA2bbbTSJO8t7EMIma9fZv4TBRoI2EC2JenIBgMNI0ogg86xoEkpkfYqOJ1BVbbxqnnaVY9AWsbA+/7r5Hy1fXtd24/rzXpVCd36JhXHTDmjGMX10gpDUB5Fl8JBE5E1k4JY5wzEFr1RguKGRlqPLIMtxrihKeizTtn+fO+3vy8Xm7PPeP98mBVsFj2mgnUPhaKKqjuYiI4kU4l+9BS7dgEGbQxU0+S3+X03Hly1R+HYW/ctF3U5qjP0f+gJnutzKHoZmm77J07vpcvJ6TbvHnO8e8i75J88XIIDpPlouILWtrrNmXM3E8I9pw/FJdV6Lzj6x/HM/QFe+nkMCAIAAA==",
+          "occurrence": "Pen Holder V2:1",
+          "component": "Pen Holder V2",
+          "bbox": {
+            "min": [
+              1.6285796816604496,
+              53.64172717630862,
+              95.71337836980814
+            ],
+            "max": [
+              1.6285796816604976,
+              53.64172717630862,
+              113.71337836980817
+            ]
+          },
+          "geometry": "adsk::core::Line3D",
+          "startPoint": [
+            0.16285796816604975,
+            5.364172717630862,
+            11.371337836980818
+          ],
+          "endPoint": [
+            0.162857968166045,
+            5.364172717630862,
+            9.571337836980813
+          ]
+        },
+        "isMate": true,
+        "isFlipped": false,
+        "parameter": {
+          "name": "d34",
+          "expression": "0.00 mm",
+          "value": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "name": "\u7ea6\u675f 34",
+    "health": 0,
+    "suppressed": false,
+    "index": 39,
+    "relationships": [
+      {
+        "type": "adsk::fusion::GeometricRelationship",
+        "entityOne": {
+          "type": "adsk::fusion::BRepEdge",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/3VSO04DMRAtOUSakYJENZLH47W9NZ8oDSVt5LW9CIkCIQquwCWQOAsVB+AaNGmgghknGyUIpJX9ZubtezO2DVggYA81jMVm9jhQ16MbyGOM7NCXUsgmM0RbwQhX+UaRjYIInGY8vK4/jk5ny5fneXi7XMxnwrCqW0zuK9WKzhuWxRocBpPQ2XHkwRJR8JsOsvh0xAGTNw5d7JQZErLrwuh97LSD5nXM4etzvfx+OlucvOfbx8lrCNXZvowocxh0ZjQyg88YyVUac+oT5da7AxY+g2ydmMvf2KaSPjg2NYV7ib2wl52hHcRBfRs6exj6Sa47rE8h/7Kb6rxXN1DLdV3d13xzV1clPSQ4B7VF0s/CBehdCFRgN7krgag6u5wCnkCj04GO2d6vno7VE2rr3zo7N/efjr4MVWrvA+wPQZVksGkCAAA=",
+          "occurrence": "Pen Holder V2:1",
+          "component": "Pen Holder V2",
+          "bbox": {
+            "min": [
+              -8.67398249474724,
+              45.05841240275405,
+              101.15934529900542
+            ],
+            "max": [
+              9.326017505252791,
+              61.54172717630193,
+              101.15934529900542
+            ]
+          },
+          "geometry": "adsk::core::Arc3D",
+          "normal": [
+            -2.63677968348474e-16,
+            0.0,
+            -1.0000000000000007
+          ],
+          "center": [
+            0.03260175052527757,
+            5.254172717630193,
+            10.115934529900542
+          ],
+          "startPoint": [
+            -0.4673982494747234,
+            4.505841240275405,
+            10.115934529900542
+          ],
+          "endPoint": [
+            0.5326017505252783,
+            4.505841240275404,
+            10.115934529900542
+          ]
+        },
+        "entityTwo": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/52Uv4oVMRTGSx/AcpvA1oHknJNM0iqubKPdYiFc8hdsVERfRkSwsbWwtxEE38In2GZfwEnG4U7uzM0Oci83J/m+/L4kMzeCAZMMNbMJMyU3cJ+84BRT4E6HgSOoBM5rhVEwMXqLv1ZgxkoyKiOa/by7ffD44vrL58vh97OnlxejAwo3imCTTImTFjj+gODeC8cJckYPUspBTytQGYxVPnHQUXHKEbh3SvOIyqEzNpKVU9bdzaeXX388//Xx+s/3228vHs5ZwUeSDjMPGmnMkprbbIBn0jpEYzxRqGsnhkwqNKy0ZRN1X2V3KKnSxlJPA4MZ20XXzjotJiy6qrZHYJ2/nDAD6RSoWqBaAJcLmnV9qmOr4xkdWx1Xuml1e6ITNDphPVL/5sPrmOIhu5AO71J49TYdonvv2KMrxq5YYXJZDvvJWI/V9IWjVIp/YzeTBY9jjQtKUTK3fdhMKL5eJPYi16jGR6ul4Z5I2ojsoLZ9sGeXrelc5BrV+NT5B7ARqXqRHVTj0yuf6kTqXmQHte0b9hzssCtyjWp8sFra8L/PsoPa+2fqvbFVkTMKjmOLzcl6TUyfqd8j2g2i7RChXqjdu0NsIKW4j/kX+iFerQEHAAA=",
+          "occurrence": "Bar V3:1",
+          "component": "Bar V3",
+          "bbox": {
+            "min": [
+              -20.0,
+              37.94172717630863,
+              109.24999999999999
+            ],
+            "max": [
+              20.0,
+              67.94172717630863,
+              109.24999999999999
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin": [
+            0.0,
+            5.294172717630863,
+            10.924999999999999
+          ]
+        },
+        "isMate": true,
+        "isFlipped": false,
+        "parameter": {
+          "name": "d35",
+          "expression": "0.00 mm",
+          "value": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "name": "\u7ea6\u675f 35",
+    "health": 0,
+    "suppressed": false,
+    "index": 41,
+    "relationships": [
+      {
+        "type": "adsk::fusion::GeometricRelationship",
+        "entityOne": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/41Qu0pEMRBtBD9im4HFciCZvO4tVVwRYRvB9pKbTMBGZdEfsLS1F7b0O6ys/AQLext/wMndp4uFZCZzODnMmYkCAg3GQ/LWMReNLgZGqzxhzC1hyi6UphAVDqBEW/WqImoEabCV8fD6/bV/PDqbP4/D2/R0PBIF1b5ZpZY1S0uvjFyksO9VREulmJ601sEvJ0hRXAthIeNlAuOwiSlgNmyiqMmppdf55/SgeT+cPzztvcw+Hi9WXon6ZLONyOQ0Ws0RW5VbzI3K2ZnW9VyG2S0YoNaAFCPmEn7YzSg9VImwS7gtQkF/c3+dOXclJu5mnK5uucvxLsLRBGACjUiw/tWJQAGLoM1LBQOn4XIhoQ23VtW9aq6OXufi1In+cKBfTXYc1vb0T4cf0WiYliMCAAA=",
+          "occurrence": "Pen:1",
+          "component": "Pen",
+          "bbox": {
+            "min": [
+              -10.062366953111948,
+              -53.6570738335239,
+              2.8834464240643043
+            ],
+            "max": [
+              -0.06236695311194751,
+              -43.6570738335239,
+              114.88344642406432
+            ]
+          },
+          "geometry": "adsk::core::Cylinder",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin": [
+            -0.5062366953111948,
+            -4.86570738335239,
+            5.888344642406431
+          ]
+        },
+        "entityTwo": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/6VSS2ocMRBd5hCzEdiQlUD1kdS9je0ZZpNltoNaUkMg2MHY4Cv4EgafxSsfwNfIxptklejTzYxMM+CY6m5V1Xt6VdWSEihAkBHRjgE9GTmA7iUPYGTXEUsTQgB0augwCpW4ma+yh13yQHDOGPH0+uvT2Wr7+HBin79uTlaJgVk3KN9HiFGyUZQ+qOQwKCcZx5EGBABragc+1dFAVjqjWHKnM9M6SaztaEyncwel1inZP79ft3/vzzefX/yPu7nWYCNjH0aZ5lCS1ajSDMbLDjjC6F3vwJfeWZDoyYq0mLQ11y+zkcG0HoRUpJOrp4Sp+BzaGacWp7c4tzgf4CTKXy0J6io+hYxtaGY6tHRo6XBAV2K4ur0MMexG5+PuOvrvP+MuuBsnvqyFWIssIfNEF8lNTn1wj2Rnyn2rFNrnGhZmR5UGdBpxb8v7qBFQ5WZxORueRsCkg2WlYsdapGMtvr9Uo0PNhI1OvUx1F5ZXT54udqxlXGj5A6X+93QWWuRmN8zSS+CsWK3GC4r6mKJeVIRi5VD+AfomrfGnBAAA",
+          "occurrence": "Pen Holder V2:1",
+          "component": "Pen Holder V2",
+          "bbox": {
+            "min": [
+              -4.873982494747231,
+              -2.6582728236980646,
+              109.2499999999999
+            ],
+            "max": [
+              5.526017505252792,
+              7.741727176301927,
+              121.24999999999993
+            ]
+          },
+          "geometry": "adsk::core::Cylinder",
+          "axis": [
+            -2.6367796834847394e-16,
+            7.511126783089069e-33,
+            -1.0
+          ],
+          "origin": [
+            0.032601750525277945,
+            0.2541727176301931,
+            11.524999999999993
+          ]
+        },
+        "isMate": true,
+        "isFlipped": false,
+        "parameter": {
+          "name": "d36",
+          "expression": "0.00 mm",
+          "value": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "name": "\u7ea6\u675f 36",
+    "health": 0,
+    "suppressed": false,
+    "index": 42,
+    "relationships": [
+      {
+        "type": "adsk::fusion::GeometricRelationship",
+        "entityOne": {
+          "type": "adsk::fusion::BRepEdge",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/02PvUpEQQyFG8GH2CawWAaSzM+dW4qoiLCNYLvMncksdrL4BJa29sKWPoeVlY9gYW/jCzgze/2BITlzOORLCAQYjIfkrVMtjC4Oipa8YMyjYMpuKKGIFB2AarblqSkJVTHY5nh4+fo8PFlc7J6Ww+vqfLmoCWlzM6VRWetIT6YWIZwmimilFDMJMw9+3iDFSi2CRYyvGxiHIaYBs1ETa1oczazLj9VReDve3T8ePG/fH65+WEmmZLONqOIYLWvEkfKIOVDOzoxu0tJ3t2CArYHa2jm9cL/O0L53S/5ZBJo3ut5qurnVdY53EU4hAPL8BM7ql5psonsM1/uI/Hm/KerMPXmmfwOyDciSjQEAAA==",
+          "occurrence": "Pen:1",
+          "component": "Pen",
+          "bbox": {
+            "min": [
+              0.07601750525278027,
+              2.291727176301931,
+              8.121705055236745
+            ],
+            "max": [
+              0.5760175052527803,
+              2.791727176301931,
+              8.121705055236745
+            ]
+          },
+          "geometry": "adsk::core::Circle3D",
+          "normal": [
+            -1.487592667771983e-80,
+            -7.511126783089066e-33,
+            1.0
+          ],
+          "center": [
+            0.03260175052527803,
+            0.2541727176301931,
+            0.8121705055236745
+          ]
+        },
+        "entityTwo": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/41Ru0pEMRAtbe23GdhOCSSTyeM2IoorNpZit+QJgqiINgp+imBhZSl+gZX4Lzb+gMldXW50WRcuuWdyzpwzSTggCJAacsgUsrZMIHJGVkXmKAnmbOqCNjkbboEXbdXzitAWJIDqjobXz4+13dHBw/3YvB3uj0dFgdU38tAlkRIjzWVZirn33DHCnKVHIYTRswkwkPIkHYtWR0bcOmY9RuZNjE5Kh5i+s94np8e369s3L4/PT1t3G5s/WZprYxwFxrkzrLhZ5juVmdKpQ+6S00H3sxNI0FZA+akS3p+jnk1y7NkKBxuDUjaloLZU/ST9pTTdNOjued3y+jevWl4NeA7+/PospjjNLqTpZQonF2ka3ZWDnQnABOozsZq5V2ABsw97podzCcLRTCIXkBVgBTVysU42DVW3IFKuFPnXqtHNaVolkpZFLrFqdNRcwn+RuCxyidWKD/AFLXfzuKcDAAA=",
+          "occurrence": "Motor Case V2:1",
+          "component": "Motor Case V2",
+          "bbox": {
+            "min": [
+              -97.10000000000001,
+              -97.10000000000001,
+              0.0
+            ],
+            "max": [
+              -52.5,
+              97.5,
+              0.0
+            ]
+          },
+          "geometry": "adsk::core::Plane",
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "origin": [
+            -7.4799999999999995,
+            0.019999999999999574,
+            0.0
+          ]
+        },
+        "isMate": true,
+        "isFlipped": false,
+        "parameter": {
+          "name": "d37",
+          "expression": "0.00 mm",
+          "value": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "name": "\u7ea6\u675f 37",
+    "health": 0,
+    "suppressed": false,
+    "index": 43,
+    "relationships": [
+      {
+        "type": "adsk::fusion::GeometricRelationship",
+        "entityOne": {
+          "type": "adsk::fusion::BRepEdge",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/02Qu0pEMRCGSx9im4GtBzKTeyeKKxZaWNguuUzETkR8A30EG0HwQaxExDexsrGzMjlnXSUh+fPzZW4KGAi0A1WtU9kRcrSMJnjCQE2jT6W6FnVLMYDq7ODVUBy6IjDDcfDy9bmzvzh6elz695PD5aITPOJWVaKQCBqndD9YYc4qoeHWdGYi8m6uoDn2PnBDLTajaRwxaVNQFYlk2Eurfs51enP38bbafX1+uN1Lx9/3v7k6UZ2UnqvYiMbWjLG4gMFZqZKktaSm2g1oIGugX6OdqavRm1Y8xRpyY/TJ/H/66b/Uc1lfSbm4lHVN1wkOIADSZjOsYMyqyyEmj+BsRvjP21JqGilvV6d+ABDr9ciYAQAA",
+          "occurrence": "Rack:1",
+          "component": "Rack",
+          "bbox": {
+            "min": [
+              -61.7,
+              45.24172717630863,
+              94.49999999999997
+            ],
+            "max": [
+              -58.3,
+              48.641727176308635,
+              94.49999999999997
+            ]
+          },
+          "geometry": "adsk::core::Circle3D",
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "center": [
+            -6.0,
+            4.694172717630863,
+            9.449999999999998
+          ]
+        },
+        "entityTwo": {
+          "type": "adsk::fusion::BRepFace",
+          "entityToken": "/v4BAAAARlJLZXkAH4sIAAAAAAAA/21Pu0pDQRAt/QDLNAOpB3Znd+fe2ypG0mgXLISwT0ijIvozIoKNrYW9jSD4F35BmvyA+0gwF8K97Jkzc2bOjAACCYphiCrpaDt00QnUIXq07DtUZCJZx0YFASJri75G1OdIgi4Zhq/N+uh0Mn99mXY/F+fTSVZQmRuEH6KMETULlR8S6JywqCkl5UhK2XHbwCTqB+MiEgeDOgVCZw1jUMYq2w9BD7J5bRbP12+fl99P89+P9fvV8c7Lu6ClVQk9K529JOOQesKkmX3oe6e1r7trUKByQ4HcWvzrbYop4x5tWO9sCc5o9hJi27CjPKJSjKke074u424fb0IMy2R9XN5Hv7qLy2AfLJzMAGZQRFgOP8thDtpP/5US1JyERZMcKorqStuv8QMTadckDkwcF0W9hOrbkP4AuRzgU04CAAA=",
+          "occurrence": "Bar V3:1",
+          "component": "Bar V3",
+          "bbox": {
+            "min": [
+              -61.7,
+              45.24172717630863,
+              94.49999999999997
+            ],
+            "max": [
+              -58.3,
+              48.641727176308635,
+              101.89999999999998
+            ]
+          },
+          "geometry": "adsk::core::Cylinder",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin": [
+            -6.0,
+            4.694172717630863,
+            9.949999999999998
+          ]
+        },
+        "isMate": true,
+        "isFlipped": false,
+        "parameter": {
+          "name": "d38",
+          "expression": "0.00 mm",
+          "value": 0.0
+        }
+      }
+    ]
+  }
+]

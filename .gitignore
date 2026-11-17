@@ -3,3 +3,8 @@
 /Week 3 scripts/
 /Week 5 scripts/
 /*.zip
+
+# Generated local caches are not project evidence.
+__pycache__/
+*.py[cod]
+.mplconfig/

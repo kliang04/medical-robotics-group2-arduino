@@ -1,0 +1,8 @@
+{
+  "bar_Z0_triangles": 239,
+  "clamp_Z0_triangles": 150,
+  "overlapping_triangle_pairs": 1042,
+  "clamp_top_area_mm2": 263.0092504577923,
+  "shared_coplanar_area_mm2": 263.00925045779286,
+  "interpretation": "Two individually watertight solids meet over a coplanar interface; triangle partitions differ, so no duplicate-triangle or nonmanifold-edge counts are expected. A fused print-only mesh removes the internal interface, while native bodies can remain separate."
+}

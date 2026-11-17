@@ -1,0 +1,58 @@
+{
+  "lowered": true,
+  "restored": [],
+  "checks": [
+    {
+      "name": "Empty Stand:1",
+      "max_matrix_error": 0.0
+    },
+    {
+      "name": "Motor Case V2:1",
+      "max_matrix_error": 1.7763568394002505e-15
+    },
+    {
+      "name": "Top Plate V3:1",
+      "max_matrix_error": 0.0
+    },
+    {
+      "name": "Empty Stand:2",
+      "max_matrix_error": 0.0
+    },
+    {
+      "name": "EMG30:1",
+      "max_matrix_error": 0.0
+    },
+    {
+      "name": "Pinion:1",
+      "max_matrix_error": 0.0
+    },
+    {
+      "name": "Guide Rail:1",
+      "max_matrix_error": 0.0
+    },
+    {
+      "name": "Guide Rail:2",
+      "max_matrix_error": 0.0
+    },
+    {
+      "name": "Rack:1",
+      "max_matrix_error": 9.325873406851315e-15
+    },
+    {
+      "name": "Pololu 250:1 Micro Metal Gearmotor HPCB 12V w/ 12 CPR Encoder:1",
+      "max_matrix_error": 0.0
+    },
+    {
+      "name": "Bar V3:1",
+      "max_matrix_error": 0.0
+    },
+    {
+      "name": "Pen Holder V2:1",
+      "max_matrix_error": 0.0
+    },
+    {
+      "name": "Pen:1",
+      "max_matrix_error": 0.0
+    }
+  ]
+}

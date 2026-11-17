@@ -1,0 +1,8 @@
+{
+  "s_min_mm": -38.0,
+  "s_max_mm": 44.0,
+  "theta_min_deg": -55.0,
+  "theta_max_deg": 55.0,
+  "verified": true,
+  "note": "Initial geometry-based candidate only; establish physical homing and verify stopping margin before controller use."
+}

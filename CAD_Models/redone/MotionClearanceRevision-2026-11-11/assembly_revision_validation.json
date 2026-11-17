@@ -1,0 +1,43 @@
+{
+  "assembly": "Assembled Robot Redone",
+  "sources": {
+    "top_plate": {
+      "version": 1,
+      "modified": true,
+      "complete": false,
+      "assembly_reference_version": 1
+    },
+    "redone_bar": {
+      "version": 1,
+      "modified": true,
+      "complete": false,
+      "assembly_reference_version": 1
+    }
+  },
+  "active_references_use_revised_geometry": true,
+  "source_occurrence_poses_preserved": true,
+  "rail_axes_in_bar_mm": [
+    [
+      7.500000000007319,
+      5.999999999999943
+    ],
+    [
+      189.50000271190794,
+      5.999999999999908
+    ]
+  ],
+  "minimum_nominal_rail_clearance_mm": 0.2499972880920609,
+  "current_bar_rail_interference_count": 0,
+  "moving_bar_clearance_above_new_socket_skirts_mm": 1.4000000000000234,
+  "physical_tested": false,
+  "bar_print_export": {
+    "stl": "F:\\MEng\\7MRI0060 Applied Medical Robotics (26~27 SEM1)\\CAD_Models\\redone\\MotionClearanceRevision-2026-11-11\\Redone_Bar_Rectangular_Rail_Openings_Print.stl",
+    "solid_volume_mm3": 56745.312192737976
+  },
+  "assembly_step": "F:\\MEng\\7MRI0060 Applied Medical Robotics (26~27 SEM1)\\CAD_Models\\redone\\MotionClearanceRevision-2026-11-11\\Assembled_Robot_Redone_Motion_Clearance.step",
+  "assembly_cloud_status": {
+    "version": 1,
+    "modified": false,
+    "complete": true
+  }
+}
