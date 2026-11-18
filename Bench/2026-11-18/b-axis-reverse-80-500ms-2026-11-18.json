@@ -1,0 +1,102 @@
+{
+  "Port": "COM4",
+  "FireRequested": true,
+  "CommandAttempted": true,
+  "CommandSent": true,
+  "Completed": true,
+  "AppliedDurationWithin500To505Ms": true,
+  "Failure": null,
+  "Samples": 84,
+  "IdleFirst": {
+    "HostMs": 47,
+    "BoardMs": 48800,
+    "State": "IDLE",
+    "AppliedUs": 0,
+    "D3Rise": 0,
+    "D3Fall": 0,
+    "D11Rise": 1,
+    "D11Fall": 0,
+    "Net": 0
+  },
+  "Pre": {
+    "HostMs": 2094,
+    "BoardMs": 50850,
+    "State": "IDLE",
+    "AppliedUs": 0,
+    "D3Rise": 0,
+    "D3Fall": 0,
+    "D11Rise": 1,
+    "D11Fall": 0,
+    "Net": 0
+  },
+  "Done": {
+    "HostMs": 2613,
+    "BoardMs": 51367,
+    "State": "DONE",
+    "AppliedUs": 500014,
+    "D3Rise": 241,
+    "D3Fall": 240,
+    "D11Rise": 241,
+    "D11Fall": 241,
+    "Net": -481
+  },
+  "Settled": {
+    "HostMs": 4662,
+    "BoardMs": 53417,
+    "State": "DONE",
+    "AppliedUs": 500014,
+    "D3Rise": 259,
+    "D3Fall": 258,
+    "D11Rise": 257,
+    "D11Fall": 256,
+    "Net": -517
+  },
+  "PulseDelta": {
+    "D3Rise": 241,
+    "D3Fall": 240,
+    "D11Rise": 240,
+    "D11Fall": 241,
+    "Net": -481,
+    "D3Edges": 481,
+    "D11Edges": 481
+  },
+  "CoastDelta": {
+    "D3Rise": 18,
+    "D3Fall": 18,
+    "D11Rise": 16,
+    "D11Fall": 15,
+    "Net": -36,
+    "D3Edges": 36,
+    "D11Edges": 31
+  },
+  "TotalDelta": {
+    "D3Rise": 259,
+    "D3Fall": 258,
+    "D11Rise": 256,
+    "D11Fall": 256,
+    "Net": -517,
+    "D3Edges": 517,
+    "D11Edges": 512
+  },
+  "Bench": {
+    "Axis": "B",
+    "Pwm": 80,
+    "FullScale": 255,
+    "RequestedMs": 500,
+    "In3": "HIGH",
+    "In4": "LOW",
+    "D3": "Cout, CHANGE interrupt",
+    "D11": "Dout, polling",
+    "OperatorObservation": "User confirmed seeing the shaft marker turn in the opposite direction to the prior run; corrected the earlier selection.",
+    "After": "User confirmed external 12 V off",
+    "ForwardReference": {
+      "Source": "Previous manual test, Arduino IDE Serial Monitor, last row",
+      "AppliedUs": 500022,
+      "D3Edges": 608,
+      "D11Edges": 607,
+      "Net": 608,
+      "In3": "LOW",
+      "In4": "HIGH"
+    }
+  }
+}

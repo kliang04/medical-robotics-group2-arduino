@@ -1,0 +1,61 @@
+{
+  "Port": "COM4",
+  "FireRequested": true,
+  "CommandAttempted": true,
+  "CommandSent": true,
+  "Samples": 64,
+  "Pre": {
+    "HostMs": 1076,
+    "BoardMs": 38000,
+    "State": "IDLE",
+    "Net": 0,
+    "StartNet": 0,
+    "CutNet": 0,
+    "DriveUs": 0,
+    "Reason": "NONE"
+  },
+  "FirstDone": {
+    "HostMs": 2081,
+    "BoardMs": 39003,
+    "State": "DONE",
+    "Net": 1400,
+    "StartNet": 0,
+    "CutNet": 1398,
+    "DriveUs": 995768,
+    "Reason": "TARGET"
+  },
+  "Last": {
+    "HostMs": 4131,
+    "BoardMs": 41053,
+    "State": "DONE",
+    "Net": 1520,
+    "StartNet": 0,
+    "CutNet": 1398,
+    "DriveUs": 995768,
+    "Reason": "TARGET"
+  },
+  "DeltaCut": 1398,
+  "DeltaFinal": 1520,
+  "Coast": 122,
+  "Stable": true,
+  "DriveUs": 995768,
+  "Reason": "TARGET",
+  "Failure": null,
+  "Calibration": {
+    "Axis": "B gearbox output shaft",
+    "Pwm": 80,
+    "Scale": 255,
+    "Turn": "Forward",
+    "Zero": "Current near-horizontal output-shaft marker taken as start",
+    "OperatorObservation": "Estimated about 5 degrees past the start",
+    "AssumedWholeTurns": 1,
+    "EstimatedVisualDisplacementDeg": 365.0,
+    "NominalCountsPerTurn": 1494.0,
+    "CountMode": "D3 CHANGE, direction from D11",
+    "EstimatedCountsPerTurn": 1499.1780821917807,
+    "RelativeDifferencePct": 0.3465918468394064,
+    "NominalPredictedAngleDeg": 366.26506024096386,
+    "Uncertainty": "Single turn with visual angle estimate, no calibrated angular reference",
+    "Verification": "Nominal factor consistent with visual estimate; no change to angle conversion"
+  }
+}

@@ -30,7 +30,7 @@ struct AxisConfig {
   float countsPerRevolution;
   int motorSign;
   float kp;  // Both axes currently use Ki=Kd=0.
-  int maxPwm;
+  int minPwm, maxPwm;
   float targetLimit;
   float travelLimit;
   float tolerance;
@@ -38,8 +38,8 @@ struct AxisConfig {
 };
 
 const AxisConfig configs[] = {
-  {2, 10, 4, 5, 6, 360.0f, -1, 6.5f, 100, 30.0f, 35.0f, 1.0f, 2.0f},
-  {3, 11, 7, 8, 9, 1494.0f, -1, 6.0f, 50, 10.0f, 15.0f, 2.0f, 1.0f},
+  {2, 10, 4, 5, 6, 360.0f, +1, 6.5f, 0, 100, 30.0f, 35.0f, 1.0f, 2.0f},
+  {3, 11, 7, 8, 9, 1494.0f, -1, 7.0f, 40, 50, 10.0f, 15.0f, 2.0f, 1.0f},
 };
 
 struct AxisState {
@@ -162,7 +162,8 @@ void control(unsigned long nowMs, const long counts[AXIS_COUNT]) {
     float error = axes[axis].target - position;
     if (fabsf(error) > config.tolerance) {
       bothInBand = false;
-      commands[axis] = constrain(static_cast<int>(config.kp * error), -config.maxPwm, config.maxPwm);
+      const int pwm = constrain(static_cast<int>(config.kp * fabsf(error)), config.minPwm, config.maxPwm);
+      commands[axis] = error < 0.0f ? -pwm : pwm;
     }
     if (!feedbackOK(axis, commands[axis], counts[axis], nowMs)) {
       stop(true);
