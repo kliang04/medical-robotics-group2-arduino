@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 420" width="430" height="420" role="img" aria-labelledby="title description">
+  <title id="title">Redone V3 offline preview of a 4 by 4 mm square</title>
+  <desc id="description">The planned pen path starts at the manual paper origin, goes right, up, left and down, and returns to the origin. The planner generated 24 segments at nominal scales.</desc>
+  <rect width="430" height="420" rx="14" fill="#f8fafc"/>
+  <g fill="#172638" font-family="Segoe UI, Arial, sans-serif">
+    <text x="30" y="42" font-size="24" font-weight="600">4 × 4 mm square</text>
+    <text x="30" y="63" font-size="13">Offline path preview · 24 segments · 9.468 s</text>
+    <text x="347" y="328" font-size="13">X (mm)</text>
+    <text x="53" y="82" font-size="13" text-anchor="end">Y (mm)</text>
+  </g>
+  <path d="M78 264h240 M78 204h240 M78 144h240 M78 84h240 M138 84v240 M198 84v240 M258 84v240 M318 84v240" fill="none" stroke="#d5dee8"/>
+  <path d="M78 72v252h252" fill="none" stroke="#53687d" stroke-width="1.5"/>
+  <g fill="#3b5066" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+    <g text-anchor="middle">
+      <text x="78" y="345">0</text>
+      <text x="138" y="345">1</text>
+      <text x="198" y="345">2</text>
+      <text x="258" y="345">3</text>
+      <text x="318" y="345">4</text>
+    </g>
+    <g text-anchor="end">
+      <text x="65" y="268">1</text>
+      <text x="65" y="208">2</text>
+      <text x="65" y="148">3</text>
+      <text x="65" y="88">4</text>
+    </g>
+  </g>
+  <polyline points="78,324 118,324 158,324 198,324 238,324 278,324 318,324 318,284 318,244 318,204 318,164 318,124 318,84 278,84 238,84 198,84 158,84 118,84 78,84 78,124 78,164 78,204 78,244 78,284 78,324" fill="none" stroke="#235ab0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="none" stroke="#235ab0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M199 318l6 6-6 6 M312 203l6-6 6 6 M207 78l-6 6 6 6 M72 197l6 6 6-6"/>
+  </g>
+  <g fill="#f8fafc" stroke="#235ab0" stroke-width="2">
+    <circle cx="78" cy="324" r="5"/>
+    <circle cx="318" cy="324" r="4"/>
+    <circle cx="318" cy="84" r="4"/>
+    <circle cx="78" cy="84" r="4"/>
+  </g>
+  <g fill="#3b5066" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+    <text x="30" y="379">Start and finish at the manual paper origin.</text>
+    <text x="30" y="398">Blue shows the planned path using nominal calibration.</text>
+  </g>
+</svg>

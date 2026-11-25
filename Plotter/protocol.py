@@ -24,7 +24,7 @@ class Session:
         self.running = False
         self.pending = ""
         self.commands = deque()
-        self.start_angles = None
+        self.start_counts = None
         self.rx = bytearray()
         self.discarding = False
         self.deadline = now + 6
@@ -56,9 +56,10 @@ class Session:
             raise ValueError("Reference the robot and wait for a fresh READY position.")
         if not segments:
             raise ValueError("The target is already at the starting position.")
-        self.start_angles = self.position.angles
+        self.start_counts = self.position.counts
         self.commands.extend(segment.command() for segment in segments)
-        self.commands.append("RUN")
+        a, b = self.start_counts
+        self.commands.append(f"RUN,{a},{b}")
         self.send("CLEAR", now)
         self.message = f"Uploading {len(segments)} segments…"
 
@@ -70,10 +71,41 @@ class Session:
             self.send("STOP", now)
             self.message = "Stopping…"
 
+    def mark_running(self):
+        self.pending = ""
+        self.running = True
+        self.message = "Executing trajectory…"
+
+    def finish_run(self, confirmed):
+        self.pending = ""
+        self.running = False
+        if confirmed:
+            self.position = None
+            self.message = "Trajectory complete."
+        else:
+            self.message = "Trajectory stopped. Result unconfirmed (completion message missing)."
+
+    def lose_reference(self, message):
+        self.commands.clear()
+        self.pending = ""
+        self.running = self.referenced = False
+        self.message = message
+
+    def receive_state(self, state):
+        if state == "RUNNING" and self.pending == "RUN":
+            self.mark_running()
+        elif state == "READY" and self.running:
+            self.finish_run(confirmed=False)
+        elif state in {"FAULT", "UNHOMED"} and (self.referenced or self.running
+                                                or self.pending in {"CLEAR", "ADD", "RUN"}):
+            message = ("Controller fault (reason unavailable). Align and set zero to recover."
+                       if state == "FAULT" else "Controller lost its reference. Align and set zero again.")
+            self.lose_reference(message)
+
     def receive(self, fields, now):
         kind = fields[0]
         if kind == "HELLO" and not self.connected:
-            if fields != ["HELLO", "1", str(MAX_SEGMENTS)]:
+            if fields != ["HELLO", "2", str(MAX_SEGMENTS)]:
                 raise OSError("Unexpected firmware version. Load the PlotterController sketch.")
             self.connected = True
             self.last_position = now
@@ -91,11 +123,7 @@ class Session:
                 return
             self.position = Position(state, angles, counts)
             self.last_position = now
-            if state in {"UNHOMED", "FAULT"}:
-                self.referenced = False
-            if state == "UNHOMED" and self.running:
-                self.running = False
-                self.message = "Controller lost its reference. Align and set zero again."
+            self.receive_state(state)
         elif kind == "OK" and fields[1:] == [self.pending] and self.pending:
             command, self.pending = self.pending, ""
             if command == "ZERO":
@@ -106,21 +134,18 @@ class Session:
             elif command == "STOP":
                 self.message = "Stopped. Align and set zero before moving."
             elif command == "RUN":
-                self.running = True
-                self.message = "Executing trajectory…"
+                self.mark_running()
         elif kind == "ERR" and len(fields) == 3 and fields[1] == self.pending:
             self.commands.clear()
             self.pending = ""
-            self.message = f"Controller rejected {fields[1]} ({fields[2]})."
-        elif kind == "DONE" and self.running:
-            self.running = False
-            self.position = None
-            self.message = "Trajectory complete."
+            if fields[1:] == ["RUN", "START_CHANGED"]:
+                self.lose_reference("Start position changed. Align and set zero again.")
+            else:
+                self.message = f"Controller rejected {fields[1]} ({fields[2]})."
+        elif fields == ["DONE"] and (self.running or self.pending == "RUN"):
+            self.finish_run(confirmed=True)
         elif kind == "FAULT" and len(fields) == 2:
-            self.commands.clear()
-            self.pending = ""
-            self.running = self.referenced = False
-            self.message = f"Controller fault ({fields[1]}). Align and set zero to recover."
+            self.lose_reference(f"Controller fault ({fields[1]}). Align and set zero to recover.")
 
     def poll(self, now):
         for byte in self.port.read(min(self.port.in_waiting, 2048)):
@@ -147,13 +172,19 @@ class Session:
         if now - self.last_position >= 2:
             raise OSError("Controller telemetry timed out.")
         if self.pending and now >= self.deadline:
-            raise OSError(f"No acknowledgement for {self.pending}.")
+            # Resolve a missing RUN reply only after consuming the current batch.
+            # An older READY line may precede RUNNING or the reply in that batch.
+            if (self.pending == "RUN" and self.last_position == now and self.position is not None
+                    and self.position.state == "READY"):
+                self.finish_run(confirmed=False)
+            else:
+                raise OSError(f"No acknowledgement for {self.pending}.")
         if now - self.last_ping >= 0.2:
             self.write("PING")
             self.last_ping = now
         if self.commands and not self.pending:
             command = self.commands.popleft()
-            if command == "RUN" and not self.start_unchanged(now):
+            if command.startswith("RUN,") and not self.start_unchanged(now):
                 self.stop(now)
                 self.message = "Start position changed. Align and set zero again."
             else:
@@ -162,5 +193,4 @@ class Session:
     def start_unchanged(self, now):
         return (self.referenced and self.position is not None and self.position.state == "READY"
                 and now - self.last_position < 0.35
-                and all(abs(actual - start) <= 0.55
-                        for actual, start in zip(self.position.angles, self.start_angles)))
+                and self.position.counts == self.start_counts)

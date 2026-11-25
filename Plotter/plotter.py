@@ -4,7 +4,8 @@ import tkinter as tk
 from time import monotonic
 from tkinter import messagebox, ttk
 
-from kinematics import A_MM_PER_DEG, SHAFT_LIMITS, Calibration, Segment, forward, plan_path
+from kinematics import (A_MM_PER_DEG, SHAFT_LIMITS, Calibration, Segment, angles_from_counts,
+                        forward, plan_path)
 from protocol import Session
 
 
@@ -169,7 +170,7 @@ class PlotterApp:
             now = monotonic()
             if not session.ready(now):
                 raise ValueError("Set the manual reference before running a sign check.")
-            a, b = session.position.angles
+            a, b = angles_from_counts(session.position.counts)
             # Keep the other shaft at its current position, within the command envelope.
             angles = (target[0], b) if target[0] else (a, target[1])
             if any(abs(angle) > limit for angle, limit in zip(angles, SHAFT_LIMITS)):
@@ -220,7 +221,7 @@ class PlotterApp:
         try:
             now = monotonic()
             ready = self.session and self.session.ready(now)
-            start = self.session.position.angles if ready else (0.0, 0.0)
+            start = angles_from_counts(self.session.position.counts) if ready else (0.0, 0.0)
             segments = self.prepare(start, self.read_calibration(offline=not ready))
             duration = sum(segment.duration_ms for segment in segments) / 1000
             label = "Preview from live position" if ready else "Offline preview from zero"
@@ -235,7 +236,7 @@ class PlotterApp:
             if not session.ready(now):
                 raise ValueError("Set the manual zero and wait for READY.")
             calibration = self.read_calibration(offline=False)
-            start = session.position.angles
+            start = angles_from_counts(session.position.counts)
             segments = self.prepare(start, calibration)
             session.run(segments, now)
             self.calibration = calibration
@@ -266,15 +267,15 @@ class PlotterApp:
         ca, cb = position.counts
         readout = f"{position.state}     A {a:+.2f}° ({ca} counts)     B {b:+.2f}° ({cb} counts)"
         if self.calibration is not None and self.actual:
-            point = forward(position.angles, self.calibration)
+            point = forward(angles_from_counts(position.counts), self.calibration)
             readout += f"     X {point[0]:+.2f}   Y {point[1]:+.2f} mm"
-            complete = position.state == "READY" and self.session.message == "Trajectory complete."
-            if self.capturing and (position.state == "RUNNING" or complete):
+            ended = position.state in {"FAULT", "UNHOMED"} or self.session.ready(monotonic())
+            if self.capturing and (position.state == "RUNNING" or ended):
                 if position.counts != self.last_sample:
                     self.actual.append(point)
                     self.last_sample = position.counts
                     self.draw()
-                if complete:
+                if ended:
                     self.capturing = False
         self.feedback.set(readout)
 

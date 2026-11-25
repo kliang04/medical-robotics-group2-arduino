@@ -22,7 +22,7 @@ For hardware use, select **Arduino UNO R4 WiFi** and upload `PlotterController.i
 
 The firmware counts both edges of one encoder channel and reads the other for direction (x2). Devantech lists 360 counts per output-shaft revolution. The EMG30 encoder technical note identifies this as x4, so the initial x2 value is 180. Pololu specifies 12 counts per motor-shaft revolution at x4 and a 248.98:1 gearbox for #5222. This yields about 1494 counts per output-shaft revolution at x2. [Devantech EMG30 specification](https://www.robot-electronics.co.uk/htm/emg30.htm) · [EMG30 edge-count technical note](https://cdck-file-uploads-europe1.s3.dualstack.eu-west-1.amazonaws.com/arduino/original/3X/2/6/26c84cff782a8528441208dfe19b842612c1cacf.pdf#page=2) · [Pololu #5222 specification](https://www.pololu.com/product/5222#details)
 
-Before assembled operation, confirm the rear-connector B motor model and measure the raw count for a known output-shaft rotation with the drivetrain disengaged. The existing [Motor A calibration sketch](../MotorA_Calibrate/MotorA_Calibrate.ino) uses the same x2 decoding and reports raw counts. On A, 90° should give about 45 counts and one full turn about 180. Use an independent shaft mark for the reference angle.
+For the first powered check, disengage the rack and pen arm with motor power off, and keep the pen clear. Test one axis at a time. Verify that drive and encoder directions agree, record the starting PWM in both directions, and measure raw counts for a marked output-shaft angle. A 90° turn should give about 45 counts on A and 374 on B. Confirm that B is the rear-connector Pololu #5222. The [Motor A calibration sketch](../MotorA_Calibrate/MotorA_Calibrate.ino) uses the same x2 decoding and reports raw counts.
 
 ## Offline square example
 
@@ -35,15 +35,18 @@ Enter these four lines and press **Preview**.
 0,0
 ~~~
 
-With the nominal scales and the pen tip at the origin, the 4 × 4 mm square takes 24 planned segments and about 9.5 seconds. The GUI uses paper coordinates relative to the manual zero. The team's earlier CAD kinematics uses absolute assembly coordinates.
+With the nominal scales and the pen tip at the origin, the 4 × 4 mm square has 24 planned segments and 9.468 s of interpolation. The controller also allows time to settle at the four user waypoints. See the [offline square preview](square-4mm-preview.svg).
+
+Use the manual zero as the paper origin. For signed rack travel `s` in mm and signed pen arm angle `θ` in radians, the paper coordinates are `x = 50 sin θ` and `y = s + 50 (1 − cos θ)`. The host converts relative counts to shaft degrees before planning from live feedback and applies the installed scales and signs to get joint units. The earlier MATLAB model takes mm and rad and returns CAD coordinates, with the manual zero at approximately (0.300, −43.202) mm. Nominal x2 encoder scales are 2.000°/count for A and 0.240964°/count for B.
+
 ## Initial hardware checks
 
 1. Keep the pen clear of the paper and switch off motor drive power while aligning. Set the gap from the inside face of the left front rail support to the front end face of the left crossbar sleeve to the nominal **63.60 mm**. The corresponding rear gap is **49.40 mm**. Align the pen arm parallel to the rails, with the pen pointing toward the front (CAD −Y). After alignment and a complete stop, use **Set manual zero** to store both encoder references. Repeat physical referencing after reset, Stop, or a fault. [CAD zero reference](https://github.com/kliang04/medical-robotics-group2-arduino/blob/1ba3cfcbef8f4c98c5279b39c6d128fc68d71696/Project%20Progress/Manual%20Zero-2026-11-17/manual_zero_top.png)
 2. Use the small shaft sign checks with the arm and rack clear. For A enter `+1` if positive shaft feedback moves the crossbar in CAD +Y and `-1` otherwise. For B enter `+1` if positive shaft feedback turns the arm counterclockwise from above and `-1` otherwise. Enter the measured absolute scales in the GUI. Nominal values are 0.18325957 mm/shaft° for A and 1 arm°/shaft° for B. The GUI defaults the scale entries to these geometry values and leaves both signs blank.
 3. Verify return and small movements with the mechanism clear. Use one XY test point before sending a series. Lower the pen manually when ready to draw. Lift it manually between separate strokes.
-4. Compare the encoder-derived trace with the marks on paper. Tune and measure position error on the assembled mechanism. PID is implemented in the firmware with initial P-only gains (A Kp 6.5, B Kp 6.0). The existing bench tuning uses A ±1°, B ±2° endpoint bands and PWM caps 100 and 50. In this geometry the B tolerance alone is about 1.75 mm near home. Short commands may complete inside that band. Set actual drawing tolerances only after checking installed friction, backlash and feedback.
+4. Compare the encoder-derived trace with the marks on paper. Tune and measure position error on the assembled mechanism. PID is implemented in the firmware with initial P-only gains (A Kp 6.5, B Kp 6.0). The initial tracking and settling bands are A ±1° and B ±0.6° at the output shafts, with PWM caps of 100 and 50. With the nominal geometry those bands correspond separately to about 0.183 mm of rack motion and 0.52 mm of lateral motion near home. Check installed friction, backlash and feedback before tuning.
 
-The initial path envelope is ±5 mm rack travel and ±5° pen-arm angle. Firmware shaft target limits are ±27.29° and ±5°. An encoder-based outer trip (±30° A, ±7° B), encoder checks, and a one-second serial watchdog stop an active move. **Stop** disables the motor outputs and clears pending work. Actual stopping distance and clearance still need hardware checks.
+The initial path envelope is ±5 mm rack travel and ±5° pen-arm angle. Firmware shaft target limits are ±27.29° and ±5°. A measured start may lie outside the target range at an encoder count that can still settle at a boundary waypoint. The outermost such readings are ±14 counts (±28°) for A and ±23 counts (about ±5.542°) for B. In that case only intermediate setpoints that stay within the measured start and proceed inward or hold that axis are allowed until it re-enters. User waypoints must satisfy the regular target limits. An encoder-based outer trip (±30° A, ±7° B), encoder checks, and a one-second serial watchdog stop an active move. **Stop** disables the motor outputs and clears pending work. Actual stopping distance and clearance still need hardware checks.
 
 ## Bench evidence
 
@@ -52,14 +55,21 @@ The A drive polarity is +1 in the integrated firmware. On 18 November, the earli
 On the same bench, B reported 1,520 counts for an estimated 365° output-shaft turn, consistent with the nominal 1,494 counts per turn. The standalone bench tuner used Kp 7, minimum PWM 40 and maximum PWM 50. For the coordinated firmware, the initial B setting is Kp 6 with a proportional output capped at PWM 50. The assembled mechanism still needs initial movement and trajectory checks. [Group 2 bench handoff](https://github.com/kliang04/medical-robotics-group2-arduino/blob/9f78b8bc644586a7da3ce5df5b758a209fa49828/Bench/2026-11-18/README.md)
 ## Serial data
 
-115200 baud, newline-delimited ASCII CSV. `HELLO` returns `HELLO,1,120`. `PING` refreshes the link watchdog. The GUI uses `ZERO`, `CLEAR`, `ADD,<shaft A °>,<shaft B °>,<duration ms>`, `RUN`, and `STOP`. The controller acknowledges each command before the GUI sends the next one. Status messages carry state, measured angles and relative counts. `DONE` follows settling at the final waypoint. `FAULT,<reason>` ends the run and requires a new physical reference.
+115200 baud, newline-delimited ASCII CSV. `HELLO` returns `HELLO,2,120`. Update the host and firmware together. `PING` refreshes the link watchdog. The host uses `ZERO`, `CLEAR`, `ADD,<shaft A °>,<shaft B °>,<duration ms>,<checkpoint>`, `RUN,<start A count>,<start B count>`, and `STOP`. The checkpoint field is `1` at a user waypoint and `0` at an interpolation sample. An omitted checkpoint field defaults to `1`. The last segment must end at a checkpoint.
 
-Both axes use a shared segment clock. The host subdivides straight Cartesian legs and checks the complete path before upload. The controller interpolates shaft setpoints between waypoints and uses measured angles for closed-loop feedback.
+The host uploads one command per acknowledgement. At `RUN` the controller checks both relative counts against the counts used to plan the path. A mismatch clears the upload, reports `ERR,RUN,START_CHANGED` and requires a new physical reference. The periodic `STATE,<mode>,<A °>,<B °>,<A count>,<B count>` messages let the host recover if a run's terminal line is lost. A return to `READY` without `DONE` leaves the run result unconfirmed. A `FAULT` state disables motion until a new physical reference is set.
+
+Both axes use a shared segment clock. The host subdivides straight Cartesian legs and checks the complete path before upload. Intermediate samples pass through on that clock. At each user waypoint both measured positions must stay in band for 150 ms before the next leg starts or the final `DONE` is emitted. `FAULT,TRACKING` reports 850 ms outside the position band without progress toward the moving setpoint. `FAULT,ENCODER` covers wrong-way feedback after the reversal grace period or 300 ms without progress while drive continuously applies at least PWM 30. A checkpoint that fails to settle within 2 s triggers `FAULT,SETTLE_TIMEOUT`.
 
 ## Verify without a board
 
 ~~~powershell
-python -B -m unittest -v test_plotter
+python -B -m unittest -v test_plotter test_firmware
+arduino-cli compile --fqbn arduino:renesas_uno:unor4wifi PlotterController
 ~~~
 
-The Python suite covers FK/IK, whole-path bounds and serial flow. The desktop firmware simulation checks encoder conversion, drive outputs, trajectory completion, Stop, link timeout and travel limits. Full UNO R4 linking and motion on the assembled machine are pending.
+The firmware suite compiles the real sketch using a desktop C++17 compiler and simulates Arduino I/O, time and encoder edges. Set `CXX` to the compiler executable if needed. The original firmware at `bf29b64` reproduced the 4 mm out-and-back failure with both counts held at zero. It sent `DONE` with peak PWM values of 0 (A) and 27 (B). The current tests cover this regression, the 1 mm dead band, the A drive timer, corner settling, boundary recovery, board-side start counts, and the independent stop protections.
+
+All 33 offline tests passed on Windows on 25 November 2026 (20 host and 13 firmware). The UNO R4 WiFi clean compile and link passed with Arduino CLI 1.2.0 and Renesas UNO core 1.6.0, using 66,156 of 262,144 bytes of flash and 8,876 of 32,768 bytes of static RAM. The offline Tkinter preview verified the origin and all four corners of the square. Powered direction, starting PWM, and the paper trace are pending.
+
+To rerun the original firmware regression, set `PLOTTER_FIRMWARE_SOURCE` to a copy of the v1 sketch from `bf29b64` and `PLOTTER_LEGACY_PROTOCOL` to `1`. Run `python -B -m unittest -v test_firmware.FirmwareTests.test_stationary_encoders_never_complete_out_and_back`. The old sketch is expected to fail this test by reporting `DONE`.

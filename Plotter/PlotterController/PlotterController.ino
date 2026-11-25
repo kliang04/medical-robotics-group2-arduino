@@ -6,6 +6,7 @@
 
 #include <Arduino.h>
 #include <ctype.h>
+#include <errno.h>
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
@@ -29,7 +30,7 @@ struct AxisConfig {
 // Verify drive direction and output scales on the actual motors before assembled operation.
 const AxisConfig configs[] = {
   {2, 10, 4, 5, 6, 180.0f, +1, 6.5f, 0.0f, 0.0f, 100, 27.29f, 30.0f, 1.0f, 2.0f},
-  {3, 11, 7, 8, 9, 1494.0f, -1, 6.0f, 0.0f, 0.0f, 50, 5.0f, 7.0f, 2.0f, 1.0f},
+  {3, 11, 7, 8, 9, 1494.0f, -1, 6.0f, 0.0f, 0.0f, 50, 5.0f, 7.0f, 0.6f, 1.0f},
 };
 
 struct AxisState {
@@ -37,7 +38,8 @@ struct AxisState {
   long zero;
   int appliedPwm;
   long bestCount;
-  unsigned long directionStartedMs, lastProgressMs;
+  unsigned long directionStartedMs, poweredWithoutProgressSinceMs, trackingProgressMs;
+  bool trackingLag;
   float previousPosition, integralPwm;
 };
 
@@ -54,6 +56,10 @@ constexpr unsigned long ZERO_QUIET_MS = 250;
 constexpr unsigned long SETTLE_TIME_MS = 150;
 constexpr unsigned long SETTLE_TIMEOUT_MS = 2000;
 constexpr unsigned long FEEDBACK_TIMEOUT_MS = 300;
+// A needs at most half a 2-degree encoder count. On B, 0.6 degrees
+// corresponds to about 0.52 mm near home, pending installed-motion tests.
+constexpr float ANGLE_EPSILON_DEG = 0.0001f;
+constexpr unsigned long TRACKING_STALL_MS = 850;
 constexpr unsigned long DIRECTION_CHANGE_GRACE_MS = 70;
 constexpr int FEEDBACK_MIN_PWM = 30;
 
@@ -62,6 +68,7 @@ enum class Mode { Unhomed, Ready, Running, Fault };
 struct Waypoint {
   float targets[AXIS_COUNT];
   unsigned long durationMs;
+  bool checkpoint;
 };
 
 void stop(Mode nextMode);
@@ -127,6 +134,7 @@ void stop(Mode nextMode) {
   for (int axis = 0; axis < AXIS_COUNT; ++axis) {
     drive(axis, 0);
     axes[axis].integralPwm = 0.0f;
+    axes[axis].trackingLag = false;
   }
   clearPlan();
   mode = nextMode;
@@ -144,22 +152,41 @@ bool feedbackOK(int axis, int pwm, long count, unsigned long nowMs) {
   if (pwm == 0 || direction(pwm) != direction(state.appliedPwm)) {
     state.bestCount = count;
     state.directionStartedMs = nowMs;
-    state.lastProgressMs = nowMs;
+    state.poweredWithoutProgressSinceMs = nowMs;
     return true;
   }
 
-  long progress = (count - state.bestCount) * direction(pwm);
-  if (progress > 0) {
-    state.bestCount = count;
-    state.lastProgressMs = nowMs;
-  }
+  const long progress = (count - state.bestCount) * direction(pwm);
+  if (progress > 0) state.bestCount = count;
+  const bool powerContinues = abs(state.appliedPwm) >= FEEDBACK_MIN_PWM && abs(pwm) >= FEEDBACK_MIN_PWM;
+  if (!powerContinues || progress > 0) state.poweredWithoutProgressSinceMs = nowMs;
+
   const AxisConfig& config = configs[axis];
-  float progressDegrees = progress * 360.0f / config.countsPerRevolution;
-  bool wrongWay = nowMs - state.directionStartedMs >= DIRECTION_CHANGE_GRACE_MS &&
-                  progressDegrees <= -config.wrongWayMargin;
-  bool noFeedback = abs(pwm) >= FEEDBACK_MIN_PWM &&
-                    nowMs - state.lastProgressMs >= FEEDBACK_TIMEOUT_MS;
+  const float progressDegrees = progress * 360.0f / config.countsPerRevolution;
+  const bool wrongWay = nowMs - state.directionStartedMs >= DIRECTION_CHANGE_GRACE_MS &&
+                        progressDegrees <= -config.wrongWayMargin;
+  const bool noFeedback = powerContinues &&
+                          nowMs - state.poweredWithoutProgressSinceMs >= FEEDBACK_TIMEOUT_MS;
   return !wrongWay && !noFeedback;
+}
+
+bool inPositionBand(int axis, float error) {
+  return fabsf(error) <= configs[axis].tolerance + ANGLE_EPSILON_DEG;
+}
+
+bool trackingOK(int axis, float target, float position, unsigned long nowMs) {
+  AxisState& state = axes[axis];
+  const float error = target - position;
+  if (inPositionBand(axis, error)) {
+    state.trackingLag = false;
+    return true;
+  }
+  // Compare against the same setpoint so that its motion cannot look like feedback.
+  if (!state.trackingLag || fabsf(error) < fabsf(target - state.previousPosition)) {
+    state.trackingProgressMs = nowMs;
+  }
+  state.trackingLag = true;
+  return nowMs - state.trackingProgressMs < TRACKING_STALL_MS;
 }
 
 int positionCommand(int axis, float position, float error, float stepSeconds) {
@@ -167,7 +194,7 @@ int positionCommand(int axis, float position, float error, float stepSeconds) {
   const AxisConfig& config = configs[axis];
   const float velocity = (position - state.previousPosition) / stepSeconds;
   state.previousPosition = position;
-  if (fabsf(error) <= config.tolerance) {
+  if (inPositionBand(axis, error)) {
     state.integralPwm = 0.0f;
     return 0;
   }
@@ -180,7 +207,8 @@ int positionCommand(int axis, float position, float error, float stepSeconds) {
   return static_cast<int>(constrain(proportionalDerivative + state.integralPwm, -limit, limit));
 }
 
-// Keep both axes on one waypoint clock, then settle at the last target.
+// Interpolate both axes on a shared clock. Only user waypoints require
+// measured settling, and RUN requires the final waypoint to be one of them.
 void control(unsigned long nowMs, float stepSeconds, const long counts[AXIS_COUNT]) {
   if (mode != Mode::Running) return;
   if (nowMs - lastPingMs >= LINK_TIMEOUT_MS) {
@@ -188,18 +216,19 @@ void control(unsigned long nowMs, float stepSeconds, const long counts[AXIS_COUN
     return;
   }
 
-  while (segment < planCount && nowMs - segmentStartedMs >= plan[segment].durationMs) {
+  while (!plan[segment].checkpoint && nowMs - segmentStartedMs >= plan[segment].durationMs) {
     for (int axis = 0; axis < AXIS_COUNT; ++axis) segmentStart[axis] = plan[segment].targets[axis];
     segmentStartedMs += plan[segment].durationMs;
     ++segment;
   }
-  const bool atFinalTarget = segment == planCount;
-  if (atFinalTarget && nowMs - segmentStartedMs >= SETTLE_TIMEOUT_MS) {
+  const Waypoint& waypoint = plan[segment];
+  const unsigned long elapsedMs = nowMs - segmentStartedMs;
+  const bool atCheckpoint = elapsedMs >= waypoint.durationMs;
+  if (atCheckpoint && elapsedMs - waypoint.durationMs >= SETTLE_TIMEOUT_MS) {
     fail("SETTLE_TIMEOUT");
     return;
   }
-  float fraction = 0.0f;
-  if (!atFinalTarget) fraction = static_cast<float>(nowMs - segmentStartedMs) / plan[segment].durationMs;
+  const float fraction = atCheckpoint ? 1.0f : static_cast<float>(elapsedMs) / waypoint.durationMs;
 
   int commands[AXIS_COUNT] = {};
   bool bothInBand = true;
@@ -210,27 +239,38 @@ void control(unsigned long nowMs, float stepSeconds, const long counts[AXIS_COUN
       fail("TRAVEL_LIMIT");
       return;
     }
-    float target = segmentStart[axis];
-    if (!atFinalTarget) target += fraction * (plan[segment].targets[axis] - target);
+    const float target = segmentStart[axis] + fraction * (waypoint.targets[axis] - segmentStart[axis]);
     const float error = target - position;
-    if (fabsf(error) > config.tolerance) bothInBand = false;
+    const bool tracks = trackingOK(axis, target, position, nowMs);
+    if (!inPositionBand(axis, error)) bothInBand = false;
     commands[axis] = positionCommand(axis, position, error, stepSeconds);
 
     if (!feedbackOK(axis, commands[axis], counts[axis], nowMs)) {
       fail("ENCODER");
       return;
     }
+    if (!tracks) {
+      fail("TRACKING");
+      return;
+    }
   }
 
   for (int axis = 0; axis < AXIS_COUNT; ++axis) drive(axis, commands[axis]);
-  if (!atFinalTarget || !bothInBand) {
+  if (!atCheckpoint || !bothInBand) {
     settling = false;
   } else if (!settling) {
     settleStartedMs = nowMs;
     settling = true;
   } else if (nowMs - settleStartedMs >= SETTLE_TIME_MS) {
-    stop(Mode::Ready);
-    Serial.println("DONE");
+    ++segment;
+    if (segment == planCount) {
+      stop(Mode::Ready);
+      Serial.println("DONE");
+    } else {
+      for (int axis = 0; axis < AXIS_COUNT; ++axis) segmentStart[axis] = waypoint.targets[axis];
+      segmentStartedMs = nowMs;
+      settling = false;
+    }
   }
 }
 
@@ -239,11 +279,22 @@ const char* skipSpaces(const char* cursor) {
   return cursor;
 }
 
+float measuredStartLimit(int axis) {
+  const AxisConfig& config = configs[axis];
+  const float degreesPerCount = 360.0f / config.countsPerRevolution;
+  // Match the outermost encoder position that can pass a boundary checkpoint.
+  const float count = floorf((config.targetLimit + config.tolerance + ANGLE_EPSILON_DEG) /
+                            degreesPerCount);
+  return fmaxf(config.targetLimit, count * degreesPerCount);
+}
+
 bool parseWaypoint(const char* cursor, Waypoint& waypoint) {
   for (int axis = 0; axis < AXIS_COUNT; ++axis) {
     char* end;
     const float value = strtof(cursor, &end);
-    if (end == cursor || !isfinite(value) || fabsf(value) > configs[axis].targetLimit) return false;
+    if (end == cursor || !isfinite(value) || fabsf(value) > measuredStartLimit(axis) + ANGLE_EPSILON_DEG) {
+      return false;
+    }
     cursor = skipSpaces(end);
     if (*cursor != ',') return false;
     waypoint.targets[axis] = value;
@@ -253,8 +304,42 @@ bool parseWaypoint(const char* cursor, Waypoint& waypoint) {
   if (!isdigit(static_cast<unsigned char>(*cursor))) return false;
   char* end;
   const unsigned long milliseconds = strtoul(cursor, &end, 10);
-  if (*skipSpaces(end) != '\0' || milliseconds < MIN_SEGMENT_MS || milliseconds > MAX_SEGMENT_MS) return false;
+  if (milliseconds < MIN_SEGMENT_MS || milliseconds > MAX_SEGMENT_MS) return false;
+  cursor = skipSpaces(end);
+  waypoint.checkpoint = true;
+  if (*cursor == ',') {
+    cursor = skipSpaces(cursor + 1);
+    if (*cursor != '0' && *cursor != '1') return false;
+    waypoint.checkpoint = *cursor == '1';
+    cursor = skipSpaces(cursor + 1);
+  }
+  if (*cursor != '\0') return false;
+  if (waypoint.checkpoint) {
+    for (int axis = 0; axis < AXIS_COUNT; ++axis) {
+      if (fabsf(waypoint.targets[axis]) > configs[axis].targetLimit + ANGLE_EPSILON_DEG) return false;
+    }
+  }
   waypoint.durationMs = milliseconds;
+  return true;
+}
+
+bool planWithinTargetLimits(const long counts[AXIS_COUNT]) {
+  if (!plan[planCount - 1].checkpoint) return false;
+  for (int axis = 0; axis < AXIS_COUNT; ++axis) {
+    float previous = positionDegrees(axis, counts[axis]);
+    if (fabsf(previous) > measuredStartLimit(axis) + ANGLE_EPSILON_DEG) return false;
+    const float limit = configs[axis].targetLimit + ANGLE_EPSILON_DEG;
+    for (size_t index = 0; index < planCount; ++index) {
+      const float target = plan[index].targets[axis];
+      // Outside the command band, interpolation may only hold or move inward.
+      if (fabsf(target) > limit &&
+          (fabsf(previous) <= limit || previous * target < 0.0f ||
+           fabsf(target) > fabsf(previous) + ANGLE_EPSILON_DEG)) {
+        return false;
+      }
+      previous = target;
+    }
+  }
   return true;
 }
 
@@ -270,16 +355,32 @@ void error(const char* command, const char* reason) {
   Serial.println(reason);
 }
 
+bool parseStartCounts(const char* cursor, long counts[AXIS_COUNT]) {
+  for (int axis = 0; axis < AXIS_COUNT; ++axis) {
+    char* end;
+    errno = 0;
+    counts[axis] = strtol(cursor, &end, 10);
+    if (end == cursor || errno == ERANGE) return false;
+    cursor = skipSpaces(end);
+    if (axis + 1 < AXIS_COUNT) {
+      if (*cursor != ',') return false;
+      ++cursor;
+    }
+  }
+  return *cursor == '\0';
+}
+
 void handleLine(char* command) {
   char* argument = strchr(command, ',');
   if (argument) *argument++ = '\0';
   const bool isAdd = strcmp(command, "ADD") == 0;
-  if (!isAdd && argument) {
+  const bool isRun = strcmp(command, "RUN") == 0;
+  if (!isAdd && !isRun && argument) {
     error("LINE", "UNEXPECTED_ARGUMENT");
     return;
   }
   if (strcmp(command, "HELLO") == 0) {
-    Serial.print("HELLO,1,");
+    Serial.print("HELLO,2,");
     Serial.println(static_cast<unsigned int>(MAX_WAYPOINTS));
     return;
   }
@@ -311,7 +412,6 @@ void handleLine(char* command) {
   }
 
   const bool isClear = strcmp(command, "CLEAR") == 0;
-  const bool isRun = strcmp(command, "RUN") == 0;
   if (!isClear && !isAdd && !isRun) {
     error("LINE", "UNKNOWN_COMMAND");
     return;
@@ -339,9 +439,19 @@ void handleLine(char* command) {
       error(command, "EMPTY_PLAN");
       return;
     }
+    long expected[AXIS_COUNT];
+    if (!argument || !parseStartCounts(argument, expected)) {
+      error(command, "ARGUMENT");
+      return;
+    }
     long counts[AXIS_COUNT];
     readCounts(counts);
     for (int axis = 0; axis < AXIS_COUNT; ++axis) {
+      if (counts[axis] - axes[axis].zero != expected[axis]) {
+        stop(Mode::Unhomed);
+        error(command, "START_CHANGED");
+        return;
+      }
       const float position = positionDegrees(axis, counts[axis]);
       if (fabsf(position) >= configs[axis].travelLimit) {
         error(command, "TRAVEL_LIMIT");
@@ -349,6 +459,10 @@ void handleLine(char* command) {
       }
       segmentStart[axis] = position;
       axes[axis].previousPosition = position;
+    }
+    if (!planWithinTargetLimits(counts)) {
+      error(command, "ARGUMENT_OR_LIMIT");
+      return;
     }
     segment = 0;
     segmentStartedMs = millis();
