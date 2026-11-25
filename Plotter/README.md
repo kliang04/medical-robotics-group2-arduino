@@ -13,6 +13,10 @@ python plotter.py
 
 **Preview** works without an Arduino or pyserial. It uses the paper origin as the start when the controller has no current reference. Enter one `X,Y` pair in mm per line. With the Arduino disconnected, the example points are `2,1` and `2,2`.
 
+The port selector stays on the active device until the connection closes. The footer shows controller state, the last fault and the current operation separately. During an upload or run, **Stop** stays available and **Set manual zero** is disabled. **Stop requested** appears on click, and **Stopped** appears after the board acknowledges it. A serial disconnect has its own status.
+
+Choose **Plan** to view the preview and **Encoder trace** to view the latest measured drawing. The trace shows its device, connection, manual zero and job. It freezes when the reference is lost and stays available until a new drawing starts. A rejected zero keeps the prior reference and trace. The target list shows a read-only snapshot of the sent job while upload advances with segment acknowledgements. Editing the targets or calibration marks the existing preview out of date.
+
 For hardware use, select **Arduino UNO R4 WiFi** and upload `PlotterController.ino` in Arduino IDE. Close Serial Monitor before opening the port in Python. The included firmware is for the existing L298N wiring.
 
 | Axis | Encoder inputs | Driver inputs and PWM | Nominal output counts/revolution |
@@ -35,14 +39,14 @@ Enter these four lines and press **Preview**.
 0,0
 ~~~
 
-With the nominal scales and the pen tip at the origin, the 4 × 4 mm square has 24 planned segments and 9.468 s of interpolation. The controller also allows time to settle at the four user waypoints. See the [offline square preview](square-4mm-preview.svg).
+With the nominal scales and the pen tip at the origin, the 4 × 4 mm square has 24 planned segments and 9.468 s of interpolation. The GUI estimates about 10.07 s from RUN to DONE with ideal feedback, including control ticks and four 150 ms waypoint holds. See the [offline square preview](square-4mm-preview.svg).
 
 Use the manual zero as the paper origin. For signed rack travel `s` in mm and signed pen arm angle `θ` in radians, the paper coordinates are `x = 50 sin θ` and `y = s + 50 (1 − cos θ)`. The host converts relative counts to shaft degrees before planning from live feedback and applies the installed scales and signs to get joint units. The earlier MATLAB model takes mm and rad and returns CAD coordinates, with the manual zero at approximately (0.300, −43.202) mm. Nominal x2 encoder scales are 2.000°/count for A and 0.240964°/count for B.
 
 ## Initial hardware checks
 
 1. Keep the pen clear of the paper and switch off motor drive power while aligning. Set the gap from the inside face of the left front rail support to the front end face of the left crossbar sleeve to the nominal **63.60 mm**. The corresponding rear gap is **49.40 mm**. Align the pen arm parallel to the rails, with the pen pointing toward the front (CAD −Y). After alignment and a complete stop, use **Set manual zero** to store both encoder references. Repeat physical referencing after reset, Stop, or a fault. [CAD zero reference](https://github.com/kliang04/medical-robotics-group2-arduino/blob/1ba3cfcbef8f4c98c5279b39c6d128fc68d71696/Project%20Progress/Manual%20Zero-2026-11-17/manual_zero_top.png)
-2. Use the small shaft sign checks with the arm and rack clear. For A enter `+1` if positive shaft feedback moves the crossbar in CAD +Y and `-1` otherwise. For B enter `+1` if positive shaft feedback turns the arm counterclockwise from above and `-1` otherwise. Enter the measured absolute scales in the GUI. Nominal values are 0.18325957 mm/shaft° for A and 1 arm°/shaft° for B. The GUI defaults the scale entries to these geometry values and leaves both signs blank.
+2. Use the absolute shaft jog targets (A or B at −4° or +4° from zero) with the arm and rack clear. For A select `+1` if positive shaft feedback moves the crossbar in CAD +Y and `-1` otherwise. For B select `+1` if positive shaft feedback turns the arm counterclockwise from above and `-1` otherwise. Enter the measured absolute scales in the GUI. Nominal values are 0.18325957 mm/shaft° for A and 1 arm°/shaft° for B. The GUI defaults to these scales, leaves both signs blank and displays the corresponding paper distance per count near zero. It flags scales that differ sharply from the nominal units.
 3. Verify return and small movements with the mechanism clear. Use one XY test point before sending a series. Lower the pen manually when ready to draw. Lift it manually between separate strokes.
 4. Compare the encoder-derived trace with the marks on paper. Tune and measure position error on the assembled mechanism. PID is implemented in the firmware with initial P-only gains (A Kp 6.5, B Kp 6.0). The initial tracking and settling bands are A ±1° and B ±0.6° at the output shafts, with PWM caps of 100 and 50. With the nominal geometry those bands correspond separately to about 0.183 mm of rack motion and 0.52 mm of lateral motion near home. Check installed friction, backlash and feedback before tuning.
 
@@ -64,12 +68,16 @@ Both axes use a shared segment clock. The host subdivides straight Cartesian leg
 ## Verify without a board
 
 ~~~powershell
-python -B -m unittest -v test_plotter test_firmware
+python -B -m unittest -v test_plotter test_firmware test_plotter_gui test_plotter_inputs
 arduino-cli compile --fqbn arduino:renesas_uno:unor4wifi PlotterController
 ~~~
 
 The firmware suite compiles the real sketch using a desktop C++17 compiler and simulates Arduino I/O, time and encoder edges. Set `CXX` to the compiler executable if needed. The original firmware at `bf29b64` reproduced the 4 mm out-and-back failure with both counts held at zero. It sent `DONE` with peak PWM values of 0 (A) and 27 (B). The current tests cover this regression, the 1 mm dead band, the A drive timer, corner settling, boundary recovery, board-side start counts, and the independent stop protections.
 
-All 33 offline tests passed on Windows on 25 November 2026 (20 host and 13 firmware). The UNO R4 WiFi clean compile and link passed with Arduino CLI 1.2.0 and Renesas UNO core 1.6.0, using 66,156 of 262,144 bytes of flash and 8,876 of 32,768 bytes of static RAM. The offline Tkinter preview verified the origin and all four corners of the square. Powered direction, starting PWM, and the paper trace are pending.
+At the GUI review baseline `43084a7`, all 33 original tests passed on Windows (20 host and 13 firmware). Seven new Tk regression cases reproduced the reported failures before the fixes. After the fixes, all 51 offline tests passed (33 original and 18 new GUI tests). Simulated COM3 and COM9 verified the active port, reference rollover and a rejected zero. The B count sequence 0 → 8 → 0 produced the same approximately 1.68 mm out-and-back trace in one batch and in separate reads. The Stop request and acknowledgement, fault, unconfirmed result and telemetry timeout each displayed their own state.
+
+On the laptop's 150% Windows display setting, the 760 × 490 logical-pixel Tk window kept Stop, the fault reason, operation status and encoder readout visible. The same checks passed at 1000 × 700 and in a 760 × 490 test with Tk scaling set to 2.0. The actual Tk square preview showed four corners, 24 segments and a closed path.
+
+The previous UNO R4 WiFi clean compile and link passed with Arduino CLI 1.2.0 and Renesas UNO core 1.6.0, using 66,156 of 262,144 bytes of flash and 8,876 of 32,768 bytes of static RAM. Physical USB unplug and reconnect, the time from Stop to mechanical rest, and the paper trace are pending. Powered direction and starting PWM remain bench checks.
 
 To rerun the original firmware regression, set `PLOTTER_FIRMWARE_SOURCE` to a copy of the v1 sketch from `bf29b64` and `PLOTTER_LEGACY_PROTOCOL` to `1`. Run `python -B -m unittest -v test_firmware.FirmwareTests.test_stationary_encoders_never_complete_out_and_back`. The old sketch is expected to fail this test by reporting `DONE`.
