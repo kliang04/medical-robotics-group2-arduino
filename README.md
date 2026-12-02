@@ -6,7 +6,7 @@ An Arduino UNO R4 WiFi controls the EMG30 rack and the Pololu #5222 pen arm thro
 | --- | --- |
 | [Arduino sketch](Arduino/PlotterController/PlotterController.ino) | Dual-axis position control, encoder feedback and travel limits |
 | [Python GUI](Python/plotter.py) | Offline path preview and serial control |
-| [English wiring diagram](Wiring/wiring-diagram-en.svg) | Motor, encoder and L298N pin assignments |
+| [Wiring diagram](Wiring/wiring-diagram-en.svg) | Motor, encoder and L298N pin assignments |
 
 ## Run the Python GUI
 
