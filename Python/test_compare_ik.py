@@ -41,12 +41,12 @@ class ReportAnalysisTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
             slot = folder / "travel.json"
-            profile = profiles.build_profile("A" * 32, "offline", "BARE", (-10, 12, -20, 18),
-                                             zero=(2, 0), paper_sign=(-1, 1))
+            profile = profiles.build_profile("A" * 32, "offline", "PEN", (-10, 12, -20, 18),
+                                             zero=(2, 0))
             profiles.save(profile, slot)
             cal = profiles.calibration(profile)
             bounds = joint_bounds(cal, profile)
-            self.assertEqual(bounds[0], (-14, 18))
+            self.assertEqual(bounds[0], (-18, 14))
             self.assertNotEqual(analytical(forward((19, 0), cal), cal, bounds).status, "ok")
             with patch.object(sys, "argv", ["compare_ik", "--travel-profile", str(slot),
                                            "--output", str(folder), "--csv-only"]):

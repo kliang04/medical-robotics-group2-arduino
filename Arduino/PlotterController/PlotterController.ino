@@ -66,9 +66,9 @@ void disableEN(void*, Axis axis) {
 }
 void writeDirection(void*, Axis axis, int32_t direction) {
   const auto& c = configs[unsigned(axis)];
-  const int sign = axis == Axis::A ? direction : -direction;
-  digitalWrite(c.input1,sign > 0 ? HIGH : LOW);
-  digitalWrite(c.input2,sign < 0 ? HIGH : LOW);
+  // With the installed leads, IN2 high drives each positive paper axis.
+  digitalWrite(c.input1,direction < 0 ? HIGH : LOW);
+  digitalWrite(c.input2,direction > 0 ? HIGH : LOW);
 }
 uint32_t timeUs(void*) { return micros(); }
 Guard travel({nullptr,boardMask,boardRestore,boardDrain,boardLevels,boardPending,
@@ -256,7 +256,7 @@ bool parseInts(unsigned first, int32_t* out, unsigned count) {
 int64_t roundRatio(int64_t n, uint32_t d) {
   return (n + (n < 0 ? -int64_t(d/2) : int64_t(d/2))) / d;
 }
-Point relative(Point p) { return {paper.a-p.a,p.b-paper.b}; }
+Point relative(Point p) { return {p.a-paper.a,p.b-paper.b}; }
 float countDegrees(unsigned axis, int32_t counts) { return (360.0f*counts)/configs[axis].countsPerRevolution; }
 float angle(int32_t mdeg) { return mdeg / 1000.0f; }
 
@@ -274,7 +274,7 @@ float angle(int32_t mdeg) { return mdeg / 1000.0f; }
   else { field("-"); field("-"); }
   if (current.valid) {
     const int64_t za = referenced ? paper.a : 0, zb = referenced ? paper.b : 0;
-    signedField((za-current.position.a)*2000);
+    signedField((current.position.a-za)*2000);
     signedField(roundRatio((current.position.b-zb)*360000,1494));
   } else { field("-"); field("-"); }
   signedField(current.pwmA); signedField(current.pwmB);
@@ -313,9 +313,8 @@ void renewRun(uint32_t h, uint32_t n, uint32_t now) {
   if (!hexField(fields[6],16) || !uintField(fields[7],p.raw[0]) ||
       !uintField(fields[8],p.raw[1])) return false;
   strcpy(p.id,fields[6]);
-  if (same(fields[9],"PEN")) p.tool = Tool::Pen;
-  else if (same(fields[9],"BARE")) p.tool = Tool::Bare;
-  else return false;
+  if (!same(fields[9],"PEN")) return false;
+  p.tool = Tool::Pen;
   p.hard = !same(fields[14],"-");
   if (p.hard ? !parseInts(14,p.offset,2) : !same(fields[15],"-")) return false;
   if (!p.hard) p.offset[0] = p.offset[1] = 0;
@@ -331,13 +330,13 @@ void renewRun(uint32_t h, uint32_t n, uint32_t now) {
   const int inset = i == 0 && p.tool == Tool::Pen;
   const int32_t span = i ? KeatsBSpan : KeatsASpan;
   // With no absolute hard datum, fit the measured width in the axis travel budget.
-  const int64_t hardLo = (p.hard ? (i ? -58 : -186) : 0)+inset;
-  const int64_t hardHi = (p.hard ? (i ? 58 : 117) : span)-inset;
+  const int64_t hardLo = (p.hard ? (i ? -58 : -117) : 0)+inset;
+  const int64_t hardHi = (p.hard ? (i ? 58 : 186) : span)-inset;
   const int64_t offsetLo = hardLo-lo, offsetHi = hardHi-hi;
   if (offsetLo > offsetHi || (p.hard && (p.offset[i] < offsetLo || p.offset[i] > offsetHi)) ||
       innerLo > 0 || innerHi < 0 || z < innerLo || z > innerHi ||
       p.guard[j] < travel.reserve(Axis(i),-1) || p.guard[j+1] < travel.reserve(Axis(i),1) ||
-      (p.sign[i] != -1 && p.sign[i] != 1) || p.scale[i] < 1 || p.scale[i] > 10000000 ||
+      p.sign[i] != 1 || p.scale[i] < 1 || p.scale[i] > 10000000 ||
       lo < -span || hi > span || innerLo >= innerHi) return false;
   const Range bounds{int32_t(lo+anchor),int32_t(hi+anchor)};
   const Range inner{int32_t(innerLo+anchor),int32_t(innerHi+anchor)};
@@ -352,9 +351,9 @@ void renewRun(uint32_t h, uint32_t n, uint32_t now) {
   }
   return true;
 }
-bool diff(uint32_t raw, uint32_t anchor, unsigned axis, int32_t expectedDiff) {
+bool diff(uint32_t raw, uint32_t anchor, int32_t expectedDiff) {
   int64_t d;
-  return rawDelta(raw,anchor,d) && (axis ? d : -d) == expectedDiff;
+  return rawDelta(raw,anchor,d) && d == expectedDiff;
 }
 bool sameAssembly(const Profile& p, const Profile& base) {
   return p.tool == base.tool && p.hard == base.hard &&
@@ -375,7 +374,7 @@ bool sameGeometry(const Profile& p, const Profile& base) {
     if (mask != 31 || p.raw[0] != markRaw[4][0] || p.raw[1] != markRaw[4][1] ||
         p.zero[0] || p.zero[1]) return false;
     for (unsigned i=0; i<4; ++i)
-      if (!diff(markRaw[i][i/2],p.raw[i/2],i/2,p.bounds[i])) return false;
+      if (!diff(markRaw[i][i/2],p.raw[i/2],p.bounds[i])) return false;
     return true;
   }
   if (!referenced || same(p.id,active.id) || memcmp(p.raw,active.raw,sizeof p.raw) ||
@@ -383,13 +382,13 @@ bool sameGeometry(const Profile& p, const Profile& base) {
   if (same(fields[5],"EDIT")) {
     for (unsigned i=0; i<4; ++i) {
       if (mask & (1u << i)) {
-        if (!diff(markRaw[i][i/2],p.raw[i/2],i/2,p.bounds[i])) return false;
+        if (!diff(markRaw[i][i/2],p.raw[i/2],p.bounds[i])) return false;
       } else if (p.bounds[i] != active.bounds[i]) return false;
     }
     if (!(mask & 16)) return !memcmp(p.zero,active.zero,sizeof p.zero);
   } else if (mask != 16 || !sameGeometry(p,active)) return false;
-  return diff(markRaw[4][0],p.raw[0],0,p.zero[0]) &&
-         diff(markRaw[4][1],p.raw[1],1,p.zero[1]);
+  return diff(markRaw[4][0],p.raw[0],p.zero[0]) &&
+         diff(markRaw[4][1],p.raw[1],p.zero[1]);
 }
 [[gnu::noinline]] void cfgReply(uint32_t q) {
   const auto& p = active;
@@ -407,7 +406,7 @@ bool sameGeometry(const Profile& p, const Profile& base) {
   int64_t a, b;
   if (!rawDelta(candidate.raw[0],current.rawA,a) || !rawDelta(candidate.raw[1],current.rawB,b))
     return false;
-  a = current.position.a-a;
+  a = current.position.a+a;
   b += current.position.b;
   return a >= -KeatsASpan && a <= KeatsASpan && b >= -KeatsBSpan && b <= KeatsBSpan &&
          profileAxis(0,int32_t(a)) && profileAxis(1,int32_t(b));
@@ -491,7 +490,7 @@ Command pendingCommand;
   }
 }
 [[gnu::noinline]] bool targetFits(int32_t a, int32_t b) {
-  return targetEnvelope(paper,a,b,1000,envelope) && drawing.contains(envelope);
+  return targetEnvelope(paper,a,b,1000,envelope,true) && drawing.contains(envelope);
 }
 [[gnu::noinline]] bool planFits() {
   if (!planCount || !plan[planCount-1].checkpoint || !drawing.contains(current.position)) return false;
@@ -657,7 +656,7 @@ char request[S2Link::MaxData+1];
     return;
   }
   if (same(line,"HELLO")) {
-    begin("HELLO,4,120,KEATS2");
+    begin("HELLO,5,120,KEATS2");
     field(link.motionAllowed() ? link.identity().uid : "-"); field(boot());
     send(Priority::Reply);
     return;
@@ -901,6 +900,7 @@ void onLinkFault(void*, uint32_t) {
 void encoderEdge(Axis axis) {
   const auto& c = configs[unsigned(axis)];
   const int level = digitalRead(c.encoderA);
+  // On both installed encoders an unequal phase is +1 toward +Y / +X.
   travel.edge(axis,level != digitalRead(c.encoderB) ? 1 : -1,millis(),level);
 }
 void encoderA() { encoderEdge(Axis::A); }
@@ -956,7 +956,7 @@ void loop() {
   }
   if (!replyTxFailed) serviceJog(micros());
   if (!replyTxFailed && prepareControl(millis(),micros()) &&
-      travel.runDrive(-driveRequest[0],driveRequest[1],current.e)) checkControl(millis());
+      travel.runDrive(driveRequest[0],driveRequest[1],current.e)) checkControl(millis());
 #if defined(ARDUINO_UNOWIFIR4)
   if (pwmFailure && (travel.fault() == Fault::None || travel.fault() == Fault::NoFeedback))
     travel.revoke(Fault::Internal);

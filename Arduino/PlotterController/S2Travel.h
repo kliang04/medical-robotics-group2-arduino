@@ -138,10 +138,10 @@ inline bool toMachine(Point w, uint32_t rawA, uint32_t rawB, uint32_t anchorA,
 // Exact integer command units, e.g. millidegrees with unitsPerDegree=1000.
 // Return floor/ceiling envelopes so testing containment rounds inward.
 inline bool targetEnvelope(Point zero, int32_t a, int32_t b,
-                           uint32_t unitsPerDegree, Window& out) {
+                           uint32_t unitsPerDegree, Window& out, bool paperAxes = false) {
   if (!unitsPerDegree) return false;
   const int64_t denominator = 360LL * unitsPerDegree;
-  const int64_t numerators[] = {-180LL * a, 1494LL * b};
+  const int64_t numerators[] = {(paperAxes ? 180LL : -180LL) * a, 1494LL * b};
   const int32_t zeros[] = {zero.a, zero.b};
   Range result[2];
   for (unsigned i = 0; i < 2; ++i) {
@@ -206,9 +206,10 @@ class Guard {
       if (x > high_[index]) high_[index] = x;
       if (high_[index] - low_[index] > (index ? KeatsBSpan : KeatsASpan)) latch(Fault::Window);
     }
+    const int32_t machineStep = !keats_ && axis == Axis::A ? -rawStep : rawStep;
     if (startingMotion || (coastProtected_ & (1u << index))) latch(Fault::PrestartMotion);
-    else if (run && !direction) stoppedEdge(index, axis == Axis::A ? -rawStep : rawStep);
-    else if (run && direction != (axis == Axis::A ? -rawStep : rawStep))
+    else if (run && !direction) stoppedEdge(index, machineStep);
+    else if (run && direction != machineStep)
       latch(phase_ == Phase::Starting ? Fault::PrestartMotion : Fault::Reverse);
     const bool trackingPulse = phase_ == Phase::Pulse || phase_ == Phase::Settling || faultCoast;
     const bool timerCut = valid && trackingPulse && pulseEdge(axis, edgeUs, coordinate);
@@ -240,8 +241,7 @@ class Guard {
   // The KEATS guard is permanently in boot-local machine coordinates.
   static bool bootPosition(uint32_t a, uint32_t b, Point& p) {
     if (a == 0x80000000u || b == 0x80000000u) return false;
-    const uint32_t ma = uint32_t(0)-a;
-    p.a = ma <= INT32_MAX ? int32_t(ma) : -int32_t(uint32_t(0)-ma);
+    p.a = a <= INT32_MAX ? int32_t(a) : -int32_t(uint32_t(0)-a);
     p.b = b <= INT32_MAX ? int32_t(b) : -int32_t(uint32_t(0)-b);
     return true;
   }
@@ -439,7 +439,7 @@ class Guard {
   uint32_t boundRaw(unsigned side) const {
     const Range r = limits(window(),Axis(side/2));
     const uint32_t x = uint32_t(side%2 ? r.hi : r.lo);
-    return side/2 ? localB_+x : localA_-x;
+    return side/2 ? localB_+x : localA_+x;
   }
   [[gnu::noinline]] bool keatsStart(uint32_t q, uint32_t e, const Budget& b, int32_t proof=0) {
     Lock lock(*this);
@@ -484,7 +484,7 @@ class Guard {
     Lock lock(*this);
     Window limits, envelope;
     return hasActive_ && zero.a == active_.zA && zero.b == active_.zB &&
-           innerOf(active_, limits) && targetEnvelope(zero, a, b, scale, envelope) &&
+           innerOf(active_, limits) && targetEnvelope(zero, a, b, scale, envelope, keats_) &&
            limits.contains(envelope);
   }
 
@@ -940,7 +940,7 @@ class Guard {
   Snapshot read() const {
     const Fault fault = fault_;
     Snapshot s{rawA_, rawB_, epoch_, edgeA_, edgeB_, changed_, {}, false, aligned_,
-               int16_t(-pwm_[0]), pwm_[1], fault == Fault::None ? phase_ : Phase::Fault, fault};
+               int16_t(keats_ ? pwm_[0] : -pwm_[0]), pwm_[1], fault == Fault::None ? phase_ : Phase::Fault, fault};
     if (keats_) s.valid = bootPosition(s.rawA-localA_,s.rawB-localB_,s.position);
     else if (aligned_) s.valid = toMachine(witness_, s.rawA, s.rawB, anchorA_, anchorB_, s.position);
     else if (watch_) s.valid = toMachine({0, 0}, s.rawA, s.rawB, localA_, localB_, s.position);

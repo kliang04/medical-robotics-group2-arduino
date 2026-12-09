@@ -1,12 +1,16 @@
 # Group 2 final demonstration
 
-V4.1 plotter · 2 December 2026
+V4.1 plotter · 9 December 2026
 
-| Folder | Contents |
+| Task | File or folder |
 | --- | --- |
+| Run the plotter | For the current Y+ board (`BB12D997`), open [Python/plotter.py](Python/plotter.py). The packaged `Plotter_GUI.exe` is the operator entry point for the earlier `FFB0C0FA` release. [Release manifest](../Releases/Group2_Plotter_40mm_DONE_2026-12-09/MANIFEST.txt) |
+| Compare inverse kinematics for the individual report | Run [Python/compare_ik.py](Python/compare_ik.py) offline. |
+| Run automated tests | The `test_*.py` files under [Python](Python/) exercise the software and simulator. See the [test instructions](Python/README.md). |
+| Follow the bench procedure | Read the [user manual](<User Manual/User_Manual.pdf>). |
 | [Wiring](Wiring/) | [Motor wiring diagram](Wiring/wiring-diagram-en.svg) and a PNG for slides. The earlier [stripboard drawing](Wiring/stripboard-soldering-en.svg) is kept as a design reference. |
 | [Arduino](Arduino/PlotterController/PlotterController.ino) | Dual-axis control sketch for the Arduino UNO R4 WiFi. Keep the sketch inside its `PlotterController` folder. |
-| [Python](Python/plotter.py) | KEATS2 GUI, kinematics, serial protocol, travel profile, teaching wizard and dependency list. |
+| [Python](Python/README.md) | File guide for the GUI, CSV recorder, kinematics, serial protocol and travel calibration. |
 | [Presentation](Presentation/) | Reserved for the final group PowerPoint. Slides are pending. |
 
 ## Offline preview

@@ -30,7 +30,8 @@ except ImportError:  # pragma: no cover - Windows
 SCHEMA_VERSION = 1
 KIND_PLOTTER_TRAVEL = "plotter-travel"
 STATUS_COMPLETE = "complete"
-MODEL_VERSION = "x2/A-/B+"
+LEGACY_MODEL_VERSION = "x2/A-/B+"
+MODEL_VERSION = "x2/A+/B+"
 COUNTS_PER_REV_A = 180
 COUNTS_PER_REV_B = 1494
 
@@ -419,8 +420,8 @@ def _validate_frame(frame: Any) -> dict[str, Any]:
     frm = _require_dict(frame, "frame")
     _reject_unknown_keys(frm, _FRAME_KEYS, "frame")
     model_version = _require_non_empty_str(frm.get("model_version"), "frame.model_version")
-    if model_version != MODEL_VERSION:
-        raise CorruptProfileError(f"frame.model_version must be {MODEL_VERSION!r}")
+    if model_version != LEGACY_MODEL_VERSION:
+        raise CorruptProfileError(f"frame.model_version must be {LEGACY_MODEL_VERSION!r}")
     cpr_a = _require_int(frm.get("counts_per_rev_a"), "frame.counts_per_rev_a")
     cpr_b = _require_int(frm.get("counts_per_rev_b"), "frame.counts_per_rev_b")
     if cpr_a != COUNTS_PER_REV_A or cpr_b != COUNTS_PER_REV_B:
@@ -1010,18 +1011,6 @@ def save(
                 )
             if validated == existing:
                 return validated
-            if existing["protocol"] == "KEATS1":
-                # A confirmed edit can replace the active slot. Keep the exact R3
-                # bytes (including whitespace) so the archived host can still use them.
-                archive = target.with_name(f"{target.stem}.r3-{existing_rev}{target.suffix}")
-                raw = target.read_bytes()
-                if hashlib.sha256(raw).hexdigest() != existing_raw_sha:
-                    raise RevisionConflictError("R3 profile changed before archival")
-                if archive.exists():
-                    if archive.read_bytes() != raw:
-                        raise RevisionConflictError(f"conflicting R3 archive {archive}")
-                else:
-                    _atomic_write(archive, raw)
         else:
             if (
                 expected_revision != NEW_FILE_REVISION
@@ -1075,11 +1064,11 @@ def sdiff(raw, anchor):
 
 
 def machine_counts(raw, anchor_raw):
-    return -sdiff(raw[0], anchor_raw[0]), sdiff(raw[1], anchor_raw[1])
+    return sdiff(raw[0], anchor_raw[0]), sdiff(raw[1], anchor_raw[1])
 
 
 def shaft_angles(machine, zero=(0, 0)):
-    return (zero[0] - machine[0]) * 2, (machine[1] - zero[1]) * 360 / 1494
+    return (machine[0] - zero[0]) * 2, (machine[1] - zero[1]) * 360 / 1494
 
 
 def inner_bounds(profile):
@@ -1100,7 +1089,7 @@ def encoded_target(angles, profile):
     """Round exactly as on the wire, then enclose both neighboring counts."""
     from math import floor, isfinite
     encoded = []
-    for angle, zero, cpr, (lo, hi) in zip(angles, profile["zero"], (-180,1494), drawing_bounds(profile)):
+    for angle, zero, cpr, (lo, hi) in zip(angles, profile["zero"], (180,1494), drawing_bounds(profile)):
         if not isfinite(angle):
             raise ValueError("Non-finite target angle.")
         value = floor(abs(angle)*1000 + .5) * (-1 if angle < 0 else 1)
@@ -1116,7 +1105,7 @@ def calibration(profile):
     frame = profile["frame"]
     a, b = drawing_bounds(profile)
     za, zb = profile["zero"]
-    bounds = (((za-a[1])*2, (za-a[0])*2), ((b[0]-zb)*360/1494, (b[1]-zb)*360/1494))
+    bounds = (((a[0]-za)*2, (a[1]-za)*2), ((b[0]-zb)*360/1494, (b[1]-zb)*360/1494))
     return Calibration(*frame["paper_sign"], *(v / 1_000_000 for v in frame["scale_micro"]), bounds)
 
 
@@ -1131,7 +1120,7 @@ def validate(doc, *, require_sha256=True):
     if not isinstance(doc, dict) or set(doc) - {"sha256"} != V2_KEYS - {"sha256"}:
         raise CorruptProfileError("invalid v2 fields; select a new path for an older profile")
     if (type(doc["schema"]) is not int or doc["schema"] != 2
-            or doc["kind"] != "keats-plotter-travel" or doc["protocol"] not in ("KEATS1", "KEATS2")):
+            or doc["kind"] != "keats-plotter-travel" or doc["protocol"] != "KEATS2"):
         raise CorruptProfileError("unsupported travel profile; select a new path")
     for field, size in (("uid", 32), ("revision", 16)):
         value = _require_non_empty_str(doc[field], field)
@@ -1139,14 +1128,14 @@ def validate(doc, *, require_sha256=True):
             raise CorruptProfileError(f"invalid {field}")
     _validate_utc(doc["created_utc"], "created_utc")
     _require_non_empty_str(doc["assembly"], "assembly")
-    if doc["tool"] not in ("BARE", "PEN"):
+    if doc["tool"] != "PEN":
         raise CorruptProfileError("invalid tool")
     frame = _require_dict(doc["frame"], "frame")
     if set(frame) != FRAME_KEYS or frame["model"] != MODEL_VERSION:
         raise CorruptProfileError("invalid reference frame")
     if _vector(frame["cpr"], "cpr", 2, 1, 1494) != [180, 1494]:
         raise CorruptProfileError("invalid encoder resolution")
-    if 0 in _vector(frame["paper_sign"], "paper_sign", 2, -1, 1):
+    if _vector(frame["paper_sign"], "paper_sign", 2, -1, 1) != [1, 1]:
         raise CorruptProfileError("invalid paper direction")
     _vector(frame["scale_micro"], "scale_micro", 2, 1, 10_000_000)
     witness = frame["witness"]
@@ -1156,7 +1145,7 @@ def validate(doc, *, require_sha256=True):
         _require_non_empty_str(label, "witness")
     hard = frame["hard_at_w"]
     if hard != [None, None]:
-        _vector(hard, "hard_at_w", 2, -186, 117)
+        _vector(hard, "hard_at_w", 2, -117, 186)
     max_span = max(KEATS_A_SPAN, KEATS_B_SPAN)
     bounds = _vector(doc["bounds"], "bounds", 4, -max_span, max_span)
     zero = _vector(doc["zero"], "zero", 2, -max_span, max_span)
@@ -1169,7 +1158,7 @@ def validate(doc, *, require_sha256=True):
     if hard[0] is None:
         limits_by_axis = ((inset, KEATS_A_SPAN-inset), (0, KEATS_B_SPAN))
     else:
-        limits_by_axis = ((HARD_A_MIN+inset, HARD_A_MAX-inset), (-58, 58))
+        limits_by_axis = ((-HARD_A_MAX+inset, -HARD_A_MIN-inset), (-58, 58))
     for i, (inner, limits) in enumerate(zip(inner_bounds(doc), limits_by_axis)):
         lo, hi = bounds[2*i:2*i+2]
         low_offset, high_offset = limits[0] - lo, limits[1] - hi
@@ -1195,22 +1184,34 @@ def select_profile_path(path=None):
             load_with_digest(slot)
         return slot
     original = default_profile_path()
-    next_slot = original.with_name("travel-profile.keats2.json")
-    for slot in (next_slot, original.with_name("travel-profile.keats1.json")):
-        if slot.exists():
-            load_with_digest(slot)
-            return slot
-    if not original.exists():
-        return original
-    try:
-        load_with_digest(original)
-    except CorruptProfileError as error:
+    new_slot = original.with_name("travel-profile.y-plus.json")
+    if new_slot.exists():
+        load_with_digest(new_slot)
+        return new_slot
+    for slot in (original.with_name("travel-profile.keats2.json"),
+                 original.with_name("travel-profile.keats1.json"), original):
+        if not slot.exists():
+            continue
         try:
-            doc = json.loads(original.read_text(encoding="utf-8"), object_pairs_hook=_reject_duplicate_keys)
-            _validate_v1(doc)
-        except (ValueError, OSError, TypeError, KeyError):
-            raise error from None
-        return next_slot
+            load_with_digest(slot)
+        except CorruptProfileError as error:
+            # Keep older calibration bytes in place, including directional coast evidence.
+            # Only a recognised, checksum-valid legacy file opens a fresh teaching slot.
+            try:
+                old = json.loads(slot.read_text(encoding="utf-8"), object_pairs_hook=_reject_duplicate_keys)
+                if isinstance(old, dict) and old.get("schema") == 2:
+                    if (old.get("kind") != "keats-plotter-travel" or
+                            old.get("protocol") not in ("KEATS1", "KEATS2") or
+                            not isinstance(old.get("frame"), dict) or
+                            old["frame"].get("model") != LEGACY_MODEL_VERSION or
+                            old.get("sha256") != compute_sha256(old)):
+                        raise ValueError("unrecognised legacy profile")
+                else:
+                    _validate_v1(old)
+            except (ValueError, OSError, TypeError, KeyError, AttributeError):
+                raise error from None
+            return new_slot
+        return slot
     return original
 
 

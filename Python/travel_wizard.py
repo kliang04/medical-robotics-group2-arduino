@@ -37,15 +37,11 @@ class TravelWizard:
         self.guard_recovery = None
         self.jog_epoch = None
         self.assembly = "plotter"
-        self.tool = "PEN"
-        self.paper_sign = (1, 1)
         try:
             self.path = profiles.select_profile_path(path)
             if self.path.exists():
                 self.original, self.digest = profiles.load_with_digest(self.path)
                 self.assembly = self.original["assembly"]
-                self.tool = self.original["tool"]
-                self.paper_sign = tuple(self.original["frame"]["paper_sign"])
         except (OSError, ValueError) as error:
             self.path = None
             self.message = f"Profile unavailable. Choose a new profile path · {error_text(error)}"
@@ -210,8 +206,7 @@ class TravelWizard:
             previous = self.original if self.original and self.original["assembly"] == assembly else None
             guards = self.session.guards_for_new(previous_profile=previous)
             try:
-                doc = profiles.build_profile(self.session.uid, assembly, self.tool, bounds,
-                                             paper_sign=self.paper_sign, guards=guards)
+                doc = profiles.build_profile(self.session.uid, assembly, "PEN", bounds, guards=guards)
             except ValueError as error:
                 raise ValueError(f"Marks and coast margins leave no usable workspace. Original profile retained · {error_text(error)}") from error
             self.configure("NEW", doc, anchor, now)
@@ -264,6 +259,7 @@ class TravelWizard:
                     self.message = ("Profile UID does not match the board" if self.original and
                                     self.original["uid"] != self.session.uid else
                                     "STOP confirmed" if event.reason == "OPERATOR" else
+                                    "Connected · Teach the four limits and paper zero" if self.path and not self.original else
                                     "Connected" if self.path else self.message)
                 else:
                     self.message = f"STOP confirmed · {event.reason} · Disconnect and reconnect"

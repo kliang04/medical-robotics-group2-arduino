@@ -159,8 +159,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.drain()
         self.assertEqual(self.request_count(b"JOG,"), count + 1, self.diagnostic())
         self.assertGreater(self.port.pins[2 if axis == "A" else 5], 0, self.diagnostic())
-        raw_step = direction * (-1 if axis == "A" else 1)
-        edge = "+" if raw_step > 0 else "-"
+        edge = "+" if direction > 0 else "-"
         index = 0 if axis == "A" else 1
         self.port.command(f"SIM EDGE_AT 3000 {index} {edge * int(self.request('JOG')[9])}")
         if coast:
@@ -184,7 +183,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         return next(w for w in self.app.mark_dialog.winfo_children() if str(w.cget("text")).startswith(label))
 
     def mark_fixture(self, *, a_min=-30, a_max=30, b_min=-50, b_max=50, zero=(0, 0)):
-        for kind, raw in (("AMIN", (-a_min, 0)), ("AMAX", (-a_max, 0)),
+        for kind, raw in (("AMIN", (a_min, 0)), ("AMAX", (a_max, 0)),
                           ("BMIN", (0, b_min)), ("BMAX", (0, b_max)), ("ZERO", zero)):
             self.mark_at(kind, raw)
 
@@ -208,9 +207,8 @@ class EndToEnd(test_firmware.FirmwareHarness):
                       if widget.cget("text") == label)
         button.invoke()
 
-    def configure_r2(self, a_min, a_max, *, direction=1):
+    def configure_r2(self, a_min, a_max):
         self.connect()
-        self.app.signs[0].set(direction)
         self.mark_fixture(a_min=a_min, a_max=a_max)
         self.assertTrue(self.app.session.ready(self.now), self.diagnostic())
         doc = profiles.load(self.path)
@@ -219,7 +217,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
 
     def require_idle_after_larger_jog(self, direction, *, coast=2):
         before = self.path.read_bytes()
-        self.place(direction*10,0)
+        self.place(-direction*10,0)
         self.tick(100)
         self.jog("A", direction, coast=coast)
         label = "A+" if direction > 0 else "A−"
@@ -247,23 +245,25 @@ class EndToEnd(test_firmware.FirmwareHarness):
 
     def check_r2_new_bounds(self, direction):
         a_min, a_max = (-30, 9) if direction > 0 else (-9, 30)
-        original = self.configure_r2(a_min, a_max, direction=direction)
+        original = self.configure_r2(a_min, a_max)
         self.published = set()
         single, square = EXPERIMENTS
         self.run_experiment(single, 1)
         old_job = self.request("CLEAR")[3]
         old_spot = direction * 6
-        self.place(-direction * 3, 0)
+        self.place(direction * 3, 0)
         self.tick(100)
         self.press_experiment_button(square)
-        self.press_experiment_button("Mirror Y")
+        if direction < 0:
+            self.press_experiment_button("Mirror Y")
         self.assertTrue(self.app.preview_valid(self.now), self.diagnostic())
         before = self.require_idle_after_larger_jog(direction)
         self.assertIn("STEP trip=2 off=2 peak=4 final=4 off_us=3000",
                       [row["reason"] for row in self.app.jog_rows])
         clear_count = self.request_count(b"CLEAR,")
         self.press_experiment_button(square)
-        self.press_experiment_button("Mirror Y")
+        if direction < 0:
+            self.press_experiment_button("Mirror Y")
         self.app.run_button.invoke()
         self.app.run_path()
         self.assertEqual(self.request_count(b"CLEAR,"), clear_count)
@@ -273,7 +273,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         boot, gen, epoch = session.boot, session.generation, session.last_state.e
         q = int(self.request("JOG")[3]) + 1
         revision = original["revision"]
-        old_target = -2000 * old_spot
+        old_target = 2000 * old_spot
         writes = self.port.writes
         self.expect_direct_replies([
             (f"RUN,{boot},{gen},{q},{old_job},1,{epoch},{revision}",
@@ -315,7 +315,8 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.assertFalse(session.exceeded_guard_directions)
         clear_count = self.request_count(b"CLEAR,")
         self.press_experiment_button(square)
-        self.press_experiment_button("Mirror Y")
+        if direction < 0:
+            self.press_experiment_button("Mirror Y")
         self.assertIn("inner bounds", self.app.status.get())
         self.app.run_button.invoke()
         self.app.run_path()
@@ -337,7 +338,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
              f"ERR,{boot},{gen},{q+2},RUN,QUEUE"),
         ])
         self.assertEqual(self.port.writes, writes)
-        new_target = -2000 * direction * 5
+        new_target = 2000 * direction * 5
         rows = self.expect_direct_replies([
             (f"CLEAR,{boot},{gen},{q+3},{epoch},{revision},1",
              f"OK,CLEAR,{boot},{gen},{q+3},{q+3},1"),
@@ -401,20 +402,76 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.assertNotEqual(before, self.path.read_bytes())
         self.assertTrue(self.app.session.ready(self.now), self.diagnostic())
 
-    def test_r3_profile_witness_reuse_preserves_original_bytes(self):
+    def test_old_default_slot_requires_five_fresh_marks(self):
+        old = profiles.build_profile("00112233445566778899AABBCCDDEEFF", "plotter", "PEN",
+                                     (-138, 143, -115, 145), guards=(7, 9, 12, 15))
+        old["frame"]["model"] = "x2/A-/B+"
+        old["sha256"] = profiles.compute_sha256(old)
+        raw = profiles.canonical_json_bytes(old)
+        self.path.write_bytes(raw)
+        self.app.profile_path = None
+        with patch.object(profiles, "default_profile_path", return_value=self.path):
+            self.connect()
+            self.assertTrue(self.app.reuse_button.instate(["disabled"]))
+            self.app.reuse_button.invoke()
+            self.assertEqual(self.request_count(b"CFG,"), 0)
+            self.mark_fixture(a_min=-26, a_max=40)
+            self.assertEqual(self.request_count(b"MARK,"), 5)
+            self.assertEqual(self.request("CFG")[5], "NEW")
+            new_slot = self.app.wizard.path
+            new = profiles.load(new_slot)
+            self.assertNotEqual(new_slot, self.path)
+            self.assertEqual(new["frame"]["model"], "x2/A+/B+")
+            self.assertEqual(new["frame"]["paper_sign"], [1, 1])
+            self.assertEqual(new["tool"], "PEN")
+            self.assertEqual(new["bounds"], [-26, 40, -50, 50])
+            self.assertEqual(new["guards"], [3, 3, 12, 12])
+            self.app.disconnect()
+            self.connect("boot2", raw=(4, 6))
+            self.app.reuse_button.invoke()
+            self.tick(150)
+            self.assertEqual(self.request("CFG")[5:7], ["REUSE", new["revision"]])
+            self.assertTrue(self.app.session.ready(self.now))
+            self.assertEqual(self.path.read_bytes(), raw)
+
+    def test_four_arrow_keys_drive_paper_axes_with_matching_encoder_counts(self):
+        self.connect()
+        position = [0, 0]
+        for axis, direction in (("A", 1), ("A", -1), ("B", 1), ("B", -1)):
+            with self.subTest(axis=axis, direction=direction):
+                self.hold_key_event(axis, "<KeyPress>", "2", sign=direction)
+                self.drain()
+                self.assertEqual(self.request("JOG")[5:7], [axis, str(direction)])
+                i = "AB".index(axis)
+                pins = self.port.pins
+                bridge = pins[3*i:3*i+3]
+                self.assertEqual(bridge, (int(direction < 0), int(direction > 0), 80 if i == 0 else 50))
+                self.assertEqual(pins[3*(1-i):3*(1-i)+3], (0, 0, 0))
+                self.hold_key_event(axis, "<KeyRelease>", "3", sign=direction)
+                # Derive quadrature phase from the independently observed bridge pins.
+                edge = "+" if bridge[1] else "-"
+                self.port.command(f"SIM EDGE_AT 3500 {i} {edge*2}")
+                self.tick(500)
+                position[i] += 2*direction
+                state = self.app.session.last_state
+                self.assertEqual(state.raw, tuple(v % 2**32 for v in position))
+                self.assertEqual((state.aa, state.ab), (position[0]*2000, round(position[1]*360000/1494)))
+                self.assertEqual((state.pa, state.pb), (0, 0))
+                self.assertIn(f"{axis} {position[i]} counts", self.app.position.get())
+
+    def test_previous_axis_model_cannot_reuse_or_configure(self):
         original = self.teach()
         self.app.disconnect()
-        legacy = dict(original, protocol="KEATS1")
-        del legacy["sha256"]
-        self.path.unlink()
-        profiles.save(profiles.validate(legacy, require_sha256=False), self.path)
-        expected = self.path.read_bytes()
+        original["frame"]["model"] = "x2/A-/B+"
+        original["sha256"] = profiles.compute_sha256(original)
+        expected = profiles.canonical_json_bytes(original)
+        self.path.write_bytes(expected)
         self.connect("boot2", raw=(10, 12))
-        self.assertFalse(self.app.session.ready(self.now))
+        self.assertTrue(self.app.reuse_button.instate(["disabled"]))
         self.app.reuse_button.invoke()
         self.tick(150)
-        self.assertTrue(self.app.session.ready(self.now), self.diagnostic())
-        self.assertEqual(self.app.wizard.anchor, (10, 12))
+        self.assertEqual(self.request_count(b"CFG,"), 0)
+        self.assertFalse(self.app.session.ready(self.now))
         self.assertEqual(self.path.read_bytes(), expected)
 
     def test_r2_reteaching_disk_conflict_preserves_external_bytes(self):
@@ -499,7 +556,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.mark_fixture(a_min=-125, a_max=116, b_min=-130, b_max=130)
         self.assertTrue(self.app.session.ready(self.now))
         before = self.path.read_bytes()
-        self.place(-116, -87)
+        self.place(116, -87)
         self.tick(375)
         self.reconnect_running_board()
         self.assertTrue(self.app.jog_buttons["A",1].instate(["disabled"]))
@@ -508,9 +565,9 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.assertTrue(all(not btn.instate(["disabled"]) for btn in self.app.jog_buttons.values()),self.diagnostic())
         self.assertEqual(self.port.pins,(0,)*6)
         self.jog("A",1)
-        self.assertEqual(self.app.session.last_state.rA,(-118) % 2**32)
+        self.assertEqual(self.app.session.last_state.rA,118)
         self.assertEqual(self.app.session.last_state.rB,(-87) % 2**32)
-        self.mark_at("AMAX",(-118,-87))
+        self.mark_at("AMAX",(118,-87))
         self.assertTrue(self.app.jog_buttons["A",1].instate(["disabled"]))
         self.jog("A",-1)
         self.assertIn("AMAX",self.app.mark_progress.cget("text"))
@@ -521,7 +578,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         original=self.path.read_bytes()
         self.app.preview_path()
         self.assertTrue(self.app.preview_valid(self.now))
-        self.place(-30,0)
+        self.place(30,0)
         self.tick(375)
         self.assertTrue(self.app.jog_buttons["A",1].instate(["disabled"]))
         self.app.recalibrate_button.invoke()
@@ -550,7 +607,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.assertEqual(self.app.wizard.profile,original)
         self.assertEqual(self.path.read_bytes(),before)
         self.assertEqual(self.port.pins,(0,)*6)
-        self.place(-58,3)
+        self.place(42,3)
         self.tick(375)
         self.assertTrue(self.app.jog_buttons["A",1].instate(["disabled"]))
         self.assertFalse(self.app.jog_buttons["A",-1].instate(["disabled"]))
@@ -568,7 +625,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
                 self.assertEqual(self.path.read_bytes(), before)
                 self.assertFalse(self.app.session.ready(self.now))
                 self.assertTrue(self.app.run_button.instate(["disabled"]))
-        self.mark_at("ZERO", (-1, 2))
+        self.mark_at("ZERO", (1, 2))
         accepted = profiles.load(self.path)
         self.assertEqual(accepted["zero"], [1, 2])
         self.assertEqual(accepted["bounds"], original["bounds"])
@@ -577,7 +634,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.assertEqual(self.request("CFG")[5], "PAPER")
         before = self.path.read_bytes()
         self.app.paper_button.invoke()
-        self.mark_at("ZERO", (-1, 4))
+        self.mark_at("ZERO", (1, 4))
         self.assertIn("off its neutral witness mark", self.app.status.get())
         self.assertEqual(self.request_count(b"CFG,"), 2)
         self.assertEqual(self.path.read_bytes(), before)
@@ -688,7 +745,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.assertTrue(self.app.session.ready(self.now), self.diagnostic())
         self.assertEqual(self.app.wizard.anchor, (10, 12))
         self.app.paper_button.invoke()
-        self.place(9, 14)
+        self.place(11, 14)
         self.tick(100)
         self.app.mark_buttons["ZERO"].invoke()
         self.drain()
@@ -753,7 +810,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
     def test_paper_disk_conflict_preserves_external_bytes(self):
         self.teach()
         self.app.paper_button.invoke()
-        self.place(-1, 2)
+        self.place(1, 2)
         self.tick(100)
         replacement = self.path.read_bytes() + b"\n"
         self.path.write_bytes(replacement)
@@ -771,7 +828,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.teach()
         before = self.path.read_bytes()
         self.app.paper_button.invoke()
-        self.place(-1, 2)
+        self.place(1, 2)
         self.tick(100)
         self.app.mark_buttons["ZERO"].invoke()
         with patch("travel_profile.os.replace", side_effect=OSError("simulated disk failure")) as replace:
@@ -801,7 +858,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         kind = axis + ("MAX" if sign > 0 else "MIN")
         if known_end and not self.app.wizard.envelope and kind not in self.app.wizard.edge_raw:
             start = self.app.session.last_state.raw
-            self.mark_at(kind, (-sign*100,0) if axis == "A" else (0,sign*50))
+            self.mark_at(kind, (sign*100,0) if axis == "A" else (0,sign*50))
             self.place(*start)
             self.tick(75)
             self.assertIn(kind, self.app.wizard.edge_raw)
@@ -820,7 +877,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
 
     def complete_held_step(self, axis, *, edges=None, coast=0, sign=1):
         index = "AB".index(axis)
-        edge = "-" if (axis == "A") == (sign == 1) else "+"
+        edge = "+" if sign > 0 else "-"
         if edges is None:
             edges = int(self.request("JOG")[9])
         if edges:
@@ -837,7 +894,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         # A withdrawn root cannot acquire keyboard focus for event_generate.
         command = self.root.bind(binding).split("[", 1)[1].split()[0]
         fields = list(self.mouse_substitutions(self.root))
-        fields[12] = {("A",1): "Right", ("A",-1): "Left", ("B",1): "Up", ("B",-1): "Down"}[axis,sign]
+        fields[12] = {("A",1): "Up", ("A",-1): "Down", ("B",1): "Right", ("B",-1): "Left"}[axis,sign]
         fields[15] = event_type
         self.root.tk.call(command, *fields)
 
@@ -879,7 +936,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.assertEqual(self.request_count(b"JOG,"), count + 10)
         self.assertEqual(self.port.pins, (0,) * 6)
         self.assertEqual(self.app.session.last_state.raw,
-                         ((-sign*44) % 2**32, 0) if axis == "A" else (0, (sign*20) % 2**32))
+                         ((sign*44) % 2**32, 0) if axis == "A" else (0, (sign*20) % 2**32))
 
     def test_hold_mouse_a_ten_steps(self):
         self.check_continuous_hold("A", ("80", "55", "2"), mouse=True)
@@ -909,7 +966,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.app.count_selectors["A"].current(0)
         for _ in range(13):
             self.manual_step("A",1,2)
-        self.mark_at("AMAX",(-26,0))
+        self.mark_at("AMAX",(26,0))
         for _ in range(2):
             self.hold_press("A",sign=-1,known_end=False)
             self.assertIsNone(self.app.held_jog)
@@ -927,7 +984,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.tick(200)
         self.assertIsNone(self.app.held_jog)
         self.assertEqual(self.request_count(b"JOG,"),start+2)
-        self.assertEqual(self.app.session.last_state.rA,2**32-18)
+        self.assertEqual(self.app.session.last_state.rA,18)
         self.assertEqual(self.port.pins,(0,)*6)
 
     def test_unknown_direction_assembly_change_interrupts_held_step(self):
@@ -942,7 +999,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
 
     def test_mark_confirmation_cancel_and_moved_snapshot(self):
         self.connect()
-        self.place(-1,0)
+        self.place(1,0)
         self.tick(75)
         for action in ("cancel","move","confirm"):
             self.app.mark_buttons["AMAX"].invoke()
@@ -964,7 +1021,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
 
     def test_first_mark_outward_rejected_inward_one_direct_step(self):
         self.connect()
-        self.mark_at("AMAX",(-1,0))
+        self.mark_at("AMAX",(1,0))
         self.app.jog_buttons["A",1].invoke()
         self.assertEqual(self.request_count(b"JOG,"),0)
         self.app.count_selectors["A"].current(2)
@@ -981,13 +1038,13 @@ class EndToEnd(test_firmware.FirmwareHarness):
 
     def test_wide_timer_preserves_mark_and_learns_from_trip(self):
         self.connect()
-        self.mark_at("AMAX",(-1,0))
+        self.mark_at("AMAX",(1,0))
         self.app.jog_buttons["A",-1].invoke()
         self.assertIsNone(self.app.mark_dialog)
         self.drain()
-        self.port.command("SIM EDGE_AT 3000 0 +")
+        self.port.command("SIM EDGE_AT 3000 0 -")
         self.port.command("SIM WAIT 35")
-        self.port.command("SIM EDGE_AT 1000 0 ++++")
+        self.port.command("SIM EDGE_AT 1000 0 ----")
         self.tick(350)
         self.assertIn("TIMER",self.app.status.get())
         self.assertEqual(self.app.session.observed_guards[:2],(6,3))
@@ -996,7 +1053,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
 
     def test_a_minus_step_ten_learns_e9_and_cancels_hold(self):
         self.connect()
-        self.mark_at("AMIN", (100, 0))
+        self.mark_at("AMIN", (-100, 0))
         self.place(0, 0)
         self.tick(100)
         self.app.count_selectors["A"].current(1)
@@ -1041,16 +1098,16 @@ class EndToEnd(test_firmware.FirmwareHarness):
 
     def check_missing_hard_probe(self, reverse):
         self.connect()
-        self.mark_at("AMAX",(-30,0))
+        self.mark_at("AMAX",(30,0))
         self.place(0,0)
         self.tick(100)
         self.app.count_selectors["A"].current(0)
         self.app.jog_buttons["A",1].invoke()
         self.drain()
         self.port.filter = lambda row: b"" if row.startswith(b"DIAG,") else row
-        self.port.command("SIM EDGE_AT 2000 0 +" if reverse else "SIM EDGE_AT 2000 0 --")
+        self.port.command("SIM EDGE_AT 2000 0 -" if reverse else "SIM EDGE_AT 2000 0 ++")
         if not reverse:
-            self.port.command("SIM EDGE_AT 1000 0 ----------------")
+            self.port.command("SIM EDGE_AT 1000 0 ++++++++++++++++")
         self.tick(3200)
         self.assertEqual(self.app.session.last_state.fault,"REVERSE" if reverse else "COAST")
         self.assertIn("Jog diagnostics missing",self.app.diagnostic.get())
@@ -1070,10 +1127,10 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.app.jog_buttons["A",-1].invoke()
         self.assertIsNone(self.app.mark_dialog)
         self.drain()
-        self.port.command("SIM EDGE_AT 2000 0 ++")
-        self.port.command("SIM EDGE_AT 1000 0 ++++++++++++++++")
+        self.port.command("SIM EDGE_AT 2000 0 --")
+        self.port.command("SIM EDGE_AT 1000 0 ----------------")
         self.tick(25)
-        self.port.command("SIM EDGE_AT 2000 0 ++")
+        self.port.command("SIM EDGE_AT 2000 0 --")
         self.tick(350)
         self.assertIn("COAST/STEP",self.app.diagnostic.get())
         self.assertIn("trip -2 / off -2",self.app.diagnostic.get())
@@ -1130,7 +1187,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
             self.assertIsNone(self.app.mark_dialog)
             count=self.request_count(b"JOG,")
             index="AB".index(axis)
-            edge="+" if axis=="A" else "-"
+            edge="-"
             # Advance within each progress watchdog until the absolute deadline.
             for _ in range(4):
                 self.port.command(f"SIM EDGE_AT 25000 {index} {edge}")
@@ -1221,7 +1278,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         elif condition == "stop":
             self.app.stop()
         elif condition in ("margin", "endpoint"):
-            self.app.wizard.edge_raw["AMAX"] = (2**32 - (6 if condition == "margin" else 2), 0)
+            self.app.wizard.edge_raw["AMAX"] = ((6 if condition == "margin" else 2), 0)
         self.complete_held_step("A", edges={"timer": 1, "fault": 0, "stop": 0}.get(condition),
                                 coast={"reserve": 2, "overrun": 16}.get(condition, 0))
         self.tick(500)
@@ -1436,14 +1493,14 @@ class EndToEnd(test_firmware.FirmwareHarness):
 
     def test_key_repeat_does_not_queue_pulses(self):
         self.connect()
-        self.app.key_jog("Right", ("A", 1))
+        self.app.key_jog("Up", ("A", 1))
         for _ in range(8):
-            self.app.key_jog("Right", ("A", 1))
+            self.app.key_jog("Up", ("A", 1))
         event = tk.Event()
-        event.keysym, event.widget = "Right", self.root
+        event.keysym, event.widget = "Up", self.root
         self.app.key_release(event)
         self.drain()
-        self.port.command("SIM EDGE 0 -")
+        self.port.command("SIM EDGE 0 +")
         self.tick(600)
         self.assertEqual(self.request_count(b"JOG,"), 1)
         self.assertEqual(self.port.writes, (1, 0))
@@ -1515,7 +1572,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.assertEqual(self.app.counts("A"), 2)
         self.tick(75)
         self.assertEqual(self.request_count(b"JOG,"), 0)
-        for sign, edge, rebound, end_raw in ((-1,"+","-",1), (1,"-","+",0)):
+        for sign, edge, rebound, end_raw in ((-1,"-","+",2**32-1), (1,"+","-",0)):
             self.press_jog("A", sign)
             self.drain()
             self.assertEqual(self.request("JOG")[5:], ["A",str(sign),"80","55","2"])
@@ -1534,8 +1591,8 @@ class EndToEnd(test_firmware.FirmwareHarness):
     def test_timer_irq_at_55_ms_keeps_gui_online_and_stops_hold(self):
         self.connect()
         self.hold_press("A",known_end=False)
-        self.port.command("SIM EDGE_AT 26406 0 -")
-        self.port.command("SIM EDGE_AT 28594 0 -")
+        self.port.command("SIM EDGE_AT 26406 0 +")
+        self.port.command("SIM EDGE_AT 28594 0 +")
         self.tick(350)
         self.assertIn("TIMER",self.app.status.get())
         self.assertIn("cutoff 55000",self.app.diagnostic.get())
@@ -1694,6 +1751,9 @@ class EndToEnd(test_firmware.FirmwareHarness):
             for child in widget.winfo_children():
                 collect(child)
         collect(self.root)
+        self.assertIn("Paper ↑ A (Y)   → B (X)", labels)
+        for removed in ("A normal", "A reversed", "B normal", "B reversed", "Pen fitted", "Bare holder"):
+            self.assertNotIn(removed, labels)
         texts = " ".join(labels)
         for label in ("Square side (mm)", "Save and apply", "Confirm mark", "Cancel",
                       "Reuse at marks", "encoder estimate", "Preview", *EXPERIMENTS):
@@ -1757,7 +1817,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
     def test_default_a_two_both_a_directions_stop_at_55_ms_with_one_edge(self):
         self.connect()
         self.app.count_selectors["A"].current(0)
-        for sign, edge in ((1,"-"), (-1,"+")):
+        for sign, edge in ((1,"+"), (-1,"-")):
             self.press_jog("A", sign)
             self.drain()
             self.port.command(f"SIM EDGE_AT 29000 0 {edge}")
@@ -1774,12 +1834,12 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.jog("A", -1, coast=2)
         self.jog("A", 1, coast=3)
         self.assertEqual(self.app.session.observed_guards[:2], (4,5))
-        self.mark_at("AMIN", (30,0))
-        self.mark_at("AMAX", (-30,0))
-        for sign, end_raw, reserve in ((-1,30,4), (1,-30,5)):
+        self.mark_at("AMIN", (-30,0))
+        self.mark_at("AMAX", (30,0))
+        for sign, end_raw, reserve in ((-1,-30,4), (1,30,5)):
             button = self.app.jog_buttons["A",sign]
             self.app.count_selectors["B"].current(0)
-            self.place(end_raw + sign*(reserve+1), 0)
+            self.place(end_raw - sign*(reserve+1), 0)
             self.tick(75)
             self.assertTrue(button.instate(["disabled"]))
             self.app.count_selectors["A"].current(0)
@@ -1788,7 +1848,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
             count = self.request_count(b"JOG,")
             self.app.jog("A",sign)
             self.assertEqual(self.request_count(b"JOG,"), count)
-            self.place(end_raw + sign*19, 0)
+            self.place(end_raw - sign*19, 0)
             self.tick(75)
             self.assertFalse(button.instate(["disabled"]))
             self.place(end_raw, 0)
@@ -1800,7 +1860,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
     def test_individual_endpoint_edits_and_independent_paper_zero(self):
         original = self.teach()
         for i, (kind, raw, expected) in enumerate((
-                ("AMIN", (28, 0), -28), ("AMAX", (-27, 0), 27),
+                ("AMIN", (-28, 0), -28), ("AMAX", (27, 0), 27),
                 ("BMIN", (0, -48), -48), ("BMAX", (0, 47), 47))):
             marks = self.request_count(b"MARK,")
             self.mark_at(kind, raw)
@@ -1814,7 +1874,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
                 self.assertEqual(saved[key], original[key])
             self.assertEqual(self.app.session.last_state.id, saved["revision"])
             original = saved
-        self.mark_at("ZERO", (-2, 1))
+        self.mark_at("ZERO", (2, 1))
         self.assertEqual(self.request("CFG")[5], "PAPER")
         saved = profiles.load(self.path)
         self.assertEqual(saved["zero"], [2, 1])

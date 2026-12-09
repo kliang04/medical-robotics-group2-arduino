@@ -19,11 +19,11 @@ The V4.1 is a two-axis pen plotter. A geared motor moves a rack along two guides
 
 ### Relate the mechanism to the paper
 
-Paper +X is to the right and +Y is up in the GUI. Let **s** be signed rack travel in mm and **θ** the signed arm angle from neutral. The fitted paper-direction signs apply to both conversions. The nominal rack scale is 10.5π/180 ≈ 0.18326 mm per A shaft degree. The nominal B scale is 1 arm degree per shaft degree.
+Paper +X is to the right and +Y is up in the GUI. Let **s** be signed rack travel in mm and **θ** the signed arm angle from neutral. Viewed from above, A+ moves the bar toward the keyboard (+Y) and B+ swings the tip right toward the rack (+X). The nominal rack scale is 10.5π/180 ≈ 0.18326 mm per A shaft degree. The nominal B scale is 1 arm degree per shaft degree.
 
 The **forward model** gives x = 50 sin(θ), y = s + 50[1 − cos(θ)]. Its **analytical inverse near neutral** gives θ = asin(x/50), s = y − 50[1 − cos(θ)]. Use radians for the trigonometric functions. At (1, 1) mm the model gives θ ≈ 1.146° and s ≈ 0.990 mm. Substituting these values returns the target to rounding accuracy.
 
-The firmware counts both transitions of encoder channel A and reads channel B for direction. One output-shaft revolution is **180 counts on A** (2° per count) and **1494 on B** (about 0.241° per count). For machine counts measured from paper zero, shaft angle is −2° × ΔA and +(360°/1494) × ΔB. Raw encoder counts and displayed machine counts use opposite signs on A.
+The firmware counts both transitions of encoder channel A and reads channel B for direction. One output-shaft revolution is **180 counts on A** (2° per count) and **1494 on B** (about 0.241° per count). For machine counts measured from paper zero, shaft angle is +2° × ΔA and +(360°/1494) × ΔB. Raw counts and machine counts increase together on each positive jog. Raw counts wrap at 2³².
 
 ## Machine introduction · electrical connections
 
@@ -61,13 +61,13 @@ From the project’s **Final Demo** folder, launch the application on the course
 
 On another Windows computer, use Python 3.10+ with Tkinter. In **Final Demo/Python**, run `python -m pip install -r requirements.txt` followed by `python plotter.py`.
 
-Keep 12 V disconnected. Click **Refresh ports**, select the UNO port (**COM4** on the recorded lab setup), then click **Connect**. The GUI uses **115200 bps**, checks `HELLO,4,120,KEATS2,<uid>,<boot>`, sends `STOP` and matches its acknowledgement to a fresh state from the same boot. A fault-free connection means `IDLE` with both signed PWM outputs zero. The position line may show nonzero counts. If the handshake fails, stationary readings fluctuate or a fault appears, keep 12 V disconnected and use the fault guide.
+Keep 12 V disconnected. Click **Refresh ports**, select the UNO port (**COM4** on the recorded lab setup), then click **Connect**. The GUI uses **115200 bps**, checks `HELLO,5,120,KEATS2,<uid>,<boot>`, sends `STOP` and matches its acknowledgement to a fresh state from the same boot. A fault-free connection means `IDLE` with both signed PWM outputs zero. The position line may show nonzero counts. If the handshake fails, stationary readings fluctuate or a fault appears, keep 12 V disconnected and use the fault guide.
 
 ### 3. Prove direction, one axis at a time
 
 1. With the machine stationary, inspect mid-travel clearance once more, clear hands and insert the black 12 V plug. Keep the pen raised and the connector accessible.
-2. Use single taps at the smallest normal preset (2 counts). Try A+ and A−, then B+ and B−. The arrow-key mapping is left/right for A−/A+ and down/up for B−/B+. Check actual movement, the sign of the selected axis’s **machine** count change and no movement of the other axis. Wait for each pulse to finish, both outputs to go to zero and counts to settle.
-3. Compare physical tip motion with the paper axes. Set the fitted directions and tool during teaching. Stop if the feedback reverses, an axis sticks, the pen slips or a cable pulls tight. In a guard zone, use only the offered single inward tap. Releasing a held key stops further taps. Use `STOP` to interrupt motion.
+2. Use single taps at the smallest normal preset (2 counts). Try A+ and A−, then B+ and B−. The arrow-key mapping is up/down for A+/A− and right/left for B+/B−. Check actual movement, the sign of the selected axis’s **machine** count change and no movement of the other axis. Wait for each pulse to finish, both outputs to go to zero and counts to settle.
+3. Compare physical tip motion with the paper axes. The GUI shows the fixed axis directions and assumes a fitted pen. Stop if the feedback reverses, an axis sticks, the pen slips or a cable pulls tight. In a guard zone, use only the offered single inward tap. Releasing a held key stops further taps. Use `STOP` to interrupt motion.
 
 ## Standard operating procedure · teach the workspace
 
@@ -75,7 +75,7 @@ The **witness** (W) is a repeatable physical pose with an A mark for the bar and
 
 ### 4. Teach a new assembly
 
-1. For a first profile, use the teaching controls after connecting. For a changed setup with a saved profile, click **Recalibrate assembly**. Select **Pen fitted** for a fitted pen, even while raised. Use **Bare holder** only for an empty holder. Set the A and B paper directions to match the physical axes.
+1. For a first profile, use the teaching controls after connecting. For a changed setup with a saved profile, click **Recalibrate assembly**. Fit the pen and raise it. After the A-axis firmware update, teach all five points again. The application keeps the previous calibration in its original file.
 2. With B neutral, jog A towards each safe extreme, leaving visible clearance and room to coast. At rest, click **Mark A min** and **Mark A max** at their respective positions. Check the displayed counts, then choose **Confirm mark** or **Cancel**. Use machine count direction to identify each limit. Stay clear of mechanical stops.
 3. Return A to a clear working position. Capture **Mark B min** and **Mark B max** in the same way. Check combinations of bar position and arm angle with the actual pen. The barrel can hit the frame between taught endpoints.
 4. Align the A witness with braking room on both sides and the B arm at its neutral mark. Place the intended origin under the raised tip and click **Set paper zero**. The five marks may be taken in any order. Capturing zero last leaves the tip at the reference.
@@ -85,7 +85,7 @@ The **witness** (W) is a repeatable physical pose with an A mark for the bar and
 
 | Situation | Action |
 | --- | --- |
-| Same UNO, assembly, tool and witness marks | After the USB stop check, align both physical marks and click **Reuse at marks**. This binds the current encoder readings to W. Binding elsewhere shifts the whole drawing. |
+| Same axis model, UNO, fitted pen, assembly and witness marks | After the USB stop check, align both physical marks and click **Reuse at marks**. This binds the current encoder readings to W. Binding elsewhere shifts the whole drawing. |
 | Same assembly, fresh sheet | Bind at W first. Click **Change paper zero**, move to the new origin inside the guarded range, then click **Set paper zero**. B must be within **±2 counts** of its neutral witness. Wait for the revised profile to become active. |
 | Changed arm, tool, rack engagement or lost marks | Choose **Recalibrate assembly** and teach all five points again. A replacement UNO needs a profile for its own identity. Use `python plotter.py --travel-profile PATH` with an unused JSON path for that board. |
 
@@ -110,7 +110,7 @@ Each axis’s inner limits are its taught minimum plus the negative-direction re
 
 On a calibrated path, legs **longer than 10 mm** use segments up to **1.5 mm**. Legs of 10 mm or less use at most **0.75 mm**. The return and drawing together must fit **120 segments and 120 s of planned motion**. Checkpoint settling adds elapsed time. If the combined job is too long, run **Return to zero** separately, then preview the drawing again. If the path itself is outside the measured area, choose a smaller side or an orientation that fits.
 
-**Measured example.** The archived PEN profile has inner bounds A [−120, +135] and B [−159, +162] counts. At its paper zero these give rack travel −49.480 to +43.982 mm, arm angle −38.313° to +39.036° and paper X −30.998 to +31.491 mm. Paper Y depends on both rack travel and arm angle. Use the active profile for the machine in front of you. [Archived PEN profile](../../Backups/Milestone_Exp1_Exp2_DONE_2026-12-09/Station_Data/travel-profile.json)
+**Historical example (earlier A-axis convention).** The archived PEN profile had inner bounds A [−120, +135] and B [−159, +162] counts. At its paper zero these give rack travel −49.480 to +43.982 mm, arm angle −38.313° to +39.036° and paper X −30.998 to +31.491 mm. Paper Y depends on both rack travel and arm angle. Use the active profile for the machine in front of you. [Archived PEN profile](../../Backups/Milestone_Exp1_Exp2_DONE_2026-12-09/Station_Data/travel-profile.json)
 
 ## Standard operating procedure · dry run, draw and record
 
@@ -124,11 +124,11 @@ On a calibrated path, legs **longer than 10 mm** use segments up to **1.5 mm**. 
 ### 7. Capture the evidence and shut down
 
 - Measure the physical endpoint relative to the marked origin. For a square, measure its sides and the gap between start and finish. A loose pen can leave a poor paper trace even when the blue and orange curves agree.
-- Each run saves a **30-column UTF-8 CSV** in `runs` beside the active profile. The default profile is `%LOCALAPPDATA%\7MRI0060\Plotter\travel-profile.json`. A selected or legacy slot may have another name. Use **Export CSV** for a named copy.
+- Each run saves a **30-column UTF-8 CSV** in `runs` beside the active profile. The default profile is `%LOCALAPPDATA%\7MRI0060\Plotter\travel-profile.json`. After an axis-model upgrade the default teaching slot is `travel-profile.y-plus.json` in the same folder. An explicitly selected older profile needs a new file path. Use **Export CSV** for a named copy.
 - `PLAN` rows with `RETURN_TO_ZERO` in the `reason` column identify the approach. `SAMPLE` rows contain targets, measured angles, signed PWM and XY estimates. `EVENT` rows record outcomes such as `DONE` or `STOP`. A `GAP` event marks missing telemetry. Label the sheet with the corresponding ink-run file.
 - Click **STOP** and confirm both outputs are zero. Remove the black 12 V plug and click **Disconnect**. Click **Replay CSV** and open the saved run to replay it at the original sample timing. Remove USB as well before rewiring.
 
-**Release evidence.** With the archived PEN profile and a start at paper zero, the production firmware simulator completed a 30 mm square in 80 segments (70.960 s planned) and a 40 mm square in 109 (94.621 s planned). The earlier hardware release recorded `DONE` for the point and the 2 mm preset. Verify the new large travel with the pen raised and measure the paper result on the fitted machine.
+**Release evidence.** Using the earlier firmware and its archived PEN profile, the simulator completed a 30 mm square in 80 segments (70.960 s planned) and a 40 mm square in 109 (94.621 s planned). The earlier hardware release recorded `DONE` for the point and the 2 mm preset. Verify the new large travel with the pen raised and measure the paper result on the fitted machine.
 
 ## Standard operating procedure · stop and recover
 
@@ -157,7 +157,7 @@ Complete the five-point calibration, direction checks and a pen-up rehearsal **b
 | 2:30–4:10 | Clear the approach with a separate pen-up **Return to zero**. From paper zero, draw **Exp 2: Square 2 mm**. The hardware lead watches clearance and the paper trace. | Series of points · 0.8 points |
 | 4:10–5:00 | Evidence lead compares blue plan, orange reconstruction and measured paper trace. Show the CSV, identify the analytical IK and encoder-based FK, then stop and isolate the motors. | Integrated Python GUI and kinematics · 1 point. Shared operating, observation and reporting roles · 0.4 points. |
 
-For questions, choose one CSV sample. Show the commanded angle, measured angle and PWM for each shaft. The UNO updates the two PID loops about every **5 ms**. At a checkpoint it requires both axes within **±1.0° for A** and **±0.6° for B**, zero drive and a **150 ms** settling period. The target and actual XY traces and the physical measurement answer different parts of the evaluation.
+For questions, choose one CSV sample. Show the commanded angle, measured angle and PWM for each shaft. The UNO updates the two PID loops about every **5 ms**. At a checkpoint A enters a **2°** capture band and settles within one encoder count of the nearest representable target. B settles within **±0.6°**. Both outputs stay zero for **150 ms**, with both encoders quiet over the last **50 ms**. The target and actual XY traces and the physical measurement answer different parts of the evaluation.
 
 ### Project references
 

@@ -26,7 +26,7 @@ def center_jog_pulse(axis, direction, counts):
 def jog_end(raw, axis, direction, length):
     i = "AB".index(axis)
     end = list(raw)
-    end[i] = (end[i] + direction * (-1 if i == 0 else 1) * length) & UINT
+    end[i] = (end[i] + direction * length) & UINT
     return tuple(end)
 
 
@@ -745,7 +745,7 @@ class Session:
         if state.mode == "READY" and state.id == profile["revision"] and newer(state.n, n):
             self._binding = (profile, anchor)
             for i, (kind, edge) in enumerate(zip(profiles.MARKS[:4], profile["bounds"])):
-                self.edge_raw[kind] = (((anchor[0] - edge) & UINT, anchor[1]) if i < 2
+                self.edge_raw[kind] = (((anchor[0] + edge) & UINT, anchor[1]) if i < 2
                                        else (anchor[0], (anchor[1] + edge) & UINT))
             self._observed_guards = self.guards_for_new(profile)
             self._observed_guard_directions.update(profiles.GUARD_DIRECTIONS)
@@ -768,7 +768,7 @@ class Session:
 
     def _frame(self, f, now):
         if f[0] == "HELLO":
-            require(len(f) == 6 and f[1:4] == ["4", "120", "KEATS2"], "VERSION")
+            require(len(f) == 6 and f[1:4] == ["5", "120", "KEATS2"], "VERSION")
             uid, boot = (hexadecimal(v, 32) for v in f[4:])
             require(int(uid, 16) and int(boot, 16))
             if self.boot is None:
@@ -914,9 +914,7 @@ class Session:
             hexadecimal(args[0], 16)
             number(args[1])
             number(args[2])
-            choice(args[3], ("BARE", "PEN"))
-            for sign in args[4:6]:
-                choice(sign, ("-1", "1"))
+            require(args[3:6] == ["PEN", "1", "1"])
             for scale in args[6:8]:
                 number(scale, 1, 10000000)
             require((args[8] == "-") == (args[9] == "-"))
