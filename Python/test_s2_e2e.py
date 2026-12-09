@@ -132,7 +132,8 @@ class EndToEnd(test_firmware.FirmwareHarness):
             self.drain()
 
     def drain(self):
-        for _ in range(240):
+        # Long uploads acknowledge up to 120 ADDs, split into 17-byte reads.
+        for _ in range(1600):
             self.app.poll()
             if self.app.held_jog and self.app.held_jog.repeat_scheduled:
                 self.root.update()  # Process input events before an idle repeat.
@@ -175,7 +176,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.tick(75)
         self.app.mark_buttons[kind].invoke()
         if self.app.mark_dialog is not None:
-            self.dialog_button("确认记录").invoke()
+            self.dialog_button("Confirm mark").invoke()
         self.drain()
         self.tick(75)
 
@@ -255,14 +256,14 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.place(-direction * 3, 0)
         self.tick(100)
         self.press_experiment_button(square)
-        self.press_experiment_button("镜像 Y")
+        self.press_experiment_button("Mirror Y")
         self.assertTrue(self.app.preview_valid(self.now), self.diagnostic())
         before = self.require_idle_after_larger_jog(direction)
         self.assertIn("STEP trip=2 off=2 peak=4 final=4 off_us=3000",
                       [row["reason"] for row in self.app.jog_rows])
         clear_count = self.request_count(b"CLEAR,")
         self.press_experiment_button(square)
-        self.press_experiment_button("镜像 Y")
+        self.press_experiment_button("Mirror Y")
         self.app.run_button.invoke()
         self.app.run_path()
         self.assertEqual(self.request_count(b"CLEAR,"), clear_count)
@@ -314,8 +315,8 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.assertFalse(session.exceeded_guard_directions)
         clear_count = self.request_count(b"CLEAR,")
         self.press_experiment_button(square)
-        self.press_experiment_button("镜像 Y")
-        self.assertIn("内框", self.app.status.get())
+        self.press_experiment_button("Mirror Y")
+        self.assertIn("inner bounds", self.app.status.get())
         self.app.run_button.invoke()
         self.app.run_path()
         self.assertEqual(self.request_count(b"CLEAR,"), clear_count)
@@ -458,7 +459,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.jog("A", 1, coast=3)
         self.assertEqual(self.app.session.observed_guards[1], 5)
         self.mark_fixture(a_max=4)
-        self.assertIn("滑行余量", self.app.status.get())
+        self.assertIn("coast margin", self.app.status.get())
         self.assertEqual(self.request_count(b"CFG,"), 0)
         self.assertFalse(self.path.exists())
         self.assertTrue(self.app.run_button.instate(["disabled"]))
@@ -484,6 +485,76 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.assertEqual(profiles.load(self.path)["guards"][1], 4)
         self.assertTrue(self.app.session.ready(self.now), self.diagnostic())
 
+    def reconnect_running_board(self):
+        identity, generation = self.app.session.boot, self.app.session.generation
+        with patch.object(self.port, "close"):
+            self.app.disconnect()
+        self.app.attach(self.port)
+        self.tick(400)
+        self.assertEqual(self.app.session.boot, identity)
+        self.assertGreater(self.app.session.generation, generation)
+
+    def test_recalibrate_reopens_old_endpoint_on_same_board(self):
+        self.connect()
+        self.mark_fixture(a_min=-125, a_max=116, b_min=-130, b_max=130)
+        self.assertTrue(self.app.session.ready(self.now))
+        before = self.path.read_bytes()
+        self.place(-116, -87)
+        self.tick(375)
+        self.reconnect_running_board()
+        self.assertTrue(self.app.jog_buttons["A",1].instate(["disabled"]))
+        self.app.recalibrate_button.invoke()
+        self.tick(100)
+        self.assertTrue(all(not btn.instate(["disabled"]) for btn in self.app.jog_buttons.values()),self.diagnostic())
+        self.assertEqual(self.port.pins,(0,)*6)
+        self.jog("A",1)
+        self.assertEqual(self.app.session.last_state.rA,(-118) % 2**32)
+        self.assertEqual(self.app.session.last_state.rB,(-87) % 2**32)
+        self.mark_at("AMAX",(-118,-87))
+        self.assertTrue(self.app.jog_buttons["A",1].instate(["disabled"]))
+        self.jog("A",-1)
+        self.assertIn("AMAX",self.app.mark_progress.cget("text"))
+        self.assertEqual(self.path.read_bytes(),before)
+
+    def test_recalibrate_active_reference_clears_old_envelope_preserves_reserves(self):
+        self.teach(a_plus_coast=2)
+        original=self.path.read_bytes()
+        self.app.preview_path()
+        self.assertTrue(self.app.preview_valid(self.now))
+        self.place(-30,0)
+        self.tick(375)
+        self.assertTrue(self.app.jog_buttons["A",1].instate(["disabled"]))
+        self.app.recalibrate_button.invoke()
+        self.assertFalse(self.app.preview_valid(self.now))
+        self.tick(125)
+        self.assertIsNone(self.app.wizard.envelope)
+        self.assertFalse(self.app.session.edge_raw)
+        self.assertTrue(self.app.run_button.instate(["disabled"]))
+        self.assertEqual(self.app.session.observed_guards[1],4)
+        self.jog("A",1)
+        self.assertEqual(self.path.read_bytes(),original)
+        self.mark_fixture(a_max=32)
+        self.assertEqual(profiles.load(self.path)["bounds"],[-30,32,-50,50])
+        self.assertTrue(self.app.session.ready(self.now),self.diagnostic())
+
+    def test_same_board_reuse_at_shifted_witness_replaces_old_window(self):
+        original=self.configure_r2(-50,50)
+        before=self.path.read_bytes()
+        self.place(-8,3)
+        self.tick(375)
+        self.reconnect_running_board()
+        self.app.reuse_button.invoke()
+        self.tick(125)
+        self.assertTrue(self.app.session.ready(self.now),self.diagnostic())
+        self.assertEqual(self.app.wizard.anchor,((-8) % 2**32,3))
+        self.assertEqual(self.app.wizard.profile,original)
+        self.assertEqual(self.path.read_bytes(),before)
+        self.assertEqual(self.port.pins,(0,)*6)
+        self.place(-58,3)
+        self.tick(375)
+        self.assertTrue(self.app.jog_buttons["A",1].instate(["disabled"]))
+        self.assertFalse(self.app.jog_buttons["A",-1].instate(["disabled"]))
+
     def test_a2_paper_uses_permanent_b_witness(self):
         original = self.teach()
         anchor = self.app.wizard.anchor
@@ -492,7 +563,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         for offset in (25, -3):
             with self.subTest(offset=offset):
                 self.mark_at("ZERO", (0, offset))
-                self.assertIn("偏离中性刻线", self.app.status.get())
+                self.assertIn("off its neutral witness mark", self.app.status.get())
                 self.assertEqual(self.request_count(b"CFG,"), 1)
                 self.assertEqual(self.path.read_bytes(), before)
                 self.assertFalse(self.app.session.ready(self.now))
@@ -507,7 +578,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         before = self.path.read_bytes()
         self.app.paper_button.invoke()
         self.mark_at("ZERO", (-1, 4))
-        self.assertIn("偏离中性刻线", self.app.status.get())
+        self.assertIn("off its neutral witness mark", self.app.status.get())
         self.assertEqual(self.request_count(b"CFG,"), 2)
         self.assertEqual(self.path.read_bytes(), before)
         self.assertFalse(self.app.session.ready(self.now))
@@ -519,14 +590,16 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.app.disconnect()
         self.connect("boot2")
         self.assertNotEqual(self.app.session.boot, boot)
+        self.tick(300)
         self.app.recalibrate_button.invoke()
+        self.tick(100)
         self.assertTrue(all(not button.instate(["disabled"]) for button in
                             (*self.app.jog_buttons.values(), *self.app.mark_buttons.values())))
         self.app.assembly.set("plotter replacement")
         self.jog("A", 1, coast=2)
         self.mark_fixture(a_max=31, zero=(-28, 0))
         self.assertEqual(self.path.read_bytes(), before)
-        self.assertIn("滑行余量", self.app.status.get())
+        self.assertIn("coast margin", self.app.status.get())
         self.assertEqual(self.request_count(b"CFG,"), 0)
         self.mark_at("ZERO", (0, 0))
         self.assertEqual(self.request("CFG")[-3], "4")
@@ -542,7 +615,9 @@ class EndToEnd(test_firmware.FirmwareHarness):
         before = self.path.read_bytes()
         self.app.disconnect()
         self.connect("boot2")
+        self.tick(300)
         self.app.recalibrate_button.invoke()
+        self.tick(100)
         self.mark_at("AMIN", (30, 0))
         self.assertEqual(self.request_count(b"MARK,"), 1)
         self.assertEqual(self.request_count(b"CFG,"), 0)
@@ -558,7 +633,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
             self.tick(25, "FOLLOW")
             if self.app.active_run is None:
                 break
-        self.assertEqual(self.app.status.get(), "运行完成", self.diagnostic())
+        self.assertEqual(self.app.status.get(), "Run complete", self.diagnostic())
         self.assertEqual(self.port.pins, (0,) * 6)
         path = self.evidence / f"experiment-{index}.csv"
         published = set((self.path.parent / "runs").glob("*.csv"))
@@ -786,7 +861,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
             self.assertEqual(self.request_count(b"JOG,"), 1)
             self.assertIsNone(self.app.held_jog)
             self.assertEqual(self.app.session.observed_guards[int(sign > 0)], 4)
-            self.assertIn("松开重按", self.app.status.get())
+            self.assertIn("Release and press again", self.app.status.get())
             if not mouse:
                 self.release_hold(axis, mouse=False, sign=sign)
             self.tick(500)
@@ -872,16 +947,16 @@ class EndToEnd(test_firmware.FirmwareHarness):
         for action in ("cancel","move","confirm"):
             self.app.mark_buttons["AMAX"].invoke()
             self.assertEqual(self.request_count(b"MARK,"),0)
-            self.assertIn("当前 A 1 格", self.app.mark_dialog.winfo_children()[0].cget("text"))
+            self.assertIn("Current A 1 counts", self.app.mark_dialog.winfo_children()[0].cget("text"))
             if action == "cancel":
-                self.dialog_button("取消").invoke()
+                self.dialog_button("Cancel").invoke()
             elif action == "move":
                 self.port.command("SIM EDGE 0 +-")
                 self.tick(75)
-                self.dialog_button("确认记录").invoke()
-                self.assertIn("重新确认",self.app.status.get())
+                self.dialog_button("Confirm mark").invoke()
+                self.assertIn("Confirm the limit again",self.app.status.get())
             else:
-                self.dialog_button("确认记录").invoke()
+                self.dialog_button("Confirm mark").invoke()
             self.drain()
         self.assertEqual(self.request_count(b"MARK,"),1)
         self.assertIn("AMAX",self.app.wizard.edge_raw)
@@ -900,7 +975,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.complete_held_step("A",sign=-1,coast=4)
         self.assertEqual(self.app.session.observed_guards,(6,3,12,12))
         self.assertIn("AMAX",self.app.wizard.marks)
-        self.assertIn("滑行已记录",self.app.status.get())
+        self.assertIn("Coast recorded",self.app.status.get())
         self.assertIsNone(self.app.held_jog)
         self.assertEqual(self.port.pins,(0,)*6)
 
@@ -941,8 +1016,8 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.assertEqual(self.app.session.observed_guards[:2], (11, 3))
         self.assertIsNone(self.app.held_jog)
         self.assertIsNone(self.app.session.last_state.fault)
-        self.assertIn("峰值 -19 / 已停稳 -19", self.app.diagnostic.get())
-        self.assertIn("松开重按", self.app.status.get())
+        self.assertIn("peak -19 / settled -19", self.app.diagnostic.get())
+        self.assertIn("Release and press again", self.app.status.get())
         self.assertEqual(self.port.pins, (0,) * 6)
 
     def test_wide_ready_growth_blocks_old_run_and_preserves_archive(self):
@@ -978,7 +1053,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
             self.port.command("SIM EDGE_AT 1000 0 ----------------")
         self.tick(3200)
         self.assertEqual(self.app.session.last_state.fault,"REVERSE" if reverse else "COAST")
-        self.assertIn("未收到本次诊断",self.app.diagnostic.get())
+        self.assertIn("Jog diagnostics missing",self.app.diagnostic.get())
         self.assertTrue(any(row["event"]=="DIAG_MISSING" for row in self.app.jog_rows))
         self.assertEqual((self.request_count(b"JOG,"),self.request_count(b"UNFAULT,")),(1,0))
         self.assertEqual(self.port.pins,(0,)*6)
@@ -1002,7 +1077,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.tick(350)
         self.assertIn("COAST/STEP",self.app.diagnostic.get())
         self.assertIn("trip -2 / off -2",self.app.diagnostic.get())
-        self.assertIn("观察窗末 -20",self.app.diagnostic.get())
+        self.assertIn("window end -20",self.app.diagnostic.get())
         sample = next(r for r in self.app.jog_rows if r["event"]=="DIAG")
         self.assertIn("sample=window_end", sample["reason"])
         csv_path = self.evidence / "coast.csv"
@@ -1072,8 +1147,8 @@ class EndToEnd(test_firmware.FirmwareHarness):
         for _ in range(2):
             self.manual_step("B",1,20)
             self.tick(75)
-        self.assertIn("B− 至少 54 格", self.app.jog_hint.cget("text"))
-        self.assertIn("B+ 至少 42 格", self.app.jog_hint.cget("text"))
+        self.assertIn("B− at least 54 counts", self.app.jog_hint.cget("text"))
+        self.assertIn("B+ at least 42 counts", self.app.jog_hint.cget("text"))
         self.assertEqual(self.request_count(b"JOG,"),2)
 
     def test_b20_field_coast_preserves_archive_and_revokes_ready(self):
@@ -1083,7 +1158,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.assertTrue(self.app.session.ready(self.now))
         self.app.count_selectors["B"].current(2)
         self.tick(75)
-        self.assertIn("B+ 至少 54 格", self.app.jog_hint.cget("text"))
+        self.assertIn("B+ at least 54 counts", self.app.jog_hint.cget("text"))
         self.hold_press("B",known_end=False)
         self.port.command("SIM EDGE_AT 10881 1 +")
         self.port.command("SIM EDGE_AT 32595 1 " + "+"*18)
@@ -1175,7 +1250,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.tick(500)
         self.assertIsNone(self.app.held_jog)
         self.assertEqual(self.request_count(b"JOG,"),1)
-        self.assertIn("位移与回执不符",self.app.status.get())
+        self.assertIn("displacement differs from the jog reply",self.app.status.get())
         self.assertEqual(self.port.pins,(0,)*6)
 
     def test_hold_waits_for_fresh_zero_state(self):
@@ -1310,7 +1385,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.tick(500)
         self.assertEqual(self.request_count(b"JOG,"), 1)
         self.assertIsNone(self.app.held_jog)
-        self.assertIn("滑行已记录", self.app.status.get())
+        self.assertIn("Coast recorded", self.app.status.get())
 
     def test_hold_duplicate_ack_does_not_advance(self):
         self.connect()
@@ -1392,7 +1467,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         diagnostics = [r for r in self.app.jog_rows if r["event"] == "DIAG"]
         self.assertEqual([(r["gen"], r["op_q"]) for r in diagnostics], [(int(jog[2]), int(jog[3]))])
         self.assertIn("first_us=47000 off_us=45000", diagnostics[0]["reason"])
-        self.assertIn("B 轴 · 50 PWM / 55 ms", self.app.diagnostic.get())
+        self.assertIn("B axis · 50 PWM / 55 ms", self.app.diagnostic.get())
         self.assertLess(int(jog[2]), self.app.session.generation)
         before = self.port.writes
         self.assertFalse(self.app.clear_fault_button.instate(["disabled"]), self.diagnostic())
@@ -1451,7 +1526,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
             self.port.command(f"SIM EDGE_AT 1000 0 {rebound}")
             self.tick(350)
             self.assertEqual(self.app.session.last_state.raw, (end_raw,0))
-            self.assertIn(f"峰值 {2*sign:+d} / 已停稳 {sign:+d}", self.app.diagnostic.get())
+            self.assertIn(f"peak {2*sign:+d} / settled {sign:+d}", self.app.diagnostic.get())
         for sign in (-1, 1):
             self.jog("B", sign)
             self.assertEqual(self.request("JOG")[5:], ["B",str(sign),"50","55","2"])
@@ -1463,7 +1538,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.port.command("SIM EDGE_AT 28594 0 -")
         self.tick(350)
         self.assertIn("TIMER",self.app.status.get())
-        self.assertIn("停驱 55000",self.app.diagnostic.get())
+        self.assertIn("cutoff 55000",self.app.diagnostic.get())
         self.assertIsNone(self.app.held_jog)
         self.assertEqual(self.request_count(b"JOG,"),1)
         self.assertEqual(self.app.session.last_state.mode,"IDLE")
@@ -1480,6 +1555,168 @@ class EndToEnd(test_firmware.FirmwareHarness):
             self.tick(75)
         self.assertEqual(self.request_count(b"RUN,"), 2)
 
+    def test_operator_sizes_on_field_geometry_finish_with_english_csv(self):
+        uid = "00112233445566778899AABBCCDDEEFF"
+        doc = profiles.build_profile(uid, "plotter", "PEN", (-132,147,-171,175),
+                                     guards=(12,12,12,13))
+        profiles.save(doc, self.path)
+        self.connect(raw=(0,100))
+        self.app.reuse_button.invoke()
+        self.tick(150)
+        self.assertTrue(self.app.session.ready(self.now), self.diagnostic())
+        for side, slots in ((30,80), (40,109)):
+            self.app.square_size.set(str(side))
+            self.app.square_size.event_generate("<<ComboboxSelected>>")
+            self.root.update_idletasks()
+            self.assertTrue(self.app.preview_valid(self.now), self.diagnostic())
+            self.assertEqual(self.request_count(b"RUN,"), int(side==40))
+            self.assertEqual(len(self.app.preview[2]), slots)
+            self.app.run_button.invoke()
+            self.drain()
+            for _ in range(800):
+                self.port.command("SIM FOLLOW 150")
+                self.now += .15
+                self.drain()
+                if self.app.active_run is None:
+                    break
+            self.assertEqual(self.app.status.get(), "Run complete", self.diagnostic())
+            self.assertEqual(self.port.pins, (0,)*6)
+            files = sorted((self.path.parent/"runs").glob("*.csv"))
+            records = [read_record(p) for p in files]
+            rows = next(r for r in records if r[0]["experiment"] == f"Square {side} mm")
+            plan = [r for r in rows if r["row_kind"] == "PLAN"]
+            self.assertEqual(len(plan), slots+1)
+            self.assertAlmostEqual(min(float(r["plan_x_mm"]) for r in plan), -side/2)
+            self.assertAlmostEqual(max(float(r["plan_x_mm"]) for r in plan), side/2)
+            self.assertAlmostEqual(max(float(r["plan_y_mm"]) for r in plan), side)
+            last = [r for r in rows if r["row_kind"]=="SAMPLE"][-1]
+            self.assertEqual((rows[-1]["event"], last["pwm_a"], last["pwm_b"]), ("DONE","0","0"))
+            self.assertEqual(rows[-1]["sample_n"], last["sample_n"])
+            self.assertTrue(all(r["event"] not in ("FAULT","GAP","STOP") for r in rows))
+            shutil.copyfile(next(p for p,r in zip(files,records) if r is rows),
+                            self.evidence/f"measured-{side}mm.csv")
+            self.tick(75)
+
+    def test_field_38mm_square_returns_home_with_rack_inertia(self):
+        self.run_inertial_square(38, (-132,147,-171,175), (12,12,12,13), (-2,0), "")
+
+    def test_field_40mm_square_with_late_rack_and_holding_arm_slack(self):
+        self.run_inertial_square(40, (-142,149,-184,186), (12,12,12,14), (0,-2), " DRIFT_AB")
+        events = [line.split(",") for line in self.log_path.read_text().splitlines()
+                  if line.startswith("< SIM,DRIFT,")]
+        self.assertCountEqual([e[2] for e in events], ["0","1"])
+        for _,_,axis,segment,age,before,after in events:
+            self.assertEqual(int(segment), 30)
+            self.assertGreaterEqual(int(age), 175000 if axis=="0" else 2000000)
+            self.assertEqual(int(after), int(before)-1)
+
+    def test_field_40mm_square_recovers_from_top_right_rack_springback(self):
+        # Field anchor raw (-51,-99). Start two B counts below paper zero.
+        anchor = (-51,-99)
+        self.run_inertial_square(40, (-141,145,-172,192), (12,12,13,15),
+                                 (-51,-101), " CORNER_LOAD", anchor)
+        events = [line.split(",") for line in self.log_path.read_text().splitlines()
+                  if line.startswith("< SIM,SPRING,41,")]
+        recoils = [(int(e[4]), int(e[5])) for e in events]
+        self.assertIn((46,45),recoils)
+        self.assertIn((47,46),recoils[recoils.index((46,45))+1:])
+        self.assertTrue(all(e[3]=="35000" and e[6]=="0" for e in events))
+        rows = read_record(self.evidence/"inertia-40mm.csv")
+        samples = [r for r in rows if r["row_kind"]=="SAMPLE" and r["seg_i"]]
+        for x,y in ((20,0),(20,40),(-20,40),(-20,0)):
+            self.assertTrue(any(abs(float(r["actual_x_mm"])-x)<1 and abs(float(r["actual_y_mm"])-y)<1
+                                for r in samples), (x,y))
+
+    def run_inertial_square(self, size, bounds, guards, start, disturbance, anchor=(0,0)):
+        doc = profiles.build_profile("00112233445566778899AABBCCDDEEFF", "plotter", "PEN",
+                                     bounds, guards=guards)
+        profiles.save(doc,self.path)
+        self.connect(raw=anchor)
+        self.app.reuse_button.invoke()
+        self.tick(150)
+        self.place(*start)
+        self.tick(100)
+        self.app.square_size.set(str(size))
+        self.app.select_square()
+        self.assertTrue(self.app.preview_valid(self.now),self.diagnostic())
+        slots = len(self.app.preview[2])
+        self.app.run_button.invoke()
+        self.drain()
+        for _ in range(750):
+            self.port.command("SIM INERTIA 150"+disturbance)
+            self.now += .15
+            self.drain()
+            if self.app.active_run is None:
+                break
+        self.assertEqual(self.app.status.get(),"Run complete",self.diagnostic())
+        self.assertEqual(self.port.pins,(0,)*6)
+        p = next((self.path.parent/"runs").glob("*.csv"))
+        rows = read_record(p)
+        self.assertTrue(all(r["event"] not in ("FAULT","STOP","GAP") for r in rows))
+        self.assertEqual(rows[-1]["event"],"DONE")
+        samples = [r for r in rows if r["row_kind"]=="SAMPLE"]
+        self.assertEqual(max(int(r["seg_i"]) for r in samples if r["seg_i"]),slots-1)
+        self.assertTrue(any(float(r["actual_y_mm"])>37 for r in samples))
+        self.assertGreater(max(float(r["actual_x_mm"]) for r in samples),18)
+        self.assertLess(min(float(r["actual_x_mm"]) for r in samples),-18)
+        self.assertEqual([samples[-1][k] for k in ("pwm_a","pwm_b")],["0","0"])
+        shutil.copyfile(p,self.evidence/f"inertia-{size}mm.csv")
+
+    def test_point_returns_to_paper_zero_before_drawing_from_remote_start(self):
+        self.configure_r2(-30, 30)
+        self.place(5, 7)
+        self.tick(100)
+        self.app.select_origin()
+        self.assertEqual(self.app.preview[3][-1], (0, 0))
+        self.assertTrue(self.app.canvas.find_withtag("approach"))
+        self.assertEqual(self.request_count(b"CLEAR,"), 0)
+        self.published = set()
+        self.run_experiment(next(iter(EXPERIMENTS)), 1)
+        rows = read_record(self.evidence / "experiment-1.csv")
+        legs = [r for r in rows if r["row_kind"] == "PLAN"]
+        approach = [r for r in legs if r["reason"] == "RETURN_TO_ZERO"]
+        self.assertGreater(len(approach), 1)
+        self.assertEqual(tuple(float(approach[-1][key]) for key in ("plan_x_mm","plan_y_mm")), (0,0))
+        self.assertEqual(tuple(float(legs[-1][key]) for key in ("plan_x_mm","plan_y_mm")), (1,1))
+        self.assertEqual(self.request_count(b"RUN,"), 1)
+        self.assertEqual(self.port.pins, (0,) * 6)
+
+    def test_english_operator_controls_and_limit_dialog(self):
+        self.connect()
+        self.app.mark_buttons["AMAX"].invoke()
+        self.assertEqual(self.app.mark_dialog.title(), "Mark A max")
+        labels = []
+        def collect(widget):
+            if "text" in widget.keys():
+                labels.append(str(widget.cget("text")))
+            if "textvariable" in widget.keys() and widget.cget("textvariable"):
+                labels.append(str(widget.getvar(widget.cget("textvariable"))))
+            for child in widget.winfo_children():
+                collect(child)
+        collect(self.root)
+        texts = " ".join(labels)
+        for label in ("Square side (mm)", "Save and apply", "Confirm mark", "Cancel",
+                      "Reuse at marks", "encoder estimate", "Preview", *EXPERIMENTS):
+            self.assertIn(label, texts)
+        self.assertNotRegex(texts, r"[㐀-鿿＀-￯]")
+        self.dialog_button("Cancel").invoke()
+        self.assertEqual(self.request_count(b"MARK,"), 0)
+
+    def test_size_reselection_cancels_an_invalid_preview_without_upload(self):
+        self.configure_r2(-30, 30)
+        self.app.square_size.set("2")
+        self.app.select_square()
+        self.assertTrue(self.app.preview_valid(self.now))
+        self.app.square_size.set("40")
+        self.app.select_square()
+        self.assertIsNone(self.app.preview)
+        self.assertTrue(self.app.run_button.instate(["disabled"]))
+        self.app.run_path()
+        self.assertEqual(self.request_count(b"CLEAR,"), 0)
+        self.app.select_experiment(next(iter(EXPERIMENTS)))
+        self.assertEqual(self.app.square_size.get(), "")
+        self.assertTrue(self.app.preview_valid(self.now))
+
     def test_wide_b_teaching_neutral_paper_runs_and_remote_start(self):
         self.connect()
         # Neutral witness at boot +100; the extrema are about +/-55 degrees relative to that mark.
@@ -1490,11 +1727,11 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.assertEqual(doc["zero"],[0,0])
         self.assertEqual(profiles.inner_bounds(doc)[1],(-216,216))
         self.assertEqual(self.app.wizard.anchor,(0,100))
-        self.place(0,300)
+        self.place(0,317)
         self.tick(75)
         self.app.preview_path()
         self.assertIsNone(self.app.preview)
-        self.assertIn("measured shaft angle exceeds", self.app.status.get())
+        self.assertIn("inner bounds", self.app.status.get())
         self.assertEqual(self.request_count(b"RUN,"),0)
         self.place(0,100)
         self.tick(75)
@@ -1504,7 +1741,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
             self.tick(75)
         self.assertEqual(self.request_count(b"RUN,"),2)
 
-    def test_full_measured_a_travel_teaches_without_expanding_run_angles(self):
+    def test_full_measured_a_travel_allows_an_inward_approach(self):
         self.connect()
         self.mark_fixture(a_min=-235,a_max=168)
         self.assertTrue(self.app.session.ready(self.now),self.diagnostic())
@@ -1514,7 +1751,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.place(100,0)
         self.tick(75)
         self.app.preview_path()
-        self.assertFalse(self.app.preview_valid(self.now))
+        self.assertTrue(self.app.preview_valid(self.now), self.diagnostic())
         self.assertEqual(self.request_count(b"RUN,"),0)
 
     def test_default_a_two_both_a_directions_stop_at_55_ms_with_one_edge(self):
@@ -1529,8 +1766,8 @@ class EndToEnd(test_firmware.FirmwareHarness):
             self.port.command("SIM WAIT 1")
             self.assertEqual(self.port.pins, (0,)*6)
             self.tick(350)
-            self.assertIn("停驱 55000", self.app.diagnostic.get())
-            self.assertIn(f"峰值 {sign:+d} / 已停稳 {sign:+d}", self.app.diagnostic.get())
+            self.assertIn("cutoff 55000", self.app.diagnostic.get())
+            self.assertIn(f"peak {sign:+d} / settled {sign:+d}", self.app.diagnostic.get())
 
     def test_default_a_two_measured_clearance_and_inward_retreat(self):
         self.connect()

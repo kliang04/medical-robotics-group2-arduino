@@ -45,6 +45,7 @@ struct Budget {
 };
 constexpr int32_t KeatsASpan = 440;
 constexpr int32_t KeatsBSpan = 500;
+constexpr Window TeachingWindow{{-KeatsASpan,KeatsASpan},{-KeatsBSpan,KeatsBSpan}};
 constexpr int32_t ACoastLimit = 15;
 constexpr int32_t BLongCoastLimit = 20;
 constexpr int32_t CoastMargin = 2;
@@ -209,7 +210,6 @@ class Guard {
     else if (run && !direction) stoppedEdge(index, axis == Axis::A ? -rawStep : rawStep);
     else if (run && direction != (axis == Axis::A ? -rawStep : rawStep))
       latch(phase_ == Phase::Starting ? Fault::PrestartMotion : Fault::Reverse);
-    else if (keats_ && run && direction) runTail_[index] |= PoweredEdge;
     const bool trackingPulse = phase_ == Phase::Pulse || phase_ == Phase::Settling || faultCoast;
     const bool timerCut = valid && trackingPulse && pulseEdge(axis, edgeUs, coordinate);
     if (keats_ && valid && axis == budget_.axis && (phase_ == Phase::Settling || faultCoast) &&
@@ -333,7 +333,7 @@ class Guard {
     keats_ = watch_ = true;
     localA_ = rawA_;
     localB_ = rawB_;
-    window() = {{-KeatsASpan,KeatsASpan},{-KeatsBSpan,KeatsBSpan}};
+    window() = TeachingWindow;
     phase_ = Phase::Local;
   }
 
@@ -390,11 +390,27 @@ class Guard {
     return true;
   }
 
-  [[gnu::noinline]] bool keatsInstall(const P& p, const Snapshot& s) {
+  // Only explicit operator actions may replace taught bounds. Boot coordinates,
+  // observed travel span and learned braking distances survive these operations.
+  [[gnu::noinline]] bool reopenTeaching(uint32_t e, uint32_t now) {
+    Lock lock(*this);
+    if (!keats_ || (phase_ != Phase::Local && phase_ != Phase::Ready) ||
+        !quiet(e,now) || pwm_[0] || pwm_[1] || now-changed_ < 300 ||
+        !switchWindow(TeachingWindow,e,lock)) return false;
+    known_ = 0;
+    hasActive_ = pathValid_ = false;
+    resetTrials();
+    phase_ = Phase::Local;
+    return true;
+  }
+
+  [[gnu::noinline]] bool keatsInstall(const P& p, const Snapshot& s, bool rebind = false) {
     Lock lock(*this);
     const Window w = outerOf(p);
-    if (!quiet(s.e, 0, false) || !window().contains(w) || !w.contains(s.position) ||
+    if (!quiet(s.e, 0, false) || pwm_[0] || pwm_[1] ||
+        !(rebind ? TeachingWindow : window()).contains(w) || !w.contains(s.position) ||
         !switchWindow(w,s.e,lock)) return false;
+    if (rebind) { pathValid_ = false; resetTrials(); }
     active_ = p;
     hasActive_ = true;
     known_ = 15;
@@ -418,6 +434,7 @@ class Guard {
   }
 
   const char* diagnosticCut() const { return diagnosticCut_; }
+  bool windowContains(const P& p) const { return window().contains(outerOf(p)); }
   bool known(unsigned side) const { return known_ & (1u << side); }
   uint32_t boundRaw(unsigned side) const {
     const Range r = limits(window(),Axis(side/2));
@@ -585,10 +602,15 @@ class Guard {
     const uint32_t us = io_.micros(io_.context);
     if (keats_ && phase_ == Phase::Running) {
       for (unsigned i = 0; i < 2; ++i) {
+        if ((runTail_[i] & RestEdge) && us-runLastEdgeUs_[i] >= RunRestartUs)
+          runTail_[i] &= ~RestEdge;
         if (!coast_[i]) continue;
         const uint32_t age = us-runOffUs_[i];
-        if (age >= RunTailUs) coast_[i] = 0;
-        else if (age >= RunRestartUs) runTail_[i] |= CanRestart;
+        // A must finish its entire coast window and be quiet for 50 ms.
+        // A late edge postpones energizing; it never extends the edge allowance.
+        if (age >= RunTailUs) {
+          if (i || us-runLastEdgeUs_[i] >= RunRestartUs) coast_[i] = 0;
+        } else if (i && age >= RunRestartUs) runTail_[i] |= CanRestart;
       }
     }
     if (phase_ == Phase::Pulse && (fault_ != Fault::None || stepHit_ ||
@@ -738,7 +760,7 @@ class Guard {
     return true;
   }
 
-  bool beginRun(uint32_t e, Point expected, uint32_t now) {
+  bool beginRun(uint32_t e, Point expected, uint32_t now, const Window* drawing = nullptr) {
     pathValid_ = false;
     Lock lock(*this);
     const Snapshot s = read();
@@ -747,7 +769,17 @@ class Guard {
         !window().contains(s.position) || !innerOf(active_, runWork_) ||
         (keats_ && !runWork_.contains(s.position))) return false;
     coast_[0] = coast_[1] = 0;
-    if (keats_) runLevels_ = io_.levels(io_.context);
+    if (drawing) {
+      if (!runWork_.contains(*drawing) || !drawing->contains(s.position)) return false;
+      runWork_ = *drawing;
+    }
+    if (keats_) {
+      runLevels_ = io_.levels(io_.context);
+      for (unsigned i = 0; i < 2; ++i) {
+        runOffDelta_[i] = runRestDelta_[i] = 0;
+        runTail_[i] = 0;
+      }
+    }
     runE_ = e;
     firstRunWrite_ = true;
     phase_ = Phase::Running;
@@ -799,7 +831,7 @@ class Guard {
         }
         continue;
       }
-      if (firstRunWrite_ && runE_ != s.e) {
+      if (!keats_ && firstRunWrite_ && runE_ != s.e) {
         abortLocked(axis, lock);
         return false;
       }
@@ -807,7 +839,7 @@ class Guard {
       if (directions_[i] != direction) {
         if (directions_[i]) { stopAxis(axis); checkCoast(); }
         // Never reverse against residual motion or start from a stale PID sample.
-        if (keats_ && ((coast_[i] && !(runTail_[i] & CanRestart)) ||
+        if (keats_ && ((runTail_[i] & RestEdge) || (coast_[i] && !(runTail_[i] & CanRestart)) ||
                        controlEpoch != s.e)) continue;
         if (!startLocked(axis, direction, magnitude, s.e, Phase::Running, lock)) return false;
         if (directions_[i]) firstRunWrite_ = false;
@@ -829,7 +861,8 @@ class Guard {
   bool finishRun(Snapshot* final = nullptr, uint32_t e = 0) {
     Lock lock(*this);
     if (phase_ != Phase::Running || fault_ != Fault::None) return false;
-    if (final && (!quiet(e,0) || (keats_ && (coast_[0] || coast_[1])))) return false;
+    if (final && (!quiet(e,0) || (keats_ && (coast_[0] || coast_[1] ||
+        ((runTail_[0] | runTail_[1]) & RestEdge))))) return false;
     offLocked(Axis::A);
     if (final && !quiet(e,0)) return false;
     if (final) *final = read();
@@ -1025,20 +1058,40 @@ class Guard {
       if ((directions_[i] > 0 && pos >= r.hi) || (directions_[i] < 0 && pos <= r.lo)) stopAxis(axis);
     }
   }
+  uint8_t runCoastBudget(unsigned i, bool positive) const {
+    const int32_t guard = i ? (positive ? active_.gBpos : active_.gBneg)
+                            : (positive ? active_.gApos : active_.gAneg);
+    const int32_t cap = i ? BLongCoastLimit : ACoastLimit;
+    return uint8_t(guard-CoastMargin < cap ? guard-CoastMargin : cap);
+  }
   [[gnu::always_inline]] inline void stoppedEdge(unsigned index, int32_t step) {
     const int32_t coast = coast_[index];
     if (keats_) {
-      if (!coast || io_.micros(io_.context)-runOffUs_[index] >= RunTailUs) {
-        latch(Fault::PrestartMotion);
+      const uint32_t nowUs = io_.micros(io_.context);
+      // A single uninterrupted EN-low interval has one displacement budget,
+      // including the early tail. Time and motion of the peer cannot renew it.
+      const int delta = runOffDelta_[index] + step;
+      if ((delta < 0 ? -delta : delta) > runCoastBudget(index, delta > 0)) {
+        latch(Fault::Coast);
         return;
       }
-      // Debit every forward count against this direction's installed stopping
-      // margin. One springback after observed forward motion is also possible.
+      runOffDelta_[index] = int8_t(delta);
+      runLastEdgeUs_[index] = nowUs;
+      if (!coast || nowUs-runOffUs_[index] >= RunTailUs) {
+        const int drift = runRestDelta_[index] + step;
+        if (drift < -RestCounts || drift > RestCounts) latch(Fault::Coast);
+        else {
+          runRestDelta_[index] = int8_t(drift);
+          runTail_[index] |= RestEdge;
+        }
+        return;
+      }
+      // Early inertial travel still consumes a gross forward allowance and
+      // permits one springback while the bridge is off.
       if (coast == step) {
         if (!runForwardLeft_[index]) latch(Fault::Coast);
-        else { --runForwardLeft_[index]; runTail_[index] |= ForwardTail; }
+        else --runForwardLeft_[index];
       } else if (runTail_[index] & ReboundTail) latch(Fault::Coast);
-      else if (!(runTail_[index] & (PoweredEdge | ForwardTail))) latch(Fault::Reverse);
       else runTail_[index] |= ReboundTail;
       return;
     }
@@ -1099,12 +1152,10 @@ class Guard {
   void stopAxis(Axis a) {
     const unsigned index = unsigned(a);
     if (keats_) {
-      const bool positive = directions_[index] > 0;
-      const int32_t guard = a == Axis::A ? (positive ? active_.gApos : active_.gAneg)
-                                         : (positive ? active_.gBpos : active_.gBneg);
-      const int32_t cap = a == Axis::A ? ACoastLimit : BLongCoastLimit;
-      runForwardLeft_[index] = uint8_t(guard-CoastMargin < cap ? guard-CoastMargin : cap);
+      runForwardLeft_[index] = runCoastBudget(index, directions_[index] > 0);
+      runOffDelta_[index] = runRestDelta_[index] = 0;
       runOffUs_[index] = io_.micros(io_.context);
+      runLastEdgeUs_[index] = runOffUs_[index];
     } else protectCoastAxes(1u << index, io_.levels(io_.context));
     coast_[index] = directions_[index];
     disableAxis(a);
@@ -1281,8 +1332,11 @@ class Guard {
   bool armValid_ = false, sampleValid_ = false;
   uint32_t armE_ = 0, armQ_ = 0, armedMs_ = 0, pulseUs_ = 0, offMs_ = 0, runE_ = 0;
   int32_t directions_[2]{};
+  static constexpr int RestCounts = 3;
+  volatile int8_t runOffDelta_[2]{}, runRestDelta_[2]{};
+  volatile uint32_t runLastEdgeUs_[2]{};
   static constexpr uint32_t RunRestartUs = 50000u, RunTailUs = 150000u;
-  enum : uint8_t { PoweredEdge = 1, ForwardTail = 2, ReboundTail = 4, CanRestart = 8 };
+  enum : uint8_t { ReboundTail = 1, CanRestart = 2, RestEdge = 4 };
   volatile uint32_t runOffUs_[2]{};
   Window runWork_{};
   volatile uint8_t runTail_[2]{}, runLevels_{}, runForwardLeft_[2]{};

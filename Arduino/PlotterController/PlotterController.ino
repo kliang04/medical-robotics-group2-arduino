@@ -18,12 +18,12 @@ S2Link link(simPort());
 
 struct AxisConfig {
   int encoderA, encoderB, input1, input2, enable;
-  int countsPerRevolution, minPwm, maxPwm, targetLimit;
-  float kp, ki, kd, integralLimit, travelLimit, tolerance;
+  int countsPerRevolution, minPwm, maxPwm;
+  float kp, ki, kd, integralLimit, tolerance;
 };
 constexpr AxisConfig configs[] = {
-  {2,10,4,5,6,180,70,80,65490,6.5f,.20f,.010f,16,70,1},
-  {3,11,7,8,9,1494,40,50,12000,7,.25f,.020f,10,14,.6f},
+  {2,10,4,5,6,180,70,80,6.5f,.20f,.010f,16,1},
+  {3,11,7,8,9,1494,40,50,7,.25f,.020f,10,.6f},
 };
 #if defined(ARDUINO_UNOWIFIR4)
 PwmOut pwmA(configs[0].enable), pwmB(configs[1].enable);
@@ -100,12 +100,12 @@ Evidence evidence;
 Waypoint plan[MaxPlan];
 Feedback feedback[2];
 Point paper, queuedStart, start;
-Window work, envelope;
+Window work, drawing, envelope;
 uint32_t markRaw[5][2];
 uint8_t mask;
 bool configured, referenced, stoppedSession, replyTxFailed, resetRequired;
 uint8_t verifyAxes, stalledAxes;
-uint32_t faultAt, probeGeneration;
+uint32_t faultAt, probeGeneration, stoppedAt;
 int32_t jogProof, armedProof;
 uint32_t generation, lastQ, heartbeat, leaseAt, printAt, sequence;
 // Keep only telemetry whose TX has completed during the current RUN. A
@@ -121,6 +121,7 @@ uint32_t armedQ, armedAt, armedE, jogQ, runQ, job, queueE;
 uint32_t planMs, segmentAt, settleAt, controlAt;
 unsigned planCount, expected, segment;
 bool settling;
+int8_t lastRackDrive, rackRecovery;  // Shaft direction: -1, 0, +1.
 int32_t targets[2];
 float segmentStart[2];
 Budget jog;
@@ -193,6 +194,7 @@ void clearPID() {
   for (auto& f : feedback) f = {};
   targets[0] = targets[1] = 0;
   settling = false;
+  lastRackDrive = rackRecovery = 0;
 }
 void revoke(Fault reason = Fault::None) {
   travel.revoke(reason);
@@ -417,12 +419,33 @@ bool sameGeometry(const Profile& p, const Profile& base) {
       (!same(fields[5],"REUSE") || !sameGeometry(candidate,active) ||
        memcmp(candidate.zero,active.zero,sizeof active.zero))) return "CONFIG";
   if (!fitProfileAtAnchor()) return "CONFIG";
-  if (!travel.keatsInstall(guardConfig,current))
+  // REUSE explicitly binds the saved geometry to the current witness. Fresh
+  // MARKs still constrain NEW/EDIT/PAPER; a normal STOP retains the old bounds.
+  const bool rebind = same(fields[5],"REUSE") && !configured && !mask &&
+      current.phase == Phase::Local && !travel.windowContains(guardConfig);
+  if (rebind) {
+    // A witnessed rebind translates an established assembly. Changing its
+    // physical extent requires a new survey; measured guard increases are OK.
+    if (referenced && (!sameAssembly(candidate,active) ||
+        memcmp(candidate.bounds,active.bounds,sizeof active.bounds) ||
+        memcmp(candidate.zero,active.zero,sizeof active.zero))) return "LIMIT";
+    if (millis()-current.changedMs < 300 || millis()-stoppedAt < 300) return "STALE";
+  }
+  if (!travel.keatsInstall(guardConfig,current,rebind))
     return travel.fresh(current.e) ? "LIMIT" : "STALE";
   travel.saveReserves(guardConfig);
   active = candidate;
   paper = {guardConfig.zA,guardConfig.zB};
   work = envelope;
+  drawing = work;
+  // Keep the near-home IK branch within 55 physical degrees of both the
+  // neutral witness and paper zero, rounded inward to a full encoder count.
+  const int32_t cap = int32_t(55000000LL * 1494 / (360LL * active.scale[1]));
+  const int32_t witness = paper.b - active.zero[1];
+  drawing.b.lo = (witness > paper.b ? witness : paper.b) - cap;
+  drawing.b.hi = (witness < paper.b ? witness : paper.b) + cap;
+  if (drawing.b.lo < work.b.lo) drawing.b.lo = work.b.lo;
+  if (drawing.b.hi > work.b.hi) drawing.b.hi = work.b.hi;
   configured = referenced = true;
   mask = 0;
   clearPID();
@@ -431,9 +454,9 @@ bool sameGeometry(const Profile& p, const Profile& base) {
   return nullptr;
 }
 
-enum class Command { Unknown, Jog, Mark, Cfg, Unfault, Clear, Add, Run };
-const char* const operations[] = {"?","JOG","MARK","CFG","UNFAULT","CLEAR","ADD","RUN"};
-const unsigned widths[] = {0,10,6,26,5,7,10,8};
+enum class Command { Unknown, Jog, Mark, Cfg, Unfault, Calbegin, Clear, Add, Run };
+const char* const operations[] = {"?","JOG","MARK","CFG","UNFAULT","CALBEGIN","CLEAR","ADD","RUN"};
+const unsigned widths[] = {0,10,6,26,5,5,7,10,8};
 struct Arguments { uint32_t e,job,index,ms,count; int32_t values[2]; unsigned key; };
 Arguments args;
 Command pendingCommand;
@@ -454,6 +477,7 @@ Command pendingCommand;
       return uintField(fields[4],args.e) && (same(fields[5],"NEW") ||
              same(fields[5],"REUSE") || same(fields[5],"PAPER") || same(fields[5],"EDIT")) && parseProfile();
     case Command::Unfault:
+    case Command::Calbegin:
       return uintField(fields[4],args.e);
     case Command::Clear:
       return uintField(fields[4],args.e) && hexField(fields[5],16) && uintField(fields[6],args.count);
@@ -466,20 +490,11 @@ Command pendingCommand;
     default: return false;
   }
 }
-bool axisTarget(unsigned i, int64_t target) {
-  if (target < 0) target = -target;
-  return target <= configs[i].targetLimit &&
-         target * active.scale[i] <= 12000000000LL;
-}
 [[gnu::noinline]] bool targetFits(int32_t a, int32_t b) {
-  return axisTarget(0,a) && axisTarget(1,b) &&
-         targetEnvelope(paper,a,b,1000,envelope) && work.contains(envelope);
+  return targetEnvelope(paper,a,b,1000,envelope) && drawing.contains(envelope);
 }
 [[gnu::noinline]] bool planFits() {
-  if (!planCount || !plan[planCount-1].checkpoint || !work.contains(current.position)) return false;
-  const Point r = relative(current.position);
-  if (!axisTarget(0,int64_t(r.a)*2000) || !axisTarget(1,roundRatio(int64_t(r.b)*360000,1494)))
-    return false;
+  if (!planCount || !plan[planCount-1].checkpoint || !drawing.contains(current.position)) return false;
   for (unsigned i=0; i<planCount; ++i)
     if (!targetFits(plan[i].a,plan[i].b)) return false;
   return true;
@@ -489,7 +504,7 @@ bool axisTarget(unsigned i, int64_t target) {
   if (cmd == Command::Clear) {
     if (!same(active.id,fields[5])) return "CONFIG";
     if (!args.count || args.count > MaxPlan) return "ARG";
-    if (!work.contains(current.position)) return "LIMIT";
+    if (!drawing.contains(current.position)) return "LIMIT";
     clearPlan();
     job = q; queueE = args.e; queuedStart = current.position; expected = args.count;
     requestReply("CLEAR",q); number(job); number(expected);
@@ -506,7 +521,7 @@ bool axisTarget(unsigned i, int64_t target) {
     if (args.count != expected || planCount != expected) return "QUEUE";
     if (!same(active.id,fields[7])) return "CONFIG";
     if (!planFits()) return "LIMIT";
-    if (!travel.beginRun(args.e,queuedStart,now)) return "STALE";
+    if (!travel.beginRun(args.e,queuedStart,now,&drawing)) return "STALE";
     start = relative(current.position);
     clearPID();
     segmentStart[0] = countDegrees(0,start.a); segmentStart[1] = countDegrees(1,start.b);
@@ -564,6 +579,15 @@ bool axisTarget(unsigned i, int64_t target) {
   if (cmd != Command::Add && (args.e != current.e || !travel.fresh(args.e))) return "STALE";
   if (cmd >= Command::Clear) return upload(cmd,q,now);
   clearPlan();
+  if (cmd == Command::Calbegin) {
+    if (now-stoppedAt < 300 || !travel.reopenTeaching(args.e,now)) return "STALE";
+    configured = referenced = false;
+    mask = 0;
+    clearPID();
+    requestReply("CALBEGIN",q); number(args.e); number(current.rawA); number(current.rawB); number(sequence);
+    send(Priority::Reply,true);
+    return nullptr;
+  }
   if (cmd == Command::Cfg) return configure(q);
   if (cmd == Command::Mark) {
     if (!travel.keatsMark(args.key,args.e,current))
@@ -617,6 +641,7 @@ char request[S2Link::MaxData+1];
     lastRequest[0] = 0;
     if (generation != UINT32_MAX) ++generation;
     if (generation == UINT32_MAX) travel.revoke(Fault::Internal);
+    stoppedAt = now;
     stoppedSession = link.motionAllowed() && generation != UINT32_MAX;
     begin("OK,STOP"); field(boot()); number(generation); field(mode(travel.phase()));
     // Reopen of the host handle must not forget a bound or learned direction.
@@ -741,12 +766,17 @@ char request[S2Link::MaxData+1];
   jogQ = 0;
 }
 
-int pidDrive(PID& p, const AxisConfig& c, float target, float y, float dt) {
+// The rack resolves 2 degrees per encoder count. While moving, a small lead
+// can be taken up by the ramp; at a checkpoint both axes must actually settle.
+constexpr float RackCountDeg = 360.0f / configs[0].countsPerRevolution;
+constexpr float RackLeadDeg = 3 * RackCountDeg;
+
+int pidDrive(PID& p, const AxisConfig& c, float target, float y, float dt, bool hold = false) {
   const float err = target-y;
   const bool history = p.initialized;
   if (history) p.velocity += dt/(.040f+dt)*((y-p.last)/dt-p.velocity);
   p.last = y; p.initialized = true;
-  if (fabsf(err) <= c.tolerance) { p.integral = 0; return 0; }
+  if (hold || fabsf(err) <= c.tolerance) { p.integral = 0; return 0; }
   const float proportional = c.kp*err, derivative = -c.kd*p.velocity;
   if (history) {
     const float trial = constrain(p.integral+c.ki*err*dt,-c.integralLimit,c.integralLimit);
@@ -758,15 +788,14 @@ int pidDrive(PID& p, const AxisConfig& c, float target, float y, float dt) {
   const int magnitude = int(constrain(fabsf(output),float(c.minPwm),float(c.maxPwm)));
   return err > 0 ? magnitude : -magnitude;
 }
-[[gnu::noinline]] int calculateDrive(unsigned i, uint32_t now, float dt, float target, float y) {
+[[gnu::noinline]] int calculateDrive(unsigned i, uint32_t now, float dt, float target, float y, bool hold = false) {
   auto& f = feedback[i];
   const auto& c = configs[i];
-  if (fabsf(y) >= c.travelLimit) { travel.revoke(Fault::TravelLimit); return 0; }
-  const bool inBand = fabsf(target-y) <= c.tolerance;
+  const bool inBand = hold || fabsf(target-y) <= c.tolerance;
   if (!f.pid.initialized || inBand || fabsf(target-y) < fabsf(target-f.pid.last)) f.trackingAt = now;
   else if (now-f.trackingAt >= 850) { travel.revoke(Fault::Tracking); return 0; }
   f.oldIntegral = f.pid.integral;
-  return pidDrive(f.pid,c,target,y,dt);
+  return pidDrive(f.pid,c,target,y,dt,hold);
 }
 void verifyProgress(unsigned i, uint32_t now, float position, int pwm, int requested) {
   auto& f = feedback[i];
@@ -784,10 +813,11 @@ void verifyProgress(unsigned i, uint32_t now, float position, int pwm, int reque
 [[gnu::noinline]] void finishControl(uint32_t now, bool atTarget) {
   if (!atTarget) { settling = false; return; }
   if (!settling) { settling = true; settleAt = now; return; }
-  if (now-settleAt < 150) return;
+  if (now-settleAt < 150 || now-current.changedMs < 50) return;
   if (segment+1 < planCount) {
     segmentStart[0] = angle(plan[segment].a); segmentStart[1] = angle(plan[segment].b);
     ++segment; segmentAt = now; settling = false;
+    rackRecovery = 0;
     return;
   }
   if (!travel.finishRun(&current,current.e)) { settling = false; return; }
@@ -823,13 +853,30 @@ bool driveCheckpoint;
   targets[0] = lroundf(ta*1000); targets[1] = lroundf(tb*1000);
   refreshPosition();
   const Point p = relative(current.position);
-  if (!current.valid || !work.contains(current.position)) {
+  if (!current.valid || !drawing.contains(current.position)) {
     travel.revoke(current.valid ? Fault::TravelLimit : Fault::Encoder);
     return false;
   }
   drivePosition[0] = countDegrees(0,p.a); drivePosition[1] = countDegrees(1,p.b);
-  driveTarget[0] = ta; driveTarget[1] = tb;
-  driveRequest[0] = calculateDrive(0,now,dt*.000001f,ta,drivePosition[0]);
+  const float center = checkpoint ? roundf(ta/RackCountDeg)*RackCountDeg : ta;
+  driveTarget[0] = checkpoint && settling ? center : ta;
+  driveTarget[1] = tb;
+  const float errorA = ta-drivePosition[0];
+  const float deltaA = angle(w.a)-segmentStart[0];
+  bool holdA = (checkpoint || deltaA == 0) ? fabsf(driveTarget[0]-drivePosition[0]) <= RackCountDeg
+                                          : errorA*deltaA < 0 && fabsf(errorA) <= RackLeadDeg;
+  if (checkpoint) {
+    const float remaining = center-drivePosition[0];
+    if (rackRecovery*remaining <= 0) rackRecovery = 0;
+    // Springback took an unpowered rack out of its capture band on the
+    // approach side. On this retry, keep driving past the entry count.
+    const float previous = feedback[0].pid.last;
+    if (!current.pwmA && !holdA && lastRackDrive*remaining > 0 &&
+        lastRackDrive*(drivePosition[0]-previous) < 0 && fabsf(center-previous) <= RackCountDeg)
+      rackRecovery = lastRackDrive;
+    if (rackRecovery) holdA = false;
+  }
+  driveRequest[0] = calculateDrive(0,now,dt*.000001f,rackRecovery ? center : ta,drivePosition[0],holdA);
   if (travel.fault() != Fault::None) return false;
   driveRequest[1] = calculateDrive(1,now,dt*.000001f,tb,drivePosition[1]);
   driveCheckpoint = checkpoint;
@@ -837,10 +884,12 @@ bool driveCheckpoint;
 }
 [[gnu::noinline]] void checkControl(uint32_t now) {
   refreshPosition();
+  if (current.pwmA) lastRackDrive = current.pwmA > 0 ? 1 : -1;
   verifyProgress(0,now,drivePosition[0],current.pwmA,driveRequest[0]);
   verifyProgress(1,now,drivePosition[1],current.pwmB,driveRequest[1]);
   const Point measured = relative(current.position);
-  finishControl(now,driveCheckpoint && fabsf(driveTarget[0]-countDegrees(0,measured.a)) <= configs[0].tolerance &&
+  finishControl(now,driveCheckpoint && !rackRecovery &&
+                fabsf(driveTarget[0]-countDegrees(0,measured.a)) <= RackCountDeg &&
                 fabsf(driveTarget[1]-countDegrees(1,measured.b)) <= configs[1].tolerance &&
                 !current.pwmA && !current.pwmB && travel.fault() == Fault::None);
 }

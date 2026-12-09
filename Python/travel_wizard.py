@@ -6,8 +6,17 @@ import travel_profile as profiles
 from protocol import INWARD_PULSE, center_jog_pulse
 
 LINK_WARNING = "LINK_WARNING"
-MARK_LABELS = dict(AMIN="记 A 最小", AMAX="记 A 最大", BMIN="记 B 最小",
-                   BMAX="记 B 最大", ZERO="这里是纸零")
+MARK_LABELS = dict(AMIN="Mark A min", AMAX="Mark A max", BMIN="Mark B min",
+                   BMAX="Mark B max", ZERO="Set paper zero")
+
+
+def error_text(error):
+    """Keep platform-localized I/O messages readable on the English console."""
+    message = str(error)
+    if isinstance(error, OSError) and not message.isascii():
+        code = getattr(error, "winerror", None) or error.errno
+        return f"I/O operation failed (code {code})" if code is not None else "I/O operation failed"
+    return message
 
 
 class TravelWizard:
@@ -39,7 +48,7 @@ class TravelWizard:
                 self.paper_sign = tuple(self.original["frame"]["paper_sign"])
         except (OSError, ValueError) as error:
             self.path = None
-            self.message = f"档案不可用，请指定新档案路径 · {error}"
+            self.message = f"Profile unavailable. Choose a new profile path · {error_text(error)}"
 
     def clear(self):
         self.connected = False
@@ -119,15 +128,16 @@ class TravelWizard:
         return self.recalibrating or (self.profile is None and self.original is None)
 
     def can_recalibrate(self, now):
-        return (self.fresh(now) and self.original is not None
-                and self.original["uid"] == self.session.uid
-                and not self.recalibrating and not self.editing)
+        return (self.fresh(now) and self.path is not None
+                and (self.original is not None or self.marks or self.edge_raw)
+                and (self.original is None or self.original["uid"] == self.session.uid)
+                and (not self.recalibrating or bool(self.marks)))
 
     def begin_recalibration(self, now):
         if self.can_recalibrate(now):
-            self.recalibrating = True
-            self.marks.clear()
-            self.message = "新装配 · 任意顺序记录四个限位与刻线处的纸零。"
+            q = self.session.begin_calibration(now)
+            self.message = "Waiting for the board to reopen calibration."
+            return q
 
     def missing_guard_directions(self):
         if self.guard_recovery is None:
@@ -138,12 +148,12 @@ class TravelWizard:
     def guard_recovery_message(self):
         missing = self.missing_guard_directions()
         if missing:
-            labels = "、".join(axis + ("+" if direction > 0 else "−") for axis, direction in missing)
-            return (f"板端拒绝新档，缺少实测余量方向：{labels}。确认双向净空后，"
-                    "用四键对每个缺失方向各做一次受监护点动，再重记五点保存。")
+            labels = ", ".join(axis + ("+" if direction > 0 else "−") for axis, direction in missing)
+            return (f"Board rejected profile. Missing coast measurements: {labels}. Check clearance in both directions. "
+                    "Jog once in each missing direction under supervision, then record and save all five marks.")
         if self.guard_recovery:
-            return "余量复测完成，请重记五点保存。"
-        return "板端拒绝新档，无法从回执定位具体方向。请确认双向净空，复核滑行余量并重记五点。"
+            return "Margins verified. Record and save all five marks."
+        return "Board rejected the profile without a direction. Check clearance and coast margins, then record all five marks again."
 
     def mark(self, kind, now):
         if self.can_mark(kind, now):
@@ -167,7 +177,7 @@ class TravelWizard:
     def begin_paper(self, now):
         if self.profile and self.fresh(now) and not self.outside() and not self.recalibrating:
             self.editing = True
-            self.message = "移至新纸零后点击「这里是纸零」"
+            self.message = "Move to the new paper origin, then click Set paper zero."
 
     def can_save(self, now):
         if not self.fresh(now) or self.path is None:
@@ -203,7 +213,7 @@ class TravelWizard:
                 doc = profiles.build_profile(self.session.uid, assembly, self.tool, bounds,
                                              paper_sign=self.paper_sign, guards=guards)
             except ValueError as error:
-                raise ValueError(f"五点或滑行余量无法形成合格内框，原档保留 · {error}") from error
+                raise ValueError(f"Marks and coast margins leave no usable workspace. Original profile retained · {error_text(error)}") from error
             self.configure("NEW", doc, anchor, now)
 
     def configure(self, how, doc, anchor, now):
@@ -212,13 +222,13 @@ class TravelWizard:
         self.ack = False
 
     def guard_message(self):
-        labels = "、".join(axis + ("+" if direction > 0 else "−")
+        labels = ", ".join(axis + ("+" if direction > 0 else "−")
                            for axis, direction in profiles.GUARD_DIRECTIONS
                            if (axis, direction) in self.session.exceeded_guard_directions)
         if any(lo >= hi for lo, hi in self.limits()[1]):
-            return f"{labels} 滑行余量收紧后内框为空，请保持停用"
-        action = "点击「保存并生效」更新余量" if self.profile else "对准实体刻线后点击「在刻线处沿用」"
-        return f"{labels} 实测滑行余量已增大 · {action}，然后重新预览"
+            return f"{labels} coast margin leaves no usable workspace. Keep drives off."
+        action = "Click Save and apply to update margins" if self.profile else "Align the witness marks, then click Reuse at marks"
+        return f"{labels} measured coast margin increased · {action}, then preview again"
 
     def clear_fault(self, now):
         if self.session.can_clear_fault(now):
@@ -229,11 +239,12 @@ class TravelWizard:
         for event in events:
             if event.kind == "stopped":
                 self.clear()
+                self.envelope = None  # The STOP readback now supplies the board's current bounds.
                 if event.data.mode == "FAULT":
                     self.guard_recovery = None
-                    self.message = (f"STOP 已确认 · {event.data.fault} · "
-                                    + ("检查反馈与净空，停稳后可点击「清错」"
-                                       if event.data.fault == "NO_FEEDBACK" else "保持停用，请断电排查"))
+                    self.message = (f"STOP confirmed · {event.data.fault} · "
+                                    + ("Check feedback and clearance. Once stationary, click Clear fault."
+                                       if event.data.fault == "NO_FEEDBACK" else "Keep drives off. Isolate motor power and inspect."))
                     continue
                 if self.guard_recovery is not None and event.reason == "CONFIG" and event.data.mode == "IDLE":
                     self.connected = True
@@ -244,54 +255,66 @@ class TravelWizard:
                 self.guard_recovery = None
                 self.connected = event.reason in ("INITIAL", "OPERATOR", "VERIFY_A", "VERIFY_B")
                 if event.reason in ("VERIFY_A", "VERIFY_B"):
-                    self.message = f"STOP 已确认 · 请先单独点动验证 {event.reason[-1]} 轴反馈"
+                    self.message = f"STOP confirmed · Jog axis {event.reason[-1]} alone to verify feedback."
                     continue
                 if self.connected and self.session.exceeded_guard_directions:
                     self.message = self.guard_message()
                     continue
                 if self.connected:
-                    self.message = ("档案 UID 与设备不符" if self.original and
+                    self.message = ("Profile UID does not match the board" if self.original and
                                     self.original["uid"] != self.session.uid else
-                                    "STOP 已确认" if event.reason == "OPERATOR" else
-                                    "已连接" if self.path else self.message)
+                                    "STOP confirmed" if event.reason == "OPERATOR" else
+                                    "Connected" if self.path else self.message)
                 else:
-                    self.message = f"STOP 已确认 · {event.reason} · 请断开并重新连接"
+                    self.message = f"STOP confirmed · {event.reason} · Disconnect and reconnect"
+            elif event.kind == "calibration_started":
+                self.profile = self.anchor = self.envelope = None
+                self.marks.clear()
+                self.recalibrating = True
+                self.editing = False
+                self.jog_epoch = None
+                self.message = "New assembly: mark the four limits and the paper zero at the witness marks in any order."
             elif event.kind == "fault_cleared":
                 self.clear()
                 self.guard_recovery = None
                 self.connected = True
-                self.message = "已清错，双轴停驱 · 检查净空，单独点动验证故障轴反馈，再对准实体刻线"
+                self.message = "Fault cleared. Both drives are off. Check clearance, verify the affected axis with one jog, then align the witness marks."
             elif event.kind == "mark":
                 self.marks[event.data.k] = event.data.raw
-                self.message = "已记录 " + "、".join(MARK_LABELS[k] for k in self.marks)
+                self.message = "Recorded: " + ", ".join(MARK_LABELS[k] for k in self.marks)
                 auto_save = True
             elif event.kind == "cfg" and self.candidate and event.q == self.candidate[3]:
                 self.ack = True
             elif event.kind == "jog_done":
                 data = event.data
                 self.jog_epoch = data.e
-                self.message = f"{data.why} · 峰值 {data.peak} counts · 停稳 {data.final} counts"
+                self.message = f"{data.why} · peak {data.peak} counts · settled {data.final} counts"
                 if data.why == "TIMER":
-                    self.message += " · 到时已停，松开后改用五格或更小步长"
+                    self.message += " · Time limit reached. Release and select 5 counts or fewer."
                 if self.guard_recovery is not None:
                     self.message += " · " + self.guard_recovery_message()
                 elif event.reason == "GUARD_EXCEEDED" or self.session.exceeded_guard_directions:
                     self.message = self.guard_message()
                 if event.reason in ("GUARD_LEARNED", "GUARD_EXCEEDED"):
-                    self.message += " · 滑行已记录，请松开重按"
+                    self.message += " · Coast recorded. Release and press again"
             elif event.kind in ("error", "fault"):
+                if event.reason == "STALE" and (event.op == "CALBEGIN" or
+                        (event.op == "CFG" and self.candidate and self.candidate[0] == "REUSE")):
+                    self.candidate = None
+                    self.message = "Wait for both axes to stop, then try again."
+                    continue
                 if (event.op == "CFG" and event.reason == "CONFIG" and self.candidate
                         and self.candidate[0] == "NEW"):
                     directions = tuple(direction for direction in profiles.GUARD_DIRECTIONS
                                        if direction not in self.session.observed_guard_directions)
                     self.guard_recovery = directions
                 if self.guard_recovery is not None and event.reason == "CONFIG":
-                    self.message = self.guard_recovery_message() + " 等待 STOP 确认。"
+                    self.message = self.guard_recovery_message() + " Waiting for STOP confirmation."
                 else:
-                    hints = {"RESET_REQUIRED": "同一轴再次无反馈，请断开电机电源并排查",
-                             "VERIFY_A": "请先单独点动，确认 A 轴有反馈",
-                             "VERIFY_B": "请先单独点动，确认 B 轴有反馈"}
-                    self.message = hints.get(event.reason, event.reason or "命令失效，请重试")
+                    hints = {"RESET_REQUIRED": "Repeated feedback loss on this axis. Isolate motor power and inspect.",
+                             "VERIFY_A": "Jog A alone to verify feedback",
+                             "VERIFY_B": "Jog B alone to verify feedback"}
+                    self.message = hints.get(event.reason, event.reason or "Command expired. Try again.")
                 if event.op not in ("JOG", "MARK") or event.reason in ("HEARTBEAT", "FAULT", "SESSION", "SEQ"):
                     self.clear()
         if self.candidate and self.ack:
@@ -300,7 +323,7 @@ class TravelWizard:
             if state.mode == "READY" and state.id == doc["revision"] and 0 <= now - state.now < .350:
                 try:
                     if how == "REUSE" and profiles.load_with_digest(self.path) != (self.original, self.digest):
-                        raise ValueError("沿用档案已被修改")
+                        raise ValueError("Saved profile changed")
                     if how != "REUSE" or doc != self.original:
                         options = (dict(expected_revision=self.original["revision"],
                                         expected_sha256=self.original["sha256"],
@@ -315,22 +338,22 @@ class TravelWizard:
                     self.editing = False
                     self.recalibrating = False
                     self.guard_recovery = None
-                    self.message = f"纸零工作区已生效 · {doc['tool']}"
+                    self.message = f"Paper workspace active · {doc['tool']}"
                 except (OSError, ValueError) as error:
                     self.session.revoke(now, "CONFIG")
                     self.clear()
-                    self.message = f"档案生效失败 · {error}"
+                    self.message = f"Profile activation failed · {error_text(error)}"
         if auto_save:
             try:
                 self.save(now)
             except ValueError as error:
-                self.message = f"请复核记录 · {error}"
+                self.message = f"Check the recorded marks · {error_text(error)}"
         state = self.session.last_state
         if (self.profile and not self.candidate and state and not self.session.exceeded_guard_directions
                 and not (self.recalibrating or self.editing) and state.mode in ("IDLE", "READY")
                 and state.id != self.profile["revision"]):
             self.profile = self.anchor = None
-            self.message = "参考已失效，请对准实体刻线后沿用档案"
+            self.message = "Reference lost. Align the witness marks and reuse the profile."
         if self.connected and state:
             try:
                 self.outside()
@@ -338,4 +361,4 @@ class TravelWizard:
                 self.session.revoke(now, "CONFIG")
                 self.clear()
                 self.envelope = None
-                self.message = f"已撤销纸零工作区 · {error}"
+                self.message = f"Paper workspace disabled · {error_text(error)}"

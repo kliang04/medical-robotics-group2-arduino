@@ -1,11 +1,10 @@
 """KEATS2 host serial session and immutable receive events."""
 
 from dataclasses import dataclass
-from math import floor, isfinite
 import re
 
 import travel_profile as profiles
-from kinematics import SHAFT_LIMITS, check_angles, measured_start_limit
+from kinematics import check_angles
 
 UINT = 2**32 - 1
 STATE_WINDOW = 64
@@ -20,7 +19,7 @@ INWARD_PULSE = {"A": (80,55,2), "B": (50,45,1)}
 
 def center_jog_pulse(axis, direction, counts):
     if direction not in (-1,1) or type(counts) is not int or counts not in JOG_PULSES.get(axis, {}):
-        raise ValueError("请选择本轴有效格数")
+        raise ValueError("Select a valid count for this axis")
     return (*JOG_PULSES[axis][counts], counts)
 
 
@@ -34,7 +33,7 @@ def jog_end(raw, axis, direction, length):
 MODES = frozenset("IDLE READY JOG SETTLING RUN FAULT".split())
 FAULTS = frozenset("ENCODER PRESTART_MOTION REVERSE OTHER_AXIS COAST NO_FEEDBACK UNSTABLE LINK_TIMEOUT TRACKING TRAVEL_LIMIT WINDOW TX_TIMEOUT RX_ERROR CONTROL_TIME INTERNAL".split())
 ERRORS = frozenset("ARG VERSION SESSION SEQ BUSY STALE LIMIT CONFIG QUEUE HEARTBEAT FAULT RESET_REQUIRED VERIFY_A VERIFY_B".split())
-OPS = frozenset("JOG MARK CFG CLEAR ADD RUN UNFAULT".split())
+OPS = frozenset("JOG MARK CFG CLEAR ADD RUN UNFAULT CALBEGIN".split())
 
 
 def require(condition, message="invalid KEATS2 frame"):
@@ -197,6 +196,7 @@ class Request:
     deadline: float
     args: tuple
     raw: tuple
+    sample_n: int
 
 
 def parse_state(f, now):
@@ -239,6 +239,7 @@ class Session:
         self._request = None
         self._last_reply = None
         self._cfg = None
+        self._calibration = None
         self._binding = None
         self._persisted = None
         self._upload = None
@@ -269,8 +270,8 @@ class Session:
 
     @property
     def motion_pending(self):
-        return self.running or self._upload is not None or (
-            self.pending is not None and self.pending.op == "JOG")
+        return self.running or self._upload is not None or self._calibration is not None or (
+            self.pending is not None and self.pending.op in ("JOG", "CALBEGIN"))
 
     def _emit(self, kind, now, q=None, data=None, op=None, reason=None):
         self._events.append(Event(kind, now, self.boot, self.generation, q, data, op, reason))
@@ -292,7 +293,7 @@ class Session:
         self._samples.clear()
         self._marks.clear()
         self._jog_epoch = None
-        self._clearing = self._lease_until = None
+        self._calibration = self._clearing = self._lease_until = None
 
     def _terminate(self, now, reason):
         self._clear_work()
@@ -358,7 +359,7 @@ class Session:
             raise ValueError("command sequence exhausted")
         self._q += 1
         self._request = Request(op, self._q, now + (2.5 if op == "JOG" else 2), args,
-                                self.last_state.raw)
+                                self.last_state.raw, self.last_state.n)
         try:
             self._write(op, self.boot, self.generation, self._q, *args)
         except OSError:
@@ -426,20 +427,20 @@ class Session:
                 ((pwm,ms) == JOG_PULSES[axis].get(step) or (pwm,ms,step) == INWARD_PULSE[axis]),
                 "invalid jog pulse")
         fits, inward = self.jog_room(axis,direction,step)
-        require(fits, "已知净空不足或处于保护区")
+        require(fits, "Insufficient clearance or inside a protected zone")
         dest = self.distance(axis,direction)
         required = self.jog_distance(axis,direction,step)
         if proof == -2:
             require(not inward and not self.long_trial(axis,direction,step) and
-                    self.segment_fits(axis,direction,step), "已确认路段耗尽")
+                    self.segment_fits(axis,direction,step), "Confirmed path exhausted")
         elif proof > 0:
             require(required <= proof <= (profiles.KEATS_A_SPAN if axis == "A" else profiles.KEATS_B_SPAN) and
-                    (dest is None or proof <= dest), "确认距离不足或超界")
+                    (dest is None or proof <= dest), "Confirmed clearance is insufficient or exceeds a limit")
         elif proof == -1:
             path = self.traversed
             require(path is not None and path[:3] == (axis,epoch,self.last_state.raw) and
                     direction * profiles.machine_counts(path[3 if direction < 0 else 4],self.last_state.raw)["AB".index(axis)] >= required,
-                    "已走路段不足或参照已改变")
+                    "Insufficient verified path or reference changed")
         else:
             require(proof == 0, "invalid clearance field")
         q = self._request_send(now, "JOG", epoch, axis, direction, pwm, ms, step, *((proof,) if proof else ()))
@@ -471,6 +472,28 @@ class Session:
         if self.pending:
             self._clearing = (q, state.n, now + 2)
         return q
+
+    def begin_calibration(self, now):
+        require(self.last_state is not None, "fresh, idle snapshot required")
+        state = self._snapshot(now, self.last_state.e)
+        return self._request_send(now, "CALBEGIN", state.e)
+
+    def _finish_calibration(self, now):
+        if self._calibration is None:
+            return
+        q, sequence, epoch, raw, _ = self._calibration
+        state = self.last_state
+        if not newer(state.n, sequence) or not 0 <= now - state.now < .350:
+            return
+        require(state.mode == "IDLE" and not (state.id or state.mask or state.op or state.job
+                or state.pa or state.pb) and state.ta is None and state.e == epoch and state.raw == raw,
+                "calibration reference changed")
+        self._calibration = self._binding = self._persisted = None
+        self.edge_raw.clear()
+        self._marks.clear()
+        self._exceeded_guard_directions = frozenset()
+        self.reset_trials()
+        self._emit("calibration_started", now, q, state, "CALBEGIN")
 
     def mark(self, kind, now, *, epoch):
         self._snapshot(now, epoch)
@@ -586,24 +609,13 @@ class Session:
         profile, anchor = self._binding
         calibration = profiles.calibration(profile)
         start = profiles.shaft_angles(profiles.machine_counts(self.last_state.raw, anchor), profile["zero"])
-        scales = (calibration.mm_per_a_degree, calibration.arm_degrees_per_b_degree)
-        for axis, (angle, scale, limit) in enumerate(zip(start, scales, SHAFT_LIMITS)):
-            require(abs(angle) <= measured_start_limit(axis, min(limit, 12 / scale)) + 1e-9,
-                    "measured start exceeds the course model")
+        check_angles(start, calibration)
         encoded = []
         for segment in segments:
             check_angles(segment.angles, calibration)
             require(type(segment.duration_ms) is int and 5 <= segment.duration_ms <= 10000
                     and type(segment.endpoint) is bool)
-            angles = []
-            for angle in segment.angles:
-                require(isfinite(angle))
-                magnitude = floor(abs(angle) * 1000 + .5)
-                angles.append(-magnitude if angle < 0 else magnitude)
-            for i, (angle, bounds) in enumerate(zip(angles, profiles.inner_bounds(profile))):
-                numerator = profile["zero"][i] * 360000 + angle * (1494 if i else -180)
-                require(bounds[0] <= numerator // 360000 and -(-numerator // 360000) <= bounds[1],
-                        "path outside inner bounds")
+            angles = profiles.encoded_target(segment.angles, profile)
             encoded.append((*angles, segment.duration_ms, int(segment.endpoint)))
         duration = sum(row[2] for row in encoded)
         require(duration <= 120000)
@@ -682,6 +694,7 @@ class Session:
                       previous.raw != state.raw or now - previous.now >= .350):
                     self._quiet_since = state
             self._finish_clear(now)
+            self._finish_calibration(now)
         self._finish_done()
 
     def _finish_stop(self, now):
@@ -779,15 +792,17 @@ class Session:
             gen = number(f[3])
             mode = choice(f[4], ("IDLE", "FAULT"))
             if self._same_generation(f[2], gen, stop_evidence=True) and self._phase == "stop":
+                # The STOP reply describes all four board bounds, including absent sides.
+                edges = {}
                 if len(f) == 13:
                     bounds = [None if v == "-" else number(v) for v in f[5::2]]
                     floors = tuple(number(v, 1, 0x7fffffff) for v in f[6::2])
                     self._observed_guards = tuple(map(max, self.observed_guards, floors))
                     for i, (name, v) in enumerate(zip(profiles.MARKS, bounds)):
                         if v is not None:
-                            raw = list(self.edge_raw.get(name, (0, 0)))
-                            raw[i//2] = v
-                            self.edge_raw[name] = tuple(raw)
+                            edges[name] = (v, 0) if i < 2 else (0, v)
+                self.edge_raw.clear()
+                self.edge_raw.update(edges)
                 self._stop_ack = mode
                 self._finish_stop(now)
             return
@@ -840,6 +855,9 @@ class Session:
         if error:
             self._request = None
             self._emit("error", now, q, op=op, reason=reason)
+            if reason == "STALE" and op == "CFG" and request.args[1] == "REUSE":
+                self._cfg = None
+                return
             if op == "UNFAULT":
                 self._clearing = None
                 if reason == "RESET_REQUIRED":
@@ -879,8 +897,10 @@ class Session:
 
     @staticmethod
     def _parse_ack(op, args):
-        size = {"JOG": 9, "MARK": 5, "CFG": 20, "CLEAR": 2, "ADD": 2, "RUN": 1, "UNFAULT": 0}
+        size = {"JOG": 9, "MARK": 5, "CFG": 20, "CLEAR": 2, "ADD": 2, "RUN": 1, "UNFAULT": 0, "CALBEGIN": 4}
         require(len(args) == size[op])
+        if op == "CALBEGIN":
+            return tuple(map(number, args))
         if op == "JOG":
             e, ra, rb = map(number, args[:3])
             counts = tuple(number(v, -2**31, 2**31 - 1) for v in args[3:7])
@@ -979,6 +999,13 @@ class Session:
             if self._observed_guards != previous:
                 reason = "GUARD_LEARNED"
             self._emit("jog_done", now, q, data, op, "GUARD_EXCEEDED" if guard_exceeded else reason)
+        elif op == "CALBEGIN":
+            epoch, ra, rb, sequence = data
+            require((epoch,) == request.args and (ra, rb) == request.raw and
+                    (sequence == request.sample_n or newer(sequence, request.sample_n)),
+                    "CALBEGIN snapshot mismatch")
+            self._calibration = (q, sequence, epoch, request.raw, now + 2)
+            self._finish_calibration(now)
         elif op == "MARK":
             require((data.e, data.k) == request.args and data.raw == request.raw,
                     "MARK differs from requested snapshot")
@@ -1019,6 +1046,7 @@ class Session:
                 self.revoke(now, "HEARTBEAT")
             elif ((self.pending and now >= self.pending.deadline)
                   or (self._cfg and now >= self._cfg[-1])
+                  or (self._calibration and now >= self._calibration[-1])
                   or (self._clearing and now >= self._clearing[-1])
                   or (self._active and not self._done and now >= self._active[-1])):
                 self.revoke(now, "ACK_TIMEOUT")

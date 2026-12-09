@@ -2,7 +2,7 @@
 import csv
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from math import hypot, isfinite
+from math import isfinite
 import os
 from pathlib import Path
 import tempfile
@@ -13,18 +13,18 @@ from tkinter import filedialog, ttk
 import serial
 from serial.tools import list_ports
 
-from kinematics import ARM_MM, forward, inverse, plan_path
+from kinematics import forward, plan_path
 from protocol import JOG_PULSES, INWARD_PULSE, JogDone, Session, center_jog_pulse
 import travel_profile as profiles
-from travel_wizard import LINK_WARNING, MARK_LABELS, TravelWizard
+from travel_wizard import LINK_WARNING, MARK_LABELS, TravelWizard, error_text
 
 CSV_COLUMNS = ("row_kind,host_utc,host_mono_s,board_ms,sample_n,boot,gen,job,op_q,seg_i,"
                "experiment,mode,cfg_id,epoch,raw_a,raw_b,m_a_count,m_b_count,target_a_deg,"
                "target_b_deg,actual_a_deg,actual_b_deg,pwm_a,pwm_b,plan_x_mm,plan_y_mm,"
                "actual_x_mm,actual_y_mm,event,reason").split(",")
 EXPERIMENTS = {
-    "实验 1 单点 (1,1) mm": ((1, 1),),
-    "实验 2 方形 2 mm": ((0, 0), (2, 0), (2, 2), (0, 2), (0, 0)),
+    "Exp 1: Point (1,1) mm": ((0, 0), (1, 1)),
+    "Exp 2: Square 2 mm": ((0, 0), (2, 0), (2, 2), (0, 2), (0, 0)),
 }
 JOG_KEYS = dict(Left=("A", -1), Right=("A", 1), Down=("B", -1), Up=("B", 1))
 @dataclass
@@ -53,24 +53,18 @@ def degrees(mdeg):
     return None if mdeg is None else mdeg / 1000
 
 
-def check_inner_path(start, points, model, doc):
-    limits = profiles.inner_bounds(doc)
-    previous = forward(start, model)
-    for point in points:
-        dx, dy = point[0] - previous[0], point[1] - previous[1]
-        checks = [point]
-        if dx:
-            slope = dy / dx
-            x = ARM_MM * slope / hypot(1, slope)
-            fraction = (x - previous[0]) / dx
-            if 0 < fraction < 1:
-                checks.append((x, previous[1] + fraction * dy))
-        for check in checks:
-            a, b = inverse(check, model)
-            targets = (doc["zero"][0] - a / 2, doc["zero"][1] + b * 1494 / 360)
-            if any(not lo - 1e-9 <= value <= hi + 1e-9 for value, (lo, hi) in zip(targets, limits)):
-                raise ValueError("预览路径超出内框，请试用镜像")
-        previous = point
+def square_points(side):
+    """Start and close at paper zero, at the midpoint of the first edge."""
+    half = side / 2
+    return ((0, 0), (half, 0), (half, side), (-half, side), (-half, 0), (0, 0))
+
+
+class SaveCsvDialog(filedialog.SaveFileDialog):
+    def get_selection(self):
+        name = super().get_selection()
+        if name and not os.path.isdir(name) and not Path(name).suffix:
+            return name + ".csv"
+        return name
 
 
 class RunRecord:
@@ -86,10 +80,14 @@ class RunRecord:
         self.stream = self.writer = self.temp = None
         self.failed = False
         self.utc_offset = time.time() - now
+        returning = start != (0, 0)
         for i, angles in enumerate([start, *(segment.angles for segment in segments)], -1):
             x, y = forward(angles, self.calibration)
             self.add("PLAN", now, seg_i=i if i >= 0 else None,
-                     target_a_deg=angles[0], target_b_deg=angles[1], plan_x_mm=x, plan_y_mm=y)
+                     target_a_deg=angles[0], target_b_deg=angles[1], plan_x_mm=x, plan_y_mm=y,
+                     reason="RETURN_TO_ZERO" if returning else "")
+            if angles == (0, 0):
+                returning = False
 
     def utc(self, now):
         return datetime.fromtimestamp(self.utc_offset + now, timezone.utc).isoformat()
@@ -191,18 +189,18 @@ def read_record(path):
     with open(path, encoding="utf-8", newline="") as source:
         reader = csv.DictReader(source)
         if reader.fieldnames != CSV_COLUMNS:
-            raise ValueError("CSV 表头与 v1 不符")
+            raise ValueError("CSV header does not match v1")
         rows = list(reader)
     for row in rows:
         if None in row or None in row.values() or row["row_kind"] not in ("PLAN", "EVENT", "SAMPLE"):
-            raise ValueError("CSV 行无效")
+            raise ValueError("Invalid CSV row")
         for field in ("host_mono_s", "actual_x_mm", "actual_y_mm", "plan_x_mm", "plan_y_mm"):
             if row[field] and not isfinite(float(row[field])):
-                raise ValueError("CSV 含非有限数据")
+                raise ValueError("CSV contains a non-finite value")
         if row["row_kind"] == "SAMPLE":
             if (not 0 <= int(row["sample_n"]) < 2**32
                     or row["board_ms"] and int(row["board_ms"]) < 0):
-                raise ValueError("CSV 采样序号无效")
+                raise ValueError("Invalid CSV sample number")
     return rows
 
 
@@ -276,9 +274,10 @@ class PlotterApp:
         self.display_probe = self.diag_deadline = None
         self.replay = None
         self.experiment = next(iter(EXPERIMENTS))
+        self.points = EXPERIMENTS[self.experiment]
         self.mirror = [1, 1]
-        self.status = tk.StringVar(root, "未连接")
-        self.position = tk.StringVar(root, "等待实时编码器")
+        self.status = tk.StringVar(root, "Disconnected")
+        self.position = tk.StringVar(root, "Waiting for encoder feedback")
         self.diagnostic = tk.StringVar(root)
         self.port = tk.StringVar(root)
         self.tool = tk.StringVar(root, "PEN")
@@ -293,10 +292,10 @@ class PlotterApp:
         connection.pack(fill="x")
         self.port_selector = ttk.Combobox(connection, textvariable=self.port, state="readonly", width=18)
         self.port_selector.pack(side="left")
-        self.button(connection, "刷新端口", self.refresh_ports)
-        self.connect_button = self.button(connection, "连接", self.toggle_connection)
+        self.button(connection, "Refresh ports", self.refresh_ports)
+        self.connect_button = self.button(connection, "Connect", self.toggle_connection)
         self.stop_button = self.button(connection, "STOP", self.stop)
-        self.clear_fault_button = self.button(connection, "清错", lambda: self.wizard_action("clear_fault"))
+        self.clear_fault_button = self.button(connection, "Clear fault", lambda: self.wizard_action("clear_fault"))
         ttk.Label(root, textvariable=self.status, wraplength=700, padding=(8, 0)).pack(anchor="w")
         ttk.Label(root, textvariable=self.position, padding=(8, 4)).pack(anchor="w")
         ttk.Label(root, textvariable=self.diagnostic, padding=(8, 0)).pack(anchor="w")
@@ -307,14 +306,14 @@ class PlotterApp:
         for axis, options in JOG_PULSES.items():
             row = ttk.Frame(controls)
             row.pack(anchor="w")
-            ttk.Label(row, text=f"{axis} 轴 · {options[2][0]} PWM").pack(side="left")
+            ttk.Label(row, text=f"{axis} axis · {options[2][0]} PWM").pack(side="left")
             for direction in (-1, 1):
                 if direction == 1:
                     selector = ttk.Combobox(row, values=tuple(options), state="readonly", width=4)
                     self.count_selectors[axis] = selector
                     selector.current(0)
                     selector.pack(side="left")
-                    ttk.Label(row,text="格").pack(side="left")
+                    ttk.Label(row,text="counts").pack(side="left")
                     selector.bind("<<ComboboxSelected>>", self.changed_counts)
                 key = axis, direction
                 button = self.button(row,axis + ("−" if direction < 0 else "+"),
@@ -332,27 +331,29 @@ class PlotterApp:
         teach.pack(fill="x")
         self.mark_buttons = {key: self.button(teach, label, lambda key=key: self.mark(key))
                              for key, label in MARK_LABELS.items()}
-        self.save_button = self.button(teach, "保存并生效", self.save_profile)
+        self.save_button = self.button(teach, "Save and apply", self.save_profile)
         binding = ttk.Frame(root, padding=(8, 0))
         binding.pack(fill="x")
-        self.reuse_button = self.button(binding, "在刻线处沿用", lambda: self.wizard_action("reuse"))
-        self.paper_button = self.button(binding, "只换纸，更新纸零", lambda: self.wizard_action("begin_paper"))
-        self.recalibrate_button = self.button(binding, "新装配，重测全部",
+        self.reuse_button = self.button(binding, "Reuse at marks", lambda: self.wizard_action("reuse"))
+        self.paper_button = self.button(binding, "Change paper zero", lambda: self.wizard_action("begin_paper"))
+        self.recalibrate_button = self.button(binding, "Recalibrate assembly",
                                               lambda: self.wizard_action("begin_recalibration"))
+        self.mark_progress = ttk.Label(binding)
+        self.mark_progress.pack(side="left", padx=5)
         self.assembly_frame = ttk.Frame(root, padding=(8, 4))
-        ttk.Label(self.assembly_frame, text="装配标签").pack(side="left", padx=(0, 4))
+        ttk.Label(self.assembly_frame, text="Assembly").pack(side="left", padx=(0, 4))
         self.assembly_entry = ttk.Entry(self.assembly_frame, textvariable=self.assembly, width=22)
         self.assembly_entry.pack(side="left")
         self.setup = ttk.Frame(root, padding=(8, 4))
         self.setup.pack(fill="x")
-        ttk.Label(self.setup, text="纸面 ↑ A (Y)   → B (X)").pack(side="left", padx=4)
+        ttk.Label(self.setup, text="Paper ↑ A (Y)   → B (X)").pack(side="left", padx=4)
         self.setup_widgets = []
         for axis, variable in zip("AB", self.signs):
-            for sign, label in ((1, "同向"), (-1, "反向")):
-                widget = ttk.Radiobutton(self.setup, text=f"{axis} 与实机{label}", variable=variable, value=sign)
+            for sign, label in ((1, "normal"), (-1, "reversed")):
+                widget = ttk.Radiobutton(self.setup, text=f"{axis} {label}", variable=variable, value=sign)
                 widget.pack(side="left")
                 self.setup_widgets.append(widget)
-        for tool, label in (("PEN", "装笔"), ("BARE", "空笔环")):
+        for tool, label in (("PEN", "Pen fitted"), ("BARE", "Bare holder")):
             widget = ttk.Radiobutton(self.setup, text=label, variable=self.tool, value=tool)
             widget.pack(side="left")
             self.setup_widgets.append(widget)
@@ -362,15 +363,23 @@ class PlotterApp:
         for name in EXPERIMENTS:
             # Selecting or mirroring a preset only previews; Run is the sole start action.
             self.button(experiments, name, lambda name=name: self.select_experiment(name))
-        self.button(experiments, "镜像 X", lambda: self.flip(0))
-        self.button(experiments, "镜像 Y", lambda: self.flip(1))
-        self.button(experiments, "预览", self.preview_path)
-        self.run_button = self.button(experiments, "运行", self.run_path)
+        self.button(experiments, "Mirror X", lambda: self.flip(0))
+        self.button(experiments, "Mirror Y", lambda: self.flip(1))
+        self.button(experiments, "Preview", self.preview_path)
+        self.run_button = self.button(experiments, "Run", self.run_path)
+        custom = ttk.Frame(root, padding=(8, 0))
+        custom.pack(fill="x")
+        ttk.Label(custom, text="Square side (mm)").pack(side="left")
+        self.square_size = ttk.Combobox(custom, values=tuple(range(1, 41)), width=4, state="readonly")
+        self.square_size.pack(side="left", padx=4)
+        self.square_size.bind("<<ComboboxSelected>>", self.select_square)
+        self.button(custom, "Return to zero", self.select_origin)
+        ttk.Label(custom, text="Paper zero is the midpoint of the first edge.").pack(side="left")
         exports = ttk.Frame(root, padding=(8, 0))
         exports.pack(fill="x")
-        self.button(exports, "导出 CSV", self.export_csv)
-        self.button(exports, "加载 CSV 回放", self.load_csv)
-        ttk.Label(exports, text="蓝色 · 计划     橙色 · 编码器推算").pack(side="left", padx=12)
+        self.button(exports, "Export CSV", self.export_csv)
+        self.button(exports, "Replay CSV", self.load_csv)
+        ttk.Label(exports, text="Blue: planned     Orange: encoder estimate").pack(side="left", padx=12)
         self.canvas = tk.Canvas(root, background="white", highlightthickness=0)
         self.canvas.pack(fill="both", expand=True, padx=8, pady=8)
         self.canvas.bind("<Configure>", lambda event: self.draw())
@@ -395,7 +404,7 @@ class PlotterApp:
             values = tuple(info.device for info in list_ports.comports())
         except OSError as error:
             values = ()
-            self.status.set(str(error))
+            self.status.set(error_text(error))
         self.port_selector.configure(values=values)
         if self.port.get() not in values:
             self.port.set(values[0] if values else "")
@@ -407,15 +416,15 @@ class PlotterApp:
             elif not self.disconnect_pending:
                 self.disconnect_pending = True
                 self.stop()
-                self.status.set("正在断开 · 等待 STOP 确认")
+                self.status.set("Disconnecting · Waiting for STOP confirmation")
             return
         if not self.port.get():
-            self.status.set("请选择端口")
+            self.status.set("Select a port")
             return
         try:
             self.attach(serial.Serial(self.port.get(), 115200, timeout=0, write_timeout=.1))
         except OSError as error:
-            self.status.set(str(error))
+            self.status.set(error_text(error))
 
     def attach(self, port):
         self.cancel_mark()
@@ -434,7 +443,7 @@ class PlotterApp:
         self.display_probe = self.diag_deadline = None
         self.reset_counts()
         self.diagnostic.set("")
-        self.status.set("正在确认 KEATS2 和 STOP")
+        self.status.set("Checking KEATS2 identity and STOP")
         self.update_controls(self.clock())
 
     def disconnect(self, confirmed=False):
@@ -451,8 +460,8 @@ class PlotterApp:
                 pass
         self.ser = self.session = self.wizard = self.preview = None
         self.disconnect_pending = False
-        self.position.set("等待实时编码器")
-        self.status.set("已主动断开" if confirmed else "已主动断开 · STOP 未确认")
+        self.position.set("Waiting for encoder feedback")
+        self.status.set("Disconnected by operator" if confirmed else "Disconnected by operator · STOP unconfirmed")
         self.update_controls(self.clock())
 
     def close(self):
@@ -475,7 +484,7 @@ class PlotterApp:
             self.session.stop(now)
             self.wizard.clear()
             self.preview = None
-            self.status.set("STOP 已请求")
+            self.status.set("STOP requested")
             self.update_controls(now)
 
     def key_press(self, event):
@@ -545,16 +554,16 @@ class PlotterApp:
             if repeatable:
                 self.held_jog = HeldJog(source, direction, preset, self.session.generation,
                                         q, reserve_before)
-                self.status.set('按住点动中 · 松开停止续发')
+                self.status.set('Holding jog · Release to stop repeating')
             else:
-                self.status.set('本次只走一步 · 保护区向内回退')
+                self.status.set('Single inward retreat in the protected zone')
         return "break"
 
     def release_jog(self, source):
         if self.held_jog and self.held_jog.source == source:
             self.held_jog = None
             self.session.segment = None
-            self.status.set('已停止续发点动')
+            self.status.set('Jog repeat stopped')
 
     def release_mouse_jog(self, event):
         self.release_jog(event.widget)
@@ -579,15 +588,15 @@ class PlotterApp:
                 if event.data.why != "STEP" or event.reason or event.data.peak - step > hold.reserve_before:
                     self.held_jog = None
                     if event.reason == "POSITION_MISMATCH":
-                        self.status.set("编码器位移与回执不符 · 已停止续发")
+                        self.status.set("Encoder displacement differs from the jog reply · Repeat stopped")
                     elif event.reason or event.data.peak - step > hold.reserve_before:
-                        self.status.set("滑行已记录，请松开重按 · 已停止续发")
+                        self.status.set("Coast recorded. Release and press again · Repeat stopped")
                     else:
                         self.status.set(self.wizard.message)
                     return
                 if self.session.observed_guards[index] > hold.reserve_before:
                     self.held_jog = None
-                    self.status.set("滑行已记录，请松开重按 · 已上调保护余量")
+                    self.status.set("Coast recorded. Release and press again · Safety margin increased")
                     return
                 hold.acknowledged = event.data
             elif (hold.acknowledged and event.kind == "state" and
@@ -595,7 +604,7 @@ class PlotterApp:
                 ack = hold.acknowledged
                 if event.data.e != ack.e or event.data.raw != (ack.rA, ack.rB):
                     self.held_jog = None
-                    self.status.set("点动回执与当前位置不一致 · 已停止续发")
+                    self.status.set("Jog reply and current position differ · Repeat stopped")
                     return
                 ready = not (event.data.pa or event.data.pb)
         if ready and not hold.repeat_scheduled:
@@ -617,7 +626,7 @@ class PlotterApp:
                 not self.wizard.can_jog(*hold.direction, now, preset=hold.preset) or
                 self.wizard.outside()):
             self.held_jog = None
-            self.status.set('已停止续发 · 请检查边界、保护余量或点动权限')
+            self.status.set('Repeat stopped · Check limits, margins and jog permission')
             return
         reserve_before = self.session.observed_guards[index]
         q = self.jog(*hold.direction, repeat=True)
@@ -646,9 +655,9 @@ class PlotterApp:
             pwm, limit_ms, step = request.args[3:6]
             if self.wizard.outside():
                 self.count_selectors[axis].current(0)
-            label = f"{axis} 轴 · {pwm} PWM / {limit_ms} ms · {step} 格"
+            label = f"{axis} axis · {pwm} PWM / {limit_ms} ms · {step} counts"
             self.display_probe = self.session.generation, q, label
-            self.diagnostic.set(f"{label} · 等待本次诊断")
+            self.diagnostic.set(f"{label} · Waiting for jog diagnostics")
             self.diag_deadline = now + 3
             return q
 
@@ -657,10 +666,12 @@ class PlotterApp:
             return
         now = self.clock()
         message = self.wizard.message
+        if action == "begin_recalibration":
+            self.held_jog = None
         try:
             result = getattr(self.wizard, action)(*args, now, **options)
         except (OSError, ValueError) as error:
-            self.status.set(str(error))
+            self.status.set(error_text(error))
             return
         self.preview = None
         if self.wizard.message != message:
@@ -690,19 +701,19 @@ class PlotterApp:
         dialog = self.mark_dialog = tk.Toplevel(self.root)
         dialog.title(MARK_LABELS[kind])
         dialog.transient(self.root)
-        ttk.Label(dialog, padding=10, text=f"当前 A {a} 格，B {b} 格。确认将此位置{MARK_LABELS[kind]}？"
-                  "\n本次开机内该端点只能向内收紧。").pack()
+        ttk.Label(dialog, padding=10, text=f"Current A {a} counts, B {b} counts. Confirm: {MARK_LABELS[kind]} here?"
+                  "\nThis limit can only move inward until the next board reset.").pack()
         def confirm():
             self.cancel_mark()
             state = self.session.last_state if self.session else None
             if (self.wizard is not wizard or not state or not wizard.can_mark(kind, self.clock()) or
                     (state.b, state.g, state.e, state.raw, state.id) != (start.b, start.g, start.e, start.raw, start.id)):
-                self.status.set("位置或参考已改变，请重新确认端点")
+                self.status.set("Position or reference changed. Confirm the limit again.")
                 return
             self.teaching_options()
             self.wizard_action("mark", kind)
-        self.button(dialog, "取消", self.cancel_mark).focus_set()
-        self.button(dialog, "确认记录", confirm)
+        self.button(dialog, "Cancel", self.cancel_mark).focus_set()
+        self.button(dialog, "Confirm mark", confirm)
         dialog.protocol("WM_DELETE_WINDOW", self.cancel_mark)
         dialog.bind("<Escape>", lambda _: self.cancel_mark())
         self.update_controls(self.clock())
@@ -718,11 +729,37 @@ class PlotterApp:
         self.wizard_action("save")
 
     def select_experiment(self, name):
+        if self.active_run:
+            return
+        self.square_size.set("")
         self.experiment = name
+        self.points = EXPERIMENTS[name]
+        self.mirror = [1, 1]
+        self.preview_path()
+
+    def select_origin(self):
+        if self.active_run:
+            return
+        self.square_size.set("")
+        self.experiment = "Return to paper zero"
+        self.points = ((0, 0),)
+        self.mirror = [1, 1]
+        self.preview_path()
+
+    def select_square(self, event=None):
+        if self.active_run:
+            return
+        if self.square_size.current() < 0:
+            return
+        side = int(self.square_size.get())
+        self.experiment = f"Square {side} mm"
+        self.points = square_points(side)
         self.mirror = [1, 1]
         self.preview_path()
 
     def flip(self, axis):
+        if self.active_run:
+            return
         self.mirror[axis] *= -1
         self.preview_path()
 
@@ -737,7 +774,7 @@ class PlotterApp:
         self.preview = None
         now = self.clock()
         points = tuple((x * self.mirror[0], y * self.mirror[1])
-                       for x, y in EXPERIMENTS[self.experiment])
+                       for x, y in self.points)
         try:
             if self.wizard and (self.wizard.recalibrating or self.wizard.editing
                                 or self.session.exceeded_guard_directions):
@@ -748,15 +785,28 @@ class PlotterApp:
                 start = profiles.shaft_angles(profiles.machine_counts(raw, self.wizard.anchor), doc["zero"])
                 model = profiles.calibration(doc)
                 segments = plan_path(start, points, model)
-                check_inner_path(start, points, model, doc)
+                for segment in segments:
+                    profiles.encoded_target(segment.angles, doc)
                 self.preview = (self.snapshot(), start, segments,
                                 [forward(start, model), *(forward(s.angles, model) for s in segments)])
-                self.status.set("已预览 · 点击运行开始" if segments else "已在目标点")
+                if not segments:
+                    self.status.set("Already at target")
+                else:
+                    note = ""
+                    if start != (0, 0):
+                        note = (" · Lift the pen before running the return" if len(points) == 1 else
+                                " · Dashed approach to paper zero. For a clean approach, lift the pen "
+                                "and run Return to zero separately.")
+                    seconds = sum(s.duration_ms for s in segments) / 1000
+                    self.status.set(f"{self.experiment} · {len(segments)} segments · "
+                                    f"{seconds:.1f} s planned · Click Run{note}")
+            elif self.wizard and self.wizard.profile and self.wizard.anchor is not None:
+                raise ValueError("Run unavailable. Check READY and fresh feedback. At a limit, jog inward into the measured inner bounds and preview again.")
             else:
-                self.preview = (None, None, (), [(0, 0), *points])
-                self.status.set("坐标预览 · 生效后重新预览接近段")
+                self.preview = (None, None, (), list(points))
+                self.status.set("Coordinate preview · Apply the profile to check the approach")
         except ValueError as error:
-            self.status.set(str(error))
+            self.status.set(error_text(error))
         self.update_controls(now)
         self.draw()
 
@@ -770,7 +820,7 @@ class PlotterApp:
         now = self.clock()
         if self.mark_dialog or not self.preview_valid(now):
             self.status.set(self.wizard.message if self.wizard and self.wizard.recalibrating
-                            else "预览已过期，请重新预览")
+                            else "Preview expired. Preview again.")
             return
         _, start, segments, _ = self.preview
         record = RunRecord(self.session.last_state, self.experiment, start, segments,
@@ -788,8 +838,8 @@ class PlotterApp:
         try:
             job = self.session.run(segments, self.clock())
         except (OSError, ValueError) as error:
-            self.finish("STOP", str(error), now)
-            self.status.set(str(error))
+            self.finish("STOP", error_text(error), now)
+            self.status.set(error_text(error))
         else:
             try:
                 record.identify_plan(job)
@@ -808,11 +858,11 @@ class PlotterApp:
             record.abandon_stream()
         except OSError:
             pass
-        record.add("EVENT", now, event="EXPORT_ERROR", reason=str(error))
+        record.add("EVENT", now, event="EXPORT_ERROR", reason=error_text(error))
         if self.session:
             self.session.revoke(now, "EXPORT_ERROR")
             self.wizard.clear()
-        self.status.set(f"写盘失败 · 请手动另存 · {error}")
+        self.status.set(f"Write failed · Use Export CSV to save a copy · {error_text(error)}")
 
     def finish(self, event, reason, now, **fields):
         record, self.active_run = self.active_run, None
@@ -827,15 +877,15 @@ class PlotterApp:
         record = self.active_run
         if event.kind == "diagnostic":
             data = event.data
-            edge = ("未见编码器沿" if data.first_us == -1 else
-                    f"{'停驱后' if data.first_us > data.off_us else '脉冲内'}首沿 {data.first_us} µs")
+            edge = ("No encoder edge" if data.first_us == -1 else
+                    f"First edge {data.first_us} µs {'after cutoff' if data.first_us > data.off_us else 'during pulse'}")
             window = bool(data.fault or data.first_us < 0 or data.first_us > data.off_us)
             if self.display_probe and self.display_probe[:2] == (event.gen, event.q):
                 self.diag_deadline = None
-                tail = "观察窗末" if window else "已停稳"
+                tail = "window end" if window else "settled"
                 cut = f" · {data.fault}/{data.cut} · trip {data.trip:+d} / off {data.off:+d}" if data.fault else ""
-                self.diagnostic.set(f"{self.display_probe[2]} · {edge} · 停驱 {data.off_us} µs{cut} · "
-                                    f"峰值 {data.peak_delta:+d} / {tail} {data.final_delta:+d} counts")
+                self.diagnostic.set(f"{self.display_probe[2]} · {edge} · cutoff {data.off_us} µs{cut} · "
+                                    f"peak {data.peak_delta:+d} / {tail} {data.final_delta:+d} counts")
             self.jog_rows.append(dict(
                 row_kind="EVENT", event="DIAG", boot=event.boot, gen=event.gen, op_q=event.q,
                 host_utc=datetime.now(timezone.utc).isoformat(), host_mono_s=event.now,
@@ -844,6 +894,9 @@ class PlotterApp:
                         f"fault={data.fault} cut={data.cut} trip={data.trip} off={data.off} "
                         f"sample={'window_end' if window else 'settled'}"),
             ))
+        elif event.kind == "calibration_started":
+            self.display_probe = self.diag_deadline = None
+            self.diagnostic.set("")
         elif event.kind == "fault_cleared":
             self.reset_counts()
         elif event.kind == "jog_done":
@@ -869,14 +922,14 @@ class PlotterApp:
             elif event.kind == "run_accepted":
                 record.op = event.q
                 record.add("EVENT", event.now, event="START")
-                self.status.set("运行中")
+                self.status.set("Running")
             elif event.kind == "done":
                 if event.data.sample:
                     record.sample(event.data.sample, unwrap(event.data.sample.t, self.board_ms))
-                self.finish("DONE", "" if event.data.sample else "末样本缺失", event.now,
+                self.finish("DONE", "" if event.data.sample else "Final sample missing", event.now,
                             sample_n=event.data.n, board_ms=unwrap(event.data.t, self.board_ms))
                 if not record.failed:
-                    self.status.set("运行完成" if event.data.sample else "收到 DONE · 末样本缺失")
+                    self.status.set("Run complete" if event.data.sample else "DONE received · Final sample missing")
             elif event.kind == "fault":
                 record.add("EVENT", event.now, event="FAULT", reason=event.reason)
             elif event.kind == "stopped":
@@ -898,6 +951,7 @@ class PlotterApp:
     def poll(self):
         now = self.clock()
         prior_preview = self.preview
+        row_count = len(self.record.rows) if self.record else 0
         if self.session:
             events = self.session.poll(now)
             previous_message = self.wizard.message
@@ -913,25 +967,25 @@ class PlotterApp:
                     return
                 self.wizard.clear()
             if self.session.link_warning:
-                self.status.set(f"{LINK_WARNING} · STOP 未确认，请拔下 12 V 电源插头后排查连接")
+                self.status.set(f"{LINK_WARNING} · STOP unconfirmed. Unplug the 12 V supply and inspect the connection.")
             elif (self.wizard.message != previous_message or any(e.kind == "stopped" for e in events)) and not (
                 self.record and self.record.failed and self.active_run
             ):
                 self.status.set(self.wizard.message)
             self.continue_jog(events, now)
             if self.held_jog:
-                self.status.set('按住点动中 · 松开停止续发')
+                self.status.set('Holding jog · Release to stop repeating')
             self.show_position()
         if self.diag_deadline is not None and now >= self.diag_deadline:
             self.diag_deadline = None
             gen, q, label = self.display_probe
-            self.diagnostic.set(f"{label} · 未收到本次诊断")
+            self.diagnostic.set(f"{label} · Jog diagnostics missing")
             self.jog_rows.append(dict(row_kind="EVENT", event="DIAG_MISSING", op_q=q, gen=gen,
                                       boot=self.board_boot, host_mono_s=now,
                                       host_utc=datetime.now(timezone.utc).isoformat(),
                                       reason="diagnostic frame not received"))
         self.update_controls(now)
-        if self.replay or self.active_run or self.record or prior_preview is not self.preview:
+        if self.replay or (self.record and len(self.record.rows) != row_count) or prior_preview is not self.preview:
             self.draw()
 
     def show_position(self):
@@ -944,20 +998,20 @@ class PlotterApp:
         try:
             counts = profiles.machine_counts(state.raw, anchor)
             a, b = profiles.shaft_angles(counts, doc["zero"] if anchored else (0, 0))
-            ref = f"纸零工作区 · {doc['tool']}" if anchored else "未校准 / 相对本次开机"
+            ref = f"Paper workspace · {doc['tool']}" if anchored else "Unreferenced / relative to this boot"
             if self.wizard.connected and self.wizard.outside():
                 for axis, sign in self.wizard.outside():
                     pwm, ms, step = INWARD_PULSE[axis]
-                    ref += f" · 单击 {axis}{'+' if sign > 0 else '−'} 向内回退（PWM {pwm}，{ms} ms，{step} 格）"
+                    ref += f" · Click {axis}{'+' if sign > 0 else '−'} inward retreat ({pwm} PWM, {ms} ms, {step} counts)"
             self.position.set(f"A {counts[0]} counts / raw {state.rA} / {a:.2f}°   "
                               f"B {counts[1]} counts / raw {state.rB} / {b:.2f}°   {ref}")
         except ValueError as error:
-            self.position.set(f"位置不可用 · {error}")
+            self.position.set(f"Position unavailable · {error_text(error)}")
 
     def update_controls(self, now):
         wizard = self.wizard
         self.port_selector.configure(state="disabled" if self.ser else "readonly")
-        self.connect_button.configure(text="断开中…" if self.disconnect_pending else "断开" if self.ser else "连接")
+        self.connect_button.configure(text="Disconnecting…" if self.disconnect_pending else "Disconnect" if self.ser else "Connect")
         ready = bool(wizard and not self.active_run and not self.mark_dialog)
         for selector in self.count_selectors.values():
             selector.configure(state="readonly" if ready and wizard.fresh(now) else "disabled")
@@ -974,14 +1028,19 @@ class PlotterApp:
                  (self.assembly_entry, ready and wizard.recalibrating and wizard.fresh(now)),
                  (self.paper_button, ready and wizard.profile and wizard.fresh(now)
                   and not (wizard.editing or wizard.recalibrating) and not wizard.outside())]
-        hint = "点动前目视前方净空 · 松开停止续发"
+        marks = [key for key in MARK_LABELS if wizard and key in wizard.marks]
+        self.mark_progress.configure(text=(f"Recorded {len(marks)}/5" +
+                                     (" · " + ", ".join(marks) if marks else ""))
+                                     if wizard and wizard.connected and wizard.teaching else "")
+        hint = "Check clearance before jogging · Release to stop repeating"
         if ready and wizard.fresh(now) and self.counts("B") == 20 and not wizard.outside():
             neg, pos = (self.session.jog_distance("B", direction, 20) for direction in (-1, 1))
-            hint = f"B20 目视所需净空 · B− 至少 {neg} 格 · B+ 至少 {pos} 格 · 松开停止续发"
+            hint = f"B20 required visible clearance · B− at least {neg} counts · B+ at least {pos} counts · Release to stop repeating"
+        self.square_size.state(["disabled" if self.active_run else "!disabled"])
         self.jog_hint.configure(text=hint)
         for (ax,sgn), button in self.jog_buttons.items():
             inward = wizard and wizard.fresh(now) and (ax,sgn) in wizard.outside()
-            suffix = f" · 回退 {INWARD_PULSE[ax][2]} 格" if inward else ""
+            suffix = f" · retreat {INWARD_PULSE[ax][2]} counts" if inward else ""
             button.configure(text=ax + ("−" if sgn < 0 else "+") + suffix)
         flags.extend((button, ready and wizard.can_jog(*key, now, preset=self.counts(key[0])))
                      for key, button in self.jog_buttons.items())
@@ -1000,24 +1059,33 @@ class PlotterApp:
             end = self.record.rows[-1]["host_mono_s"]
             rows = self.record.rows + [r for r in self.jog_rows if r["host_mono_s"] > end]
         if not rows:
-            self.status.set("没有实验记录")
+            self.status.set("No experiment data")
             return
-        path = path or filedialog.asksaveasfilename(defaultextension=".csv", filetypes=[("CSV", "*.csv")])
+        if path is None:
+            path = SaveCsvDialog(self.root, "Export run CSV").go(
+                self.csv_directory(), "*.csv", "plotter-run.csv", key="keats-export")
         if path:
             try:
                 with open(path, "w", encoding="utf-8", newline="") as stream:
                     writer = csv.DictWriter(stream, CSV_COLUMNS)
                     writer.writeheader()
                     writer.writerows(rows)
-                self.status.set(f"已导出 · {path}")
+                self.status.set(f"Exported · {path}")
             except OSError as error:
-                self.status.set(str(error))
+                self.status.set(error_text(error))
+
+    def csv_directory(self):
+        profile = Path(self.profile_path) if self.profile_path else profiles.default_profile_path()
+        runs = profile.parent / "runs"
+        return runs if runs.is_dir() else Path.cwd()
 
     def load_csv(self, path=None):
         if self.ser:
-            self.status.set("请先断开，进入离线回放")
+            self.status.set("Disconnect before opening a replay")
             return
-        path = path or filedialog.askopenfilename(filetypes=[("CSV", "*.csv")])
+        if path is None:
+            path = filedialog.LoadFileDialog(self.root, "Open run CSV").go(
+                self.csv_directory(), "*.csv", key="keats-replay")
         if path:
             try:
                 rows = read_record(path)
@@ -1025,10 +1093,10 @@ class PlotterApp:
                 origin = min(times, default=0)
                 self.replay = (self.clock() - origin, rows, times)
                 self.preview = None
-                self.status.set(f"离线回放 · {Path(path).name}")
+                self.status.set(f"Offline replay · {Path(path).name}")
                 self.draw()
             except (OSError, ValueError, csv.Error) as error:
-                self.status.set(str(error))
+                self.status.set(error_text(error))
 
     def draw(self):
         rows = []
@@ -1049,7 +1117,8 @@ class PlotterApp:
         canvas = self.canvas
         width, height = canvas.winfo_width(), canvas.winfo_height()
         ox, oy = width / 2, height / 2
-        extent = max((abs(c) for path in (plan, *trajectory(all_rows)) for p in path for c in p),
+        full_paths = paths if rows is all_rows else trajectory(all_rows)
+        extent = max((abs(c) for path in (plan, *full_paths) for p in path for c in p),
                      default=1)
         scale = max(1, min(width, height) - 45) / (2 * max(1, extent))
         canvas.delete("all")
@@ -1057,7 +1126,15 @@ class PlotterApp:
         canvas.create_line(ox, 12, ox, height - 12, fill="#aab4c1")
         canvas.create_text(width - 12, oy + 12, text="X mm", anchor="e")
         canvas.create_text(ox + 22, 12, text="Y mm")
-        for color, tag, lines in ((BLUE, "plan", [plan]), (ORANGE, "actual", paths)):
+        if self.preview:
+            origin = next((i for i, point in enumerate(plan) if point == (0, 0)), 0)
+        else:
+            origin = max(0, sum(row.get("reason") == "RETURN_TO_ZERO" and row["row_kind"] == "PLAN"
+                                for row in rows) - 1)
+        if origin:
+            coords = [v for x, y in plan[:origin + 1] for v in (ox + x * scale, oy - y * scale)]
+            canvas.create_line(*coords, fill=BLUE, width=2, dash=(5, 3), tags=("plan", "approach"))
+        for color, tag, lines in ((BLUE, "plan", [plan[origin:]]), (ORANGE, "actual", paths)):
             for line in lines:
                 coords = [v for x, y in line for v in (ox + x * scale, oy - y * scale)]
                 if len(coords) > 2:

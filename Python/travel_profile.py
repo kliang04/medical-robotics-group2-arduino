@@ -1050,7 +1050,7 @@ PAPER_B_TOLERANCE_COUNTS = 2
 def validate_paper_zero(zero):
     """Require the paper B zero to stay near the permanent neutral witness."""
     if abs(zero[1]) > PAPER_B_TOLERANCE_COUNTS:
-        raise TravelProfileError("B 轴偏离中性刻线，请转回 B 中性刻线后再设为纸零。")
+        raise TravelProfileError("B is off its neutral witness mark. Align B before setting paper zero.")
 
 
 def guards_with_jog(guards, axis, direction, step, peak):
@@ -1088,10 +1088,36 @@ def inner_bounds(profile):
     return (lo_a + an, hi_a - ap), (lo_b + bn, hi_b - bp)
 
 
+def drawing_bounds(profile):
+    """Machine-count limits for RUN, including the near-home arm branch."""
+    a, (lo, hi) = inner_bounds(profile)
+    z = profile["zero"][1]
+    cap = 55_000_000 * 1494 // (360 * profile["frame"]["scale_micro"][1])
+    return a, (max(lo, max(0, z) - cap), min(hi, min(0, z) + cap))
+
+
+def encoded_target(angles, profile):
+    """Round exactly as on the wire, then enclose both neighboring counts."""
+    from math import floor, isfinite
+    encoded = []
+    for angle, zero, cpr, (lo, hi) in zip(angles, profile["zero"], (-180,1494), drawing_bounds(profile)):
+        if not isfinite(angle):
+            raise ValueError("Non-finite target angle.")
+        value = floor(abs(angle)*1000 + .5) * (-1 if angle < 0 else 1)
+        n = zero*360000 + value*cpr
+        if not lo*360000 <= n <= hi*360000:
+            raise ValueError("Path outside inner bounds after command rounding.")
+        encoded.append(value)
+    return tuple(encoded)
+
+
 def calibration(profile):
     from kinematics import Calibration
     frame = profile["frame"]
-    return Calibration(*frame["paper_sign"], *(v / 1_000_000 for v in frame["scale_micro"]))
+    a, b = drawing_bounds(profile)
+    za, zb = profile["zero"]
+    bounds = (((za-a[1])*2, (za-a[0])*2), ((b[0]-zb)*360/1494, (b[1]-zb)*360/1494))
+    return Calibration(*frame["paper_sign"], *(v / 1_000_000 for v in frame["scale_micro"]), bounds)
 
 
 def _vector(value, name, length, lo, hi):
@@ -1190,7 +1216,7 @@ def select_profile_path(path=None):
 
 def build_profile(uid, assembly, tool, bounds, *, zero=(0, 0), guards=DEFAULT_GUARDS,
                   paper_sign=(1, 1), scale_micro=(183260, 1000000),
-                  hard_at_w=(None, None), witness=("A实体刻线", "B实体刻线"),
+                  hard_at_w=(None, None), witness=("A witness mark", "B witness mark"),
                   revision=None, created_utc=None):
     from secrets import token_hex
     return validate({

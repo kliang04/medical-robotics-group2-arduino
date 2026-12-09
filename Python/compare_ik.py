@@ -25,15 +25,14 @@ DAMPING = 0.05
 
 def joint_bounds(calibration, profile=None):
     """Return continuous shaft-angle bounds in degrees, relative to the paper zero."""
+    if profile is not None:
+        return profiles.calibration(profile).shaft_bounds
+    if calibration.shaft_bounds is not None:
+        return calibration.shaft_bounds
     bounds = [(-limit, limit) for limit in SHAFT_LIMITS]
     for axis, limit in enumerate((TRAVEL_MM / calibration.mm_per_a_degree,
                                   ARM_LIMIT_DEG / calibration.arm_degrees_per_b_degree)):
         bounds[axis] = (max(bounds[axis][0], -limit), min(bounds[axis][1], limit))
-    if profile is not None:
-        a, b = profiles.inner_bounds(profile)
-        for axis, (lo, hi) in enumerate(zip(profiles.shaft_angles((a[0], b[0]), profile["zero"]),
-                                            profiles.shaft_angles((a[1], b[1]), profile["zero"]))):
-            bounds[axis] = (max(bounds[axis][0], min(lo, hi)), min(bounds[axis][1], max(lo, hi)))
     return tuple(bounds)
 
 

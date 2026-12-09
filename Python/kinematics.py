@@ -30,6 +30,7 @@ class Calibration:
     b_sign: int
     mm_per_a_degree: float = A_MM_PER_DEG
     arm_degrees_per_b_degree: float = 1.0
+    shaft_bounds: tuple[tuple[float, float], tuple[float, float]] | None = None
 
     def __post_init__(self):
         if self.a_sign not in (-1, 1) or self.b_sign not in (-1, 1):
@@ -79,6 +80,11 @@ def forward(angles, calibration):
 
 
 def check_angles(angles, calibration):
+    if calibration.shaft_bounds is not None:
+        for angle, (lo, hi) in zip(angles, calibration.shaft_bounds):
+            if not isfinite(angle) or not lo - EPSILON <= angle <= hi + EPSILON:
+                raise ValueError("Path outside inner bounds of the measured workspace.")
+        return
     a, b = angles
     if not isfinite(b) or abs(b) > SHAFT_LIMITS[1] + EPSILON:
         raise ValueError(f"X requires a B shaft angle outside ±{SHAFT_LIMITS[1]:g}°.")
@@ -104,9 +110,9 @@ def inverse(point, calibration):
     for axis, value in (("X", x), ("Y", y)):
         if not isfinite(value):
             raise ValueError(f"{axis} must be finite.")
-    max_x = ARM_MM * sin(radians(ARM_LIMIT_DEG))
+    max_x = ARM_MM * sin(radians(55 if calibration.shaft_bounds is not None else ARM_LIMIT_DEG))
     if abs(x) > max_x + EPSILON:
-        raise ValueError(f"X is outside the initial workspace (±{max_x:.2f} mm).")
+        raise ValueError(f"X is outside the model workspace (±{max_x:.2f} mm).")
     angles = _inverse((min(max(x, -max_x), max_x), y), calibration)
     check_angles(angles, calibration)
     return angles
@@ -129,12 +135,16 @@ class WaypointError(ValueError):
 
 def plan_path(start_angles, waypoints, calibration):
     """Validate straight XY legs before any serial commands are sent."""
-    joint_limits = (TRAVEL_MM / calibration.mm_per_a_degree,
-                    ARM_LIMIT_DEG / calibration.arm_degrees_per_b_degree)
-    target_limits = tuple(min(joint, shaft) for joint, shaft in zip(joint_limits, SHAFT_LIMITS))
-    for axis, (angle, limit) in enumerate(zip(start_angles, target_limits)):
-        if not isfinite(angle) or abs(angle) > measured_start_limit(axis, limit) + EPSILON:
-            raise ValueError("A measured shaft angle exceeds the reachable boundary.")
+    measured = calibration.shaft_bounds is not None
+    if measured:
+        check_angles(start_angles, calibration)
+    else:
+        joint_limits = (TRAVEL_MM / calibration.mm_per_a_degree,
+                        ARM_LIMIT_DEG / calibration.arm_degrees_per_b_degree)
+        target_limits = tuple(min(joint, shaft) for joint, shaft in zip(joint_limits, SHAFT_LIMITS))
+        for axis, (angle, limit) in enumerate(zip(start_angles, target_limits)):
+            if not isfinite(angle) or abs(angle) > measured_start_limit(axis, limit) + EPSILON:
+                raise ValueError("A measured shaft angle exceeds the reachable boundary.")
     current = forward(start_angles, calibration)
     last_angles = start_angles
     segments = []
@@ -147,6 +157,8 @@ def plan_path(start_angles, waypoints, calibration):
             if length <= EPSILON:
                 continue
             step_mm = LONG_LEG_STEP_MM if length > LONG_LEG_MM else SEGMENT_STEP_MM
+            if measured and length > LONG_LEG_MM:
+                step_mm = 1.5  # A 40 mm square fits the 120-slot board queue at the original speeds.
             pieces = ceil(length / step_mm)
             if len(segments) + pieces > MAX_SEGMENTS:
                 raise ValueError("The path exceeds 120 segments. Run it in shorter sections.")
@@ -158,13 +170,19 @@ def plan_path(start_angles, waypoints, calibration):
                 fraction = (stationary_x - current[0]) / dx
                 if 0 < fraction < 1:
                     angles = _inverse((stationary_x, current[1] + fraction * dy), calibration)
-                    _check_leg_angles(angles, target_limits, last_angles)
+                    if measured:
+                        check_angles(angles, calibration)
+                    else:
+                        _check_leg_angles(angles, target_limits, last_angles)
             for piece in range(1, pieces + 1):
                 fraction = piece / pieces
                 point = current[0] + fraction * dx, current[1] + fraction * dy
                 endpoint = piece == pieces
                 angles = target_angles if endpoint else _inverse(point, calibration)
-                _check_leg_angles(angles, target_limits, last_angles)
+                if measured:
+                    check_angles(angles, calibration)
+                else:
+                    _check_leg_angles(angles, target_limits, last_angles)
                 a, b = (abs(goal - previous) for goal, previous in zip(angles, last_angles))
                 # Commanded speeds in this initial profile, pending bench tuning.
                 duration = ceil(1000 * max(0.1, length / pieces / 2, a / 8, b / 4))
