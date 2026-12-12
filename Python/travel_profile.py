@@ -1215,6 +1215,21 @@ def select_profile_path(path=None):
     return original
 
 
+def bundled_profile():
+    """Read and verify the calibration shipped alongside the application."""
+    doc = load(Path(__file__).with_name("default-travel-profile.json"))
+    if doc["sha256"] != "59d0077d86ab76dd1b69012abf3d273b5ef7334b0208380c7bae60c985bfeb8f":
+        raise CorruptProfileError("Bundled calibration checksum mismatch")
+    return doc
+
+
+def preview_profile(path=None):
+    slot = select_profile_path(path)
+    if slot.exists():
+        return load(slot)
+    return bundled_profile() if path is None else None
+
+
 def build_profile(uid, assembly, tool, bounds, *, zero=(0, 0), guards=DEFAULT_GUARDS,
                   paper_sign=(1, 1), scale_micro=(183260, 1000000),
                   hard_at_w=(None, None), witness=("A witness mark", "B witness mark"),

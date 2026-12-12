@@ -24,6 +24,7 @@ class TravelWizard:
         self.session = session
         self.profile = self.anchor = self.original = self.digest = None
         self.path = None
+        self.bundled = None
         self.message = ""
         self.connected = False
         self.marks = {}
@@ -42,6 +43,8 @@ class TravelWizard:
             if self.path.exists():
                 self.original, self.digest = profiles.load_with_digest(self.path)
                 self.assembly = self.original["assembly"]
+            elif path is None:
+                self.bundled = profiles.bundled_profile()
         except (OSError, ValueError) as error:
             self.path = None
             self.message = f"Profile unavailable. Choose a new profile path · {error_text(error)}"
@@ -116,18 +119,28 @@ class TravelWizard:
                 or any(lo >= hi for lo, hi in inner) and not self.teaching):
             return False
         if self.teaching:
-            return not self.missing_guard_directions()
-        return self.profile is not None and (kind != "ZERO" or not self.outside())
+            return kind == self.next_mark and not self.missing_guard_directions()
+        return bool(self.profile and self.editing and kind == "ZERO"
+                    and not self.outside())
 
     @property
     def teaching(self):
-        return self.recalibrating or (self.profile is None and self.original is None)
+        return self.recalibrating
+
+    @property
+    def next_mark(self):
+        return next((kind for kind in profiles.MARKS if kind not in self.marks), None)
+
+    def cancel(self, now):
+        if self.candidate is None and (self.teaching or self.editing):
+            self.session.stop(now)
+            self.clear()
+            self.message = "Calibration cancelled · Waiting for STOP"
 
     def can_recalibrate(self, now):
         return (self.fresh(now) and self.path is not None
-                and (self.original is not None or self.marks or self.edge_raw)
                 and (self.original is None or self.original["uid"] == self.session.uid)
-                and (not self.recalibrating or bool(self.marks)))
+                and not (self.recalibrating or self.editing))
 
     def begin_recalibration(self, now):
         if self.can_recalibrate(now):
@@ -158,13 +171,14 @@ class TravelWizard:
             return self.session.mark(kind, now, epoch=self.session.last_state.e)
 
     def can_reuse(self, now):
-        return (self.fresh(now) and self.profile is None and self.original is not None
-                and not self.recalibrating
-                and self.original["uid"] == self.session.uid)
+        doc = self.original or self.bundled
+        return (self.fresh(now) and self.profile is None and doc is not None
+                and not self.recalibrating and doc["uid"] == self.session.uid
+                and (self.original is not None or not self.path.exists()))
 
     def reuse(self, now):
         if self.can_reuse(now):
-            doc = self.original
+            doc = self.original or self.bundled
             guards = list(self.session.guards_for_new(doc))
             if guards != doc["guards"]:
                 doc = self.revised(doc, guards=guards)
@@ -222,7 +236,7 @@ class TravelWizard:
                            if (axis, direction) in self.session.exceeded_guard_directions)
         if any(lo >= hi for lo, hi in self.limits()[1]):
             return f"{labels} coast margin leaves no usable workspace. Keep drives off."
-        action = "Click Save and apply to update margins" if self.profile else "Align the witness marks, then click Reuse at marks"
+        action = "Click Save & apply to update margins" if self.profile else "Align the witness marks, then click Reuse at marks"
         return f"{labels} measured coast margin increased · {action}, then preview again"
 
     def clear_fault(self, now):
@@ -230,7 +244,6 @@ class TravelWizard:
             return self.session.clear_fault(now)
 
     def events(self, events, now):
-        auto_save = False
         for event in events:
             if event.kind == "stopped":
                 self.clear()
@@ -243,7 +256,7 @@ class TravelWizard:
                     continue
                 if self.guard_recovery is not None and event.reason == "CONFIG" and event.data.mode == "IDLE":
                     self.connected = True
-                    self.recalibrating = self.original is not None
+                    self.recalibrating = True
                     self.message = self.guard_recovery_message()
                     continue
                 self.recalibrating = False
@@ -256,10 +269,12 @@ class TravelWizard:
                     self.message = self.guard_message()
                     continue
                 if self.connected:
-                    self.message = ("Profile UID does not match the board" if self.original and
-                                    self.original["uid"] != self.session.uid else
+                    doc = self.original or self.bundled
+                    self.message = ("Profile UID does not match the board" if doc and
+                                    doc["uid"] != self.session.uid else
                                     "STOP confirmed" if event.reason == "OPERATOR" else
-                                    "Connected · Teach the four limits and paper zero" if self.path and not self.original else
+                                    "Align both axes at their witness marks, then click Reuse at marks" if doc else
+                                    "Click Recalibrate assembly to teach the workspace" if self.path else
                                     "Connected" if self.path else self.message)
                 else:
                     self.message = f"STOP confirmed · {event.reason} · Disconnect and reconnect"
@@ -269,7 +284,7 @@ class TravelWizard:
                 self.recalibrating = True
                 self.editing = False
                 self.jog_epoch = None
-                self.message = "New assembly: mark the four limits and the paper zero at the witness marks in any order."
+                self.message = "Jog to the first limit, then confirm the mark."
             elif event.kind == "fault_cleared":
                 self.clear()
                 self.guard_recovery = None
@@ -278,7 +293,11 @@ class TravelWizard:
             elif event.kind == "mark":
                 self.marks[event.data.k] = event.data.raw
                 self.message = "Recorded: " + ", ".join(MARK_LABELS[k] for k in self.marks)
-                auto_save = True
+                if self.editing and not self.teaching:
+                    try:
+                        self.save(now)
+                    except ValueError as error:
+                        self.message = error_text(error)
             elif event.kind == "cfg" and self.candidate and event.q == self.candidate[3]:
                 self.ack = True
             elif event.kind == "jog_done":
@@ -318,7 +337,7 @@ class TravelWizard:
             state = self.session.last_state
             if state.mode == "READY" and state.id == doc["revision"] and 0 <= now - state.now < .350:
                 try:
-                    if how == "REUSE" and profiles.load_with_digest(self.path) != (self.original, self.digest):
+                    if how == "REUSE" and self.original and profiles.load_with_digest(self.path) != (self.original, self.digest):
                         raise ValueError("Saved profile changed")
                     if how != "REUSE" or doc != self.original:
                         options = (dict(expected_revision=self.original["revision"],
@@ -339,11 +358,6 @@ class TravelWizard:
                     self.session.revoke(now, "CONFIG")
                     self.clear()
                     self.message = f"Profile activation failed · {error_text(error)}"
-        if auto_save:
-            try:
-                self.save(now)
-            except ValueError as error:
-                self.message = f"Check the recorded marks · {error_text(error)}"
         state = self.session.last_state
         if (self.profile and not self.candidate and state and not self.session.exceeded_guard_directions
                 and not (self.recalibrating or self.editing) and state.mode in ("IDLE", "READY")
