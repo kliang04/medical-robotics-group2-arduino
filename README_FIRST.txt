@@ -1,1 +1,1 @@
-V5 | Arduino UNO R3 | See README.md and V5_QUICKSTART.md for source setup and calibration.
+V4 Final | Arduino UNO R3 | See README.md and V4_QUICKSTART.md for source setup and calibration.

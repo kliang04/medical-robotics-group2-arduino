@@ -263,7 +263,7 @@ class TravelWizard:
                     if self.path.exists():
                         self.original, self.digest = profiles.load_with_digest(self.path)
                         if not profiles.corner(self.original):
-                            raise ValueError("Choose a minimum-origin V5 profile")
+                            raise ValueError("Choose a minimum-origin V4 Final profile")
                     self.assembly = (self.original or self.bundled)["assembly"]
                 except (OSError, ValueError) as error:
                     self.path = None

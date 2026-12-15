@@ -1,18 +1,18 @@
-# V5.1 Final · 50 mm · Arduino UNO R3
+# V4 Final · 50 mm · Arduino UNO R3
 
-On Windows, extract the full ZIP and run **Plotter_GUI_50mm.exe**. Only the files in Arduino/PlotterV5 are for the UNO R3. The Tests folder includes simulator fixtures. The compiled HEX is for the same sketch.
+On Windows, extract the full ZIP and run **Plotter_GUI_V4_50mm.exe**. Only the files in Arduino/PlotterV5 are for the UNO R3. The Tests folder includes simulator fixtures. The compiled HEX is for the same sketch.
 
 A shows travel from A− in millimetres. B shows the angle relative to its centre in degrees. During calibration, align the arm to mechanical neutral before selecting **Set B centre**. This button sets a display reference only. Saving uses the midpoint of the two B limits. Check both limits on the assembled machine before moving. There is no fixed ±70° software limit.
 
-Windows 用户请解压完整 ZIP 后运行 **Plotter_GUI_50mm.exe**。UNO R3 使用 Arduino/PlotterV5 下的固件。Tests 仅用于离线测试。
+Windows 用户请解压完整 ZIP 后运行 **Plotter_GUI_V4_50mm.exe**。UNO R3 使用 Arduino/PlotterV5 下的固件。Tests 仅用于离线测试。
 
 A 显示距 A− 的位移，单位为毫米。B 显示相对中位的角度。标定时先对准机械中位，再点 **Set B centre** 设置临时显示参考。保存后按两个 B 端点的中点计算。实际运行前请核对两端余量，程序没有固定的 ±70° 限位。
 
-# 7MRI0060 · V5 · Arduino UNO R3 · 双轴最小位原点
+# 7MRI0060 · V4 Final · Arduino UNO R3 · 双轴最小位原点
 
 ## 上机三步
 
-1. UNO R3 需要本包 Arduino/PlotterV5/PlotterV5.ino 与同目录 Controller.h，旧底中版固件不兼容。50 mm 笔臂打开 Plotter_GUI_50mm.exe，选 COM 点 Connect，等待 115200 串口复位握手。抬笔，先短按确认方向，再用 A±、B± 点动到已知安全起点 (A_min, B_min)。按住连续，松手停。禁止手推。设零前无法判断绝对位置，目视留出余量，不要把电机开到机械止挡。
+1. UNO R3 需要本包 Arduino/PlotterV5/PlotterV5.ino 与同目录 Controller.h，旧底中版固件不兼容。50 mm 笔臂打开 Plotter_GUI_V4_50mm.exe，选 COM 点 Connect，等待 115200 串口复位握手。抬笔，先短按确认方向，再用 A±、B± 点动到已知安全起点 (A_min, B_min)。按住连续，松手停。禁止手推。设零前无法判断绝对位置，目视留出余量，不要把电机开到机械止挡。
 2. 点 Set Origin & Start，当前位置为 (0,0)。点 Square test (40 mm) 直接预览固定方形，或在画布选点后点 Preview。确认后点 Run 开画。默认 View 90° 下 A+ 向右，B+ 向下。画布和方形从当前笔尖位置直接移到首点，不自动回零。蓝色虚线为移笔段，遇凹弧时沿关节插值进场。已在首点容差内则直接画实线。离线预览假定从原点开始。程序不会自动抬笔或在起画点暂停。Rotate 90° 仅顺时针旋转显示，不改变电机方向。越界时修改路径即可。紧急时点 STOP，停稳后重新对齐设零。
 3. 抬笔，点 Return to Origin，电机会立即沿两轴各自的回程向最小位移动。等 Run complete 或 Already at target 并核对实际位置，再断电。回程使用编码器，没有自动寻找机械止挡。
 
@@ -28,7 +28,7 @@ A 显示距 A− 的位移，单位为毫米。B 显示相对中位的角度。�
 
 ## Quick start
 
-1. Use the matching PlotterV5 firmware on the UNO R3. For the 50 mm arm open Plotter_GUI_50mm.exe, select the port and Connect. After reset lift the pen and jog to the safe minimum of each axis. Never push either axis by hand or drive into a mechanical stop.
+1. Use the matching PlotterV5 firmware on the UNO R3. For the 50 mm arm open Plotter_GUI_V4_50mm.exe, select the port and Connect. After reset lift the pen and jog to the safe minimum of each axis. Never push either axis by hand or drive into a mechanical stop.
 2. Select Set Origin & Start. Select Square test (40 mm) for an immediate preview, or click canvas points and Preview. Press Run to draw. In the default 90° view A+ moves right and B+ moves down. Canvas and square paths start at the current tip without returning home. Dashed travel uses joint interpolation if the straight approach crosses the crescent boundary. Drawing begins immediately when already within tolerance. Offline preview assumes the origin. There is no automatic pen lift or pause at the first corner. Rotate 90° turns only the view clockwise. After STOP, align and set the origin again.
 3. Lift the pen before Return to Origin. Verify both axes have stopped at the minima before powering down.
 

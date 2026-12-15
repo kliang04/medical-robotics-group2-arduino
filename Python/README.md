@@ -1,4 +1,4 @@
-**UNO R3 V5** · See [four-point calibration and minimum origin](../V5_QUICKSTART.md). The instructions below apply only to the older R4.
+**UNO R3 V4 Final** · See [four-point calibration and minimum origin](../V4_QUICKSTART.md). The instructions below apply only to the older R4.
 
 # KEATS2 plotter software
 
