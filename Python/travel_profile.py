@@ -32,6 +32,8 @@ KIND_PLOTTER_TRAVEL = "plotter-travel"
 STATUS_COMPLETE = "complete"
 LEGACY_MODEL_VERSION = "x2/A-/B+"
 MODEL_VERSION = "x2/A+/B+"
+MIN_MODEL = "x2/A+/B+/min"
+JITTER = (1, 2)
 COUNTS_PER_REV_A = 180
 COUNTS_PER_REV_B = 1494
 
@@ -1030,6 +1032,7 @@ FRAME_KEYS = set("model cpr paper_sign scale_micro hard_at_w witness".split())
 MARKS = ("AMIN", "AMAX", "BMIN", "BMAX", "ZERO")
 KEATS_A_SPAN = 440
 KEATS_B_SPAN = 500
+V5_B_SPAN = 700
 DEFAULT_GUARDS = (3, 3, 12, 12)
 COAST_MARGIN = 2
 GUARD_DIRECTIONS = (("A", -1), ("A", 1), ("B", -1), ("B", 1))
@@ -1077,9 +1080,23 @@ def inner_bounds(profile):
     return (lo_a + an, hi_a - ap), (lo_b + bn, hi_b - bp)
 
 
+def corner(profile):
+    return bool(profile and profile["frame"]["model"] == MIN_MODEL)
+
+
+def measured(point, profile):
+    """Snap only outlying encoder samples, never targets, to the taught edge."""
+    if not corner(profile):
+        return point
+    return tuple(min(hi, max(lo, v)) if lo-j <= v <= hi+j else v
+                 for v, (lo, hi), j in zip(point, inner_bounds(profile), JITTER))
+
+
 def drawing_bounds(profile):
     """Machine-count limits for RUN, including the near-home arm branch."""
     a, (lo, hi) = inner_bounds(profile)
+    if corner(profile):
+        return a, (lo, hi)
     z = profile["zero"][1]
     cap = 55_000_000 * 1494 // (360 * profile["frame"]["scale_micro"][1])
     return a, (max(lo, max(0, z) - cap), min(hi, min(0, z) + cap))
@@ -1093,6 +1110,10 @@ def encoded_target(angles, profile):
         if not isfinite(angle):
             raise ValueError("Non-finite target angle.")
         value = floor(abs(angle)*1000 + .5) * (-1 if angle < 0 else 1)
+        if corner(profile):
+            if not lo*360/cpr - 1e-9 <= angle <= hi*360/cpr + 1e-9:
+                raise ValueError("Target beyond the taught limits")
+            value = min(value, hi*360000//cpr)
         n = zero*360000 + value*cpr
         if not lo*360000 <= n <= hi*360000:
             raise ValueError("Path outside inner bounds after command rounding.")
@@ -1101,12 +1122,16 @@ def encoded_target(angles, profile):
 
 
 def calibration(profile):
-    from kinematics import Calibration
+    from kinematics import ARM_MM, V5_ARM_MM, Calibration
     frame = profile["frame"]
     a, b = drawing_bounds(profile)
     za, zb = profile["zero"]
     bounds = (((a[0]-za)*2, (a[1]-za)*2), ((b[0]-zb)*360/1494, (b[1]-zb)*360/1494))
-    return Calibration(*frame["paper_sign"], *(v / 1_000_000 for v in frame["scale_micro"]), bounds)
+    # The two B limits are taught symmetrically about the arm's neutral position.
+    base = -bounds[1][1]/2 if corner(profile) else 0.0
+    return Calibration(*frame["paper_sign"], *(v / 1_000_000 for v in frame["scale_micro"]), bounds, base,
+                       arm_mm=V5_ARM_MM if corner(profile) else ARM_MM,
+                       arm_sign=1 if corner(profile) else -1)
 
 
 def _vector(value, name, length, lo, hi):
@@ -1131,7 +1156,7 @@ def validate(doc, *, require_sha256=True):
     if doc["tool"] != "PEN":
         raise CorruptProfileError("invalid tool")
     frame = _require_dict(doc["frame"], "frame")
-    if set(frame) != FRAME_KEYS or frame["model"] != MODEL_VERSION:
+    if set(frame) != FRAME_KEYS or frame["model"] not in (MODEL_VERSION, MIN_MODEL):
         raise CorruptProfileError("invalid reference frame")
     if _vector(frame["cpr"], "cpr", 2, 1, 1494) != [180, 1494]:
         raise CorruptProfileError("invalid encoder resolution")
@@ -1146,17 +1171,23 @@ def validate(doc, *, require_sha256=True):
     hard = frame["hard_at_w"]
     if hard != [None, None]:
         _vector(hard, "hard_at_w", 2, -117, 186)
-    max_span = max(KEATS_A_SPAN, KEATS_B_SPAN)
+    b_span = V5_B_SPAN if corner(doc) else KEATS_B_SPAN
+    max_span = max(KEATS_A_SPAN, b_span)
     bounds = _vector(doc["bounds"], "bounds", 4, -max_span, max_span)
     zero = _vector(doc["zero"], "zero", 2, -max_span, max_span)
     validate_paper_zero(zero)
     guards = _vector(doc["guards"], "guards", 4, 0, max_span)
-    if any(value < minimum for value, minimum in zip(guards, (3, 3, 4, 4))):
+    if corner(doc):
+        if (bounds[::2] != [0, 0] or zero != [0, 0] or any(guards)
+                or frame["scale_micro"][1] != 1000000 or not 0 < bounds[3] <= b_span
+                or bounds[1] <= 0):
+            raise CorruptProfileError("Invalid minimum-origin travel")
+    elif any(value < minimum for value, minimum in zip(guards, (3, 3, 4, 4))):
         raise CorruptProfileError("guard below course minimum")
     inset = int(doc["tool"] == "PEN")
     # A hard-referenced archive keeps its surveyed absolute envelope.
     if hard[0] is None:
-        limits_by_axis = ((inset, KEATS_A_SPAN-inset), (0, KEATS_B_SPAN))
+        limits_by_axis = ((inset, KEATS_A_SPAN-inset), (0, b_span))
     else:
         limits_by_axis = ((-HARD_A_MAX+inset, -HARD_A_MIN-inset), (-58, 58))
     for i, (inner, limits) in enumerate(zip(inner_bounds(doc), limits_by_axis)):
@@ -1215,6 +1246,15 @@ def select_profile_path(path=None):
     return original
 
 
+def v5_path():
+    return default_profile_path().with_name("travel-profile.v5-min.json")
+
+
+def v5_default():
+    # Safe command endpoints. The 426-count sweep is symmetric about B neutral.
+    return build_profile("0"*31+"3", "V5", "PEN", (0,213,0,426), minimum_origin=True)
+
+
 def bundled_profile():
     """Read and verify the calibration shipped alongside the application."""
     doc = load(Path(__file__).with_name("default-travel-profile.json"))
@@ -1233,15 +1273,15 @@ def preview_profile(path=None):
 def build_profile(uid, assembly, tool, bounds, *, zero=(0, 0), guards=DEFAULT_GUARDS,
                   paper_sign=(1, 1), scale_micro=(183260, 1000000),
                   hard_at_w=(None, None), witness=("A witness mark", "B witness mark"),
-                  revision=None, created_utc=None):
+                  revision=None, created_utc=None, minimum_origin=False):
     from secrets import token_hex
     return validate({
         "schema": 2, "kind": "keats-plotter-travel", "protocol": "KEATS2",
         "uid": uid, "revision": revision or token_hex(8).upper(),
         "created_utc": created_utc or datetime.now(timezone.utc).isoformat(),
         "assembly": assembly, "tool": tool, "bounds": list(bounds),
-        "zero": list(zero), "guards": list(guards),
-        "frame": {"model": MODEL_VERSION, "cpr": [180, 1494],
+        "zero": list(zero), "guards": [0]*4 if minimum_origin else list(guards),
+        "frame": {"model": MIN_MODEL if minimum_origin else MODEL_VERSION, "cpr": [180, 1494],
                   "paper_sign": list(paper_sign), "scale_micro": list(scale_micro),
                   "hard_at_w": list(hard_at_w), "witness": list(witness)},
     }, require_sha256=False)
@@ -1249,7 +1289,7 @@ def build_profile(uid, assembly, tool, bounds, *, zero=(0, 0), guards=DEFAULT_GU
 
 def bounds_from_marks(marks):
     """Convert a mapping of MARK names to raw count pairs into (anchor, bounds)."""
-    anchor = tuple(marks["ZERO"])
+    anchor = tuple(marks["ZERO"]) if "ZERO" in marks else (marks["AMIN"][0], marks["BMIN"][1])
     points = [machine_counts(marks[name], anchor) for name in MARKS[:4]]
     return anchor, tuple(point[i // 2] for i, point in enumerate(points))
 

@@ -8,7 +8,8 @@ from kinematics import check_angles
 
 UINT = 2**32 - 1
 STATE_WINDOW = 64
-# Exactly one PWM and one hard deadline for each selectable count.
+# Legacy timings and PWM. V5 retains the timings and uses its own presets.
+V5_JOG_PWM = {"A": (95, 105), "B": (75, 85)}
 JOG_PULSES = {"A": {2: (80,55), 5: (80,70), 10: (80,110)},
               "B": {2: (50,55), 5: (50,65), 20: (50,120)}}
 A_COAST_LIMIT = 15
@@ -32,11 +33,14 @@ def jog_end(raw, axis, direction, length):
 
 MODES = frozenset("IDLE READY JOG SETTLING RUN FAULT".split())
 FAULTS = frozenset("ENCODER PRESTART_MOTION REVERSE OTHER_AXIS COAST NO_FEEDBACK UNSTABLE LINK_TIMEOUT TRACKING TRAVEL_LIMIT WINDOW TX_TIMEOUT RX_ERROR CONTROL_TIME INTERNAL".split())
-ERRORS = frozenset("ARG VERSION SESSION SEQ BUSY STALE LIMIT CONFIG QUEUE HEARTBEAT FAULT RESET_REQUIRED VERIFY_A VERIFY_B".split())
+ERRORS = frozenset("TRACKING ARG VERSION SESSION SEQ BUSY STALE LIMIT CONFIG QUEUE HEARTBEAT FAULT RESET_REQUIRED VERIFY_A VERIFY_B".split())
 OPS = frozenset("JOG MARK CFG CLEAR ADD RUN UNFAULT CALBEGIN".split())
 
 
-def require(condition, message="invalid KEATS2 frame"):
+INVALID_FRAME = "invalid KEATS2 frame"
+
+
+def require(condition, message=INVALID_FRAME):
     if not condition:
         raise ValueError(message)
 
@@ -224,7 +228,10 @@ class Session:
         self.link_warning = None
         self._stop_reason = None
         self._phase = "hello"
-        self._deadline = now + 2
+        self.v5 = False
+        self._bad_frames = 0
+        self._hello_at = now + (1.8 if hasattr(port, "dtr") else 0)
+        self._deadline = self._hello_at + 4
         self._ping_at = now
         self._lease_until = None
         self._last_ping_n = None
@@ -232,7 +239,6 @@ class Session:
         self._events = []
         self._rx = bytearray()
         self._discard = False
-        self._started = False
         self._partial = False
         self._stop_ack = None
         self._stop_state = None
@@ -380,6 +386,8 @@ class Session:
 
     def jog_distance(self, axis, direction, step):
         side = profiles.GUARD_DIRECTIONS.index((axis,direction))
+        if self.v5:
+            return step + self.observed_guards[side]
         trial = (A_LONG_TRIAL_EXTRA if axis == "A" else 12) if self.long_trial(axis,direction,step) else 0
         floor = A_COAST_LIMIT + profiles.COAST_MARGIN if axis == "A" else 12
         if axis == "B" and step == 20:
@@ -392,6 +400,13 @@ class Session:
         if edge is not None:
             return direction * profiles.machine_counts(edge,self.last_state.raw)["AB".index(axis)]
 
+    def release_jog(self, now):
+        if self.v5 and self.pending and self.pending.op == "JOG":
+            try:
+                self._write("RELEASE")
+            except OSError:
+                self.revoke(now, "SERIAL_WRITE")
+
     def jog_room(self, axis, direction, step):
         """Board-independent check of every bound reported by STOP, MARK or CFG."""
         dest = self.distance(axis,direction)
@@ -402,9 +417,11 @@ class Session:
             if room is None:
                 continue
             opposite = self.distance(ax,-sign)
-            if room < 0 or (opposite is not None and room+opposite <=
+            if (room < 0 and not self.v5) or (opposite is not None and room+opposite <=
                             self.observed_guards[i]+self.observed_guards[i^1]):
                 return False, False
+            if self.v5 and -profiles.JITTER[i//2] <= room < 0:
+                continue
             if room < self.observed_guards[i]:
                 near.append((ax,-sign))
         inward = (axis,direction) in near and step == INWARD_PULSE[axis][2]
@@ -423,8 +440,11 @@ class Session:
     def jog(self, axis, direction, pwm, ms, step, now, *, epoch, proof=0):
         self._snapshot(now, epoch)
         require(axis in JOG_PULSES and type(direction) is int and direction in (-1,1))
-        require(all(type(v) is int for v in (pwm,ms,step,proof)) and
-                ((pwm,ms) == JOG_PULSES[axis].get(step) or (pwm,ms,step) == INWARD_PULSE[axis]),
+        expected = JOG_PULSES[axis].get(step)
+        retreat = INWARD_PULSE[axis]
+        allowed = V5_JOG_PWM[axis] if self.v5 else (retreat[0],)
+        require(all(type(v) is int for v in (pwm,ms,step,proof)) and pwm in allowed and
+                ((expected and ms == expected[1]) or (ms,step) == retreat[1:]),
                 "invalid jog pulse")
         fits, inward = self.jog_room(axis,direction,step)
         require(fits, "Insufficient clearance or inside a protected zone")
@@ -434,7 +454,8 @@ class Session:
             require(not inward and not self.long_trial(axis,direction,step) and
                     self.segment_fits(axis,direction,step), "Confirmed path exhausted")
         elif proof > 0:
-            require(required <= proof <= (profiles.KEATS_A_SPAN if axis == "A" else profiles.KEATS_B_SPAN) and
+            b_span = profiles.V5_B_SPAN if self.v5 else profiles.KEATS_B_SPAN
+            require(required <= proof <= (profiles.KEATS_A_SPAN if axis == "A" else b_span) and
                     (dest is None or proof <= dest), "Confirmed clearance is insufficient or exceeds a limit")
         elif proof == -1:
             path = self.traversed
@@ -497,7 +518,7 @@ class Session:
 
     def mark(self, kind, now, *, epoch):
         self._snapshot(now, epoch)
-        choice(kind, profiles.MARKS)
+        choice(kind, profiles.MARKS[:4] if self.v5 else profiles.MARKS)
         self._persisted = None
         return self._request_send(now, "MARK", epoch, kind)
 
@@ -521,14 +542,15 @@ class Session:
         if previous_profile is None:
             return self.observed_guards
         previous = profiles.validate(previous_profile)
-        require(previous["uid"] == self.uid, "profile UID mismatch")
+        require(self.v5 or previous["uid"] == self.uid, "profile UID mismatch")
         return tuple(map(max, zip(self.observed_guards, previous["guards"])))
 
     def configure(self, how, profile, anchor_raw, now, *, epoch):
         state = self._snapshot(now, epoch)
-        choice(how, ("NEW", "REUSE", "PAPER", "EDIT"))
+        choice(how, ("NEW", "REUSE") if self.v5 else ("NEW", "REUSE", "PAPER", "EDIT"))
         profile = profiles.validate(profile)
-        require(profile["uid"] == self.uid, "profile UID mismatch")
+        require(self.v5 == profiles.corner(profile), "Incompatible origin model")
+        require(self.v5 or profile["uid"] == self.uid, "profile UID mismatch")
         anchor = tuple(anchor_raw)
         require(how != "REUSE" or anchor == state.raw, "witness snapshot changed")
         if self._verify_axes:
@@ -536,7 +558,8 @@ class Session:
         require(tuple(profile["guards"]) == self.guards_for_new(profile),
                 "jog reserves increased; profile guards below measured reserves")
         if how == "NEW":
-            require(set(self._marks) == set(profiles.MARKS), "five MARK acknowledgements required")
+            required = profiles.MARKS[:4] if self.v5 else profiles.MARKS
+            require(set(self._marks) == set(required), "Missing MARK acknowledgements")
             expected_anchor, bounds = profiles.bounds_from_marks(self._marks)
             require(anchor == expected_anchor and tuple(profile["bounds"]) == bounds
                     and profile["zero"] == [0, 0], "profile differs from captured MARKs")
@@ -554,7 +577,7 @@ class Session:
             if how == "PAPER":
                 require(set(self._marks) == {"ZERO"} and not increased, "PAPER changes only ZERO")
         payload = profiles.wire_payload(profile, anchor)
-        point = profiles.machine_counts(state.raw, anchor)
+        point = profiles.measured(profiles.machine_counts(state.raw, anchor), profile)
         bounds = profile["bounds"]
         require(all(bounds[i*2] <= point[i] <= bounds[i*2+1] for i in range(2)),
                 "current position outside taught bounds")
@@ -588,7 +611,7 @@ class Session:
 
     def _inside(self, raw):
         profile, anchor = self._binding
-        point = profiles.machine_counts(raw, anchor)
+        point = profiles.measured(profiles.machine_counts(raw, anchor), profile)
         return all(lo <= v <= hi for v, (lo, hi) in zip(point, profiles.inner_bounds(profile)))
 
     def _check_disk(self, now):
@@ -608,7 +631,7 @@ class Session:
         require(1 <= len(segments) <= 120 and segments[-1].endpoint)
         profile, anchor = self._binding
         calibration = profiles.calibration(profile)
-        start = profiles.shaft_angles(profiles.machine_counts(self.last_state.raw, anchor), profile["zero"])
+        start = profiles.shaft_angles(profiles.measured(profiles.machine_counts(self.last_state.raw, anchor), profile), profile["zero"])
         check_angles(start, calibration)
         encoded = []
         for segment in segments:
@@ -618,7 +641,7 @@ class Session:
             angles = profiles.encoded_target(segment.angles, profile)
             encoded.append((*angles, segment.duration_ms, int(segment.endpoint)))
         duration = sum(row[2] for row in encoded)
-        require(duration <= 120000)
+        require(duration <= (300000 if self.v5 else 120000))
         self._check_disk(now)
         state = self.last_state
         self._upload = (self._q + 1, state.e, state.raw, state.id, tuple(encoded),
@@ -627,9 +650,14 @@ class Session:
 
     def _advance_upload(self, index, now):
         job, epoch, raw, id_, rows, _ = self._upload
-        self._check_disk(now)
+        if self.v5 and any(abs(v)>j for v,j in zip(profiles.machine_counts(self.last_state.raw,raw),profiles.JITTER)):
+            self._upload = None
+            self._emit("error", now, op="ADD", reason="STALE")
+            return
+        if not self.v5:
+            self._check_disk(now)
         require(self._fresh(now, ("READY",)) and self.last_state.id == id_
-                and self.last_state.e == epoch and self.last_state.raw == raw, "upload snapshot changed")
+                and (self.v5 or (self.last_state.e == epoch and self.last_state.raw == raw)), "upload snapshot changed")
         if index == len(rows):
             self._lease_until = now + 1
             self._last_ping_n = self.last_state.n
@@ -768,10 +796,13 @@ class Session:
 
     def _frame(self, f, now):
         if f[0] == "HELLO":
-            require(len(f) == 6 and f[1:4] == ["5", "120", "KEATS2"], "VERSION")
+            require(len(f) == 6 and f[1:3] == ["5", "120"] and f[3] in ("KEATS2", "KEATS2V5MIN"), "VERSION")
             uid, boot = (hexadecimal(v, 32) for v in f[4:])
             require(int(uid, 16) and int(boot, 16))
             if self.boot is None:
+                self.v5 = f[3] == "KEATS2V5MIN"
+                if self.v5:
+                    self._observed_guards = (0,)*4
                 self.uid, self.boot = uid, boot
                 self._phase = "initial"
                 self._deadline = now + 2
@@ -849,12 +880,19 @@ class Session:
         frame = tuple(f)
         if frame == self._last_reply:
             return
+        if self.v5 and error and reason in ("LIMIT", "HEARTBEAT", "TRACKING") and self._active and q == self._active[0] and op == "RUN":
+            self._active = self._lease_until = None
+            self._emit("error", now, q, op=op, reason=reason)
+            return
         request = self.pending
         require(request is not None and (q, op) == (request.q, request.op), "wrong ACK request")
         self._last_reply = frame
         if error:
             self._request = None
             self._emit("error", now, q, op=op, reason=reason)
+            if self.v5 and reason in ("LIMIT", "STALE"):
+                self._upload = self._lease_until = self._cfg = None
+                return
             if reason == "STALE" and op == "CFG" and request.args[1] == "REUSE":
                 self._cfg = None
                 return
@@ -895,8 +933,7 @@ class Session:
         self._events.append(Event("diagnostic", now, self.boot, gen, q, data, "JOG"))
         del self._probes[gen, q]
 
-    @staticmethod
-    def _parse_ack(op, args):
+    def _parse_ack(self, op, args):
         size = {"JOG": 9, "MARK": 5, "CFG": 20, "CLEAR": 2, "ADD": 2, "RUN": 1, "UNFAULT": 0, "CALBEGIN": 4}
         require(len(args) == size[op])
         if op == "CALBEGIN":
@@ -923,7 +960,7 @@ class Session:
             for field in args[10:16]:
                 number(field, -2**31, 2**31 - 1)
             for guard in args[16:]:
-                number(guard, 1)
+                number(guard, 0 if self.v5 else 1)
         elif op != "UNFAULT":
             number(args[0], 1)
             if op == "CLEAR":
@@ -951,6 +988,10 @@ class Session:
         self._request = None
         if op == "JOG":
             _, axis, direction, _, _, step = request.args[:6]
+            if self.v5:
+                self._jog_epoch = data.e if newer(data.e, self.last_state.e) else None
+                self._emit("jog_done", now, q, data, op)
+                return
             require(1 <= data.trip <= data.off <= data.peak and data.final <= data.peak
                     and (data.trip >= step) == (data.why == "STEP"), "invalid JOG feedback")
             extra = data.peak - min(step, data.trip)
@@ -1074,8 +1115,8 @@ class Session:
             self._expired(now)
         if not self.link_terminated:
             try:
-                if not self._started:
-                    self._started = True
+                if self._phase == "hello" and now >= self._hello_at:
+                    self._hello_at = now + .5
                     self._write("HELLO")
                 count = min(8192, self.port.in_waiting)
                 if count:
@@ -1100,6 +1141,7 @@ class Session:
                     if len(self._rx) > 256:
                         self._discard = True
                 continue
+            pending = self.pending
             try:
                 if not self._discard:
                     line = bytes(self._rx).removesuffix(b"\r")
@@ -1107,9 +1149,15 @@ class Session:
                     fields = line.decode("ascii").split(",")
                     require(fields[0] == "DIAG" or all(fields))
                     self._frame(fields, now)
+                    self._bad_frames = 0
                 elif self.boot is not None:
-                    self.revoke(now, "LINE")
+                    raise ValueError(INVALID_FRAME if self.v5 else "LINE")
             except ValueError as exc:
+                # Never ignore a failed readback after _accept consumed a request.
+                if self.v5 and str(exc) == INVALID_FRAME and self.pending is pending:
+                    self._bad_frames += 1
+                    if self._bad_frames < 5:
+                        continue
                 self.revoke(now, str(exc))
             finally:
                 self._rx.clear()

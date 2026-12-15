@@ -102,6 +102,9 @@ class UIHarness(TestCase):
             self.app.teach_button.invoke()
 
     def confirm_mark(self, kind):
+        if self.app.wizard.editing:
+            self.app.wizard_action("mark", kind)
+            return
         self.app.teach_button.invoke()
         if kind != "ZERO":
             next(w for w in self.app.mark_dialog.winfo_children() if w.cget("text") == "Confirm mark").invoke()
@@ -123,7 +126,7 @@ class UIHarness(TestCase):
 class TeachingTests(UIHarness):
     def test_paper_change_preserves_measured_edges(self):
         doc = self.load_slot()
-        self.app.paper_button.invoke()
+        self.app.wizard.editing = True  # Exercise the legacy R4 PAPER protocol without a GUI button.
         self.mark("ZERO", (102, 201), 16, doc["revision"])
         self.assertEqual(profiles.load(self.path), doc)
         cfg = self.commit((102, 201))
@@ -391,7 +394,7 @@ class TeachingTests(UIHarness):
         original = self.load_slot(zero=(0, 2))
         prior = self.path.read_bytes()
         cfg_count = sum(line.startswith(b"CFG,") for line in self.port.tx)
-        self.app.paper_button.invoke()
+        self.app.wizard.editing = True  # Exercise the legacy R4 PAPER protocol without a GUI button.
         for b in (25, -3, 4):
             with self.subTest(b=b):
                 self.mark("ZERO", (100, 200 + b), 16, original["revision"])
@@ -441,7 +444,7 @@ class TeachingTests(UIHarness):
         cfg = self.commit((700, 800))
         self.assertEqual(cfg[5:9], ["REUSE", doc["revision"], "700", "800"])
         self.assertTrue(self.app.session.ready(self.now))
-        self.app.paper_button.invoke()
+        self.app.wizard.editing = True  # Exercise the legacy R4 PAPER protocol without a GUI button.
         self.mark("ZERO", (702, 802), 16, doc["revision"])
         cfg = self.commit((702, 802))
         self.assertEqual(cfg[5], "PAPER")
@@ -453,7 +456,7 @@ class TeachingTests(UIHarness):
 
     def test_cfg_persistence_failure_revokes(self):
         self.load_slot()
-        self.app.paper_button.invoke()
+        self.app.wizard.editing = True  # Exercise the legacy R4 PAPER protocol without a GUI button.
         self.mark("ZERO", (101, 200), 16, self.app.wizard.profile["revision"])
         with patch("travel_wizard.profiles.save", side_effect=OSError("full")):
             self.commit((101, 200))

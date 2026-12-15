@@ -3,11 +3,11 @@ from datetime import datetime, timezone
 from secrets import token_hex
 
 import travel_profile as profiles
-from protocol import INWARD_PULSE, center_jog_pulse
+from protocol import V5_JOG_PWM, INWARD_PULSE, center_jog_pulse
 
 LINK_WARNING = "LINK_WARNING"
 MARK_LABELS = dict(AMIN="Mark A min", AMAX="Mark A max", BMIN="Mark B min",
-                   BMAX="Mark B max", ZERO="Set paper zero")
+                   BMAX="Mark B max", ZERO="Legacy reference")
 
 
 def error_text(error):
@@ -22,6 +22,7 @@ def error_text(error):
 class TravelWizard:
     def __init__(self, session, path=None):
         self.session = session
+        self.explicit_path = path
         self.profile = self.anchor = self.original = self.digest = None
         self.path = None
         self.bundled = None
@@ -80,6 +81,10 @@ class TravelWizard:
             if kind in self.edge_raw:
                 delta = profiles.machine_counts(self.edge_raw[kind], raw)[i // 2]
                 bounds[i] = min(bounds[i], delta) if i % 2 else max(bounds[i], delta)
+        if self.session.v5:
+            for i, distance in enumerate(bounds):
+                if 0 < distance * (1 if i%2 == 0 else -1) <= profiles.JITTER[i//2]:
+                    bounds[i] = 0
         return bounds, profiles.inner_bounds({"bounds": bounds, "guards": guards})
 
     def outside(self):
@@ -91,8 +96,8 @@ class TravelWizard:
         if (axis, direction) not in profiles.GUARD_DIRECTIONS or not self.fresh(now):
             return False
         outer, inner = self.limits()
-        if any(lo >= hi for lo, hi in inner) or any(
-                not lo <= 0 <= hi for lo, hi in zip(outer[::2], outer[1::2])):
+        if any(lo >= hi for lo, hi in inner) or (not self.session.v5 and any(
+                not lo <= 0 <= hi for lo, hi in zip(outer[::2], outer[1::2]))):
             return False
         lo, hi = inner["AB".index(axis)]
         pulse = INWARD_PULSE[axis] if self.outside() else center_jog_pulse(axis, direction, preset)
@@ -109,6 +114,8 @@ class TravelWizard:
         if self.can_jog(axis, direction, now, preset=preset):
             pulse = INWARD_PULSE[axis] if self.outside() else center_jog_pulse(axis, direction, preset)
             start = self.session.last_state
+            if self.session.v5:
+                pulse = (V5_JOG_PWM[axis][0], *pulse[1:])
             return self.session.jog(axis, direction, *pulse, now, epoch=start.e)
 
     def can_mark(self, kind, now):
@@ -119,7 +126,8 @@ class TravelWizard:
                 or any(lo >= hi for lo, hi in inner) and not self.teaching):
             return False
         if self.teaching:
-            return kind == self.next_mark and not self.missing_guard_directions()
+            allowed = kind in self.steps if self.session.v5 else kind == self.next_mark
+            return allowed and not self.missing_guard_directions()
         return bool(self.profile and self.editing and kind == "ZERO"
                     and not self.outside())
 
@@ -128,8 +136,12 @@ class TravelWizard:
         return self.recalibrating
 
     @property
+    def steps(self):
+        return profiles.MARKS[:4] if self.session.v5 else profiles.MARKS
+
+    @property
     def next_mark(self):
-        return next((kind for kind in profiles.MARKS if kind not in self.marks), None)
+        return next((kind for kind in self.steps if kind not in self.marks), None)
 
     def cancel(self, now):
         if self.candidate is None and (self.teaching or self.editing):
@@ -139,7 +151,7 @@ class TravelWizard:
 
     def can_recalibrate(self, now):
         return (self.fresh(now) and self.path is not None
-                and (self.original is None or self.original["uid"] == self.session.uid)
+                and (self.session.v5 or self.original is None or self.original["uid"] == self.session.uid)
                 and not (self.recalibrating or self.editing))
 
     def begin_recalibration(self, now):
@@ -172,8 +184,8 @@ class TravelWizard:
 
     def can_reuse(self, now):
         doc = self.original or self.bundled
-        return (self.fresh(now) and self.profile is None and doc is not None
-                and not self.recalibrating and doc["uid"] == self.session.uid
+        return (self.path is not None and self.fresh(now) and self.profile is None and doc is not None
+                and not self.recalibrating and (self.session.v5 or doc["uid"] == self.session.uid)
                 and (self.original is not None or not self.path.exists()))
 
     def reuse(self, now):
@@ -184,16 +196,11 @@ class TravelWizard:
                 doc = self.revised(doc, guards=guards)
             self.configure("REUSE", doc, self.session.last_state.raw, now)
 
-    def begin_paper(self, now):
-        if self.profile and self.fresh(now) and not self.outside() and not self.recalibrating:
-            self.editing = True
-            self.message = "Move to the new paper origin, then click Set paper zero."
-
     def can_save(self, now):
         if not self.fresh(now) or self.path is None:
             return False
         if self.teaching:
-            return self.marks.keys() == MARK_LABELS.keys() and not self.missing_guard_directions()
+            return self.marks.keys() == set(self.steps) and not self.missing_guard_directions()
         return bool(self.profile and (self.marks or self.session.exceeded_guard_directions)
                     and all(lo < hi for lo, hi in self.limits()[1]))
 
@@ -220,9 +227,11 @@ class TravelWizard:
             previous = self.original if self.original and self.original["assembly"] == assembly else None
             guards = self.session.guards_for_new(previous_profile=previous)
             try:
-                doc = profiles.build_profile(self.session.uid, assembly, "PEN", bounds, guards=guards)
+                doc = profiles.build_profile(self.session.uid, assembly, "PEN", bounds, guards=guards,
+                                             minimum_origin=self.session.v5)
             except ValueError as error:
-                raise ValueError(f"Marks and coast margins leave no usable workspace. Original profile retained · {error_text(error)}") from error
+                reason = "Invalid travel limits" if self.session.v5 else "Marks and coast margins leave no usable workspace"
+                raise ValueError(f"{reason}. Original profile retained · {error_text(error)}") from error
             self.configure("NEW", doc, anchor, now)
 
     def configure(self, how, doc, anchor, now):
@@ -245,7 +254,21 @@ class TravelWizard:
 
     def events(self, events, now):
         for event in events:
-            if event.kind == "stopped":
+            if event.kind == "hello" and self.session.v5:
+                self.path = self.explicit_path or profiles.v5_path()
+                self.original = self.digest = None
+                self.bundled = profiles.v5_default()
+                try:
+                    self.path = profiles.select_profile_path(self.path)
+                    if self.path.exists():
+                        self.original, self.digest = profiles.load_with_digest(self.path)
+                        if not profiles.corner(self.original):
+                            raise ValueError("Choose a minimum-origin V5 profile")
+                    self.assembly = (self.original or self.bundled)["assembly"]
+                except (OSError, ValueError) as error:
+                    self.path = None
+                    self.message = error_text(error)
+            elif event.kind == "stopped":
                 self.clear()
                 self.envelope = None  # The STOP readback now supplies the board's current bounds.
                 if event.data.mode == "FAULT":
@@ -270,6 +293,10 @@ class TravelWizard:
                     continue
                 if self.connected:
                     doc = self.original or self.bundled
+                    if self.session.v5:
+                        if self.path:
+                            self.message = "Jog to A min and B min, then click Set Origin & Start. Never push the axes."
+                        continue
                     self.message = ("Profile UID does not match the board" if doc and
                                     doc["uid"] != self.session.uid else
                                     "STOP confirmed" if event.reason == "OPERATOR" else
@@ -284,7 +311,8 @@ class TravelWizard:
                 self.recalibrating = True
                 self.editing = False
                 self.jog_epoch = None
-                self.message = "Jog to the first limit, then confirm the mark."
+                self.message = ("Set the four limits in any order. Set again to replace a reading."
+                                if self.session.v5 else "Jog to the first limit, then confirm the mark.")
             elif event.kind == "fault_cleared":
                 self.clear()
                 self.guard_recovery = None
@@ -313,6 +341,13 @@ class TravelWizard:
                 if event.reason in ("GUARD_LEARNED", "GUARD_EXCEEDED"):
                     self.message += " · Coast recorded. Release and press again"
             elif event.kind in ("error", "fault"):
+                if self.session.v5 and event.op == "RUN" and event.reason in ("HEARTBEAT", "TRACKING"):
+                    self.message = "Run stopped · " + event.reason
+                    continue
+                if self.session.v5 and event.kind == "error" and event.reason in ("LIMIT", "STALE"):
+                    self.candidate = None
+                    self.message = "Move stopped or outside limits" if event.reason == "LIMIT" else "Position changed. Try again."
+                    continue
                 if event.reason == "STALE" and (event.op == "CALBEGIN" or
                         (event.op == "CFG" and self.candidate and self.candidate[0] == "REUSE")):
                     self.candidate = None
@@ -353,7 +388,7 @@ class TravelWizard:
                     self.editing = False
                     self.recalibrating = False
                     self.guard_recovery = None
-                    self.message = f"Paper workspace active · {doc['tool']}"
+                    self.message = ("Origin at A min / B min" if self.session.v5 else f"Paper workspace active · {doc['tool']}")
                 except (OSError, ValueError) as error:
                     self.session.revoke(now, "CONFIG")
                     self.clear()

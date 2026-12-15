@@ -175,8 +175,9 @@ class EndToEnd(test_firmware.FirmwareHarness):
     def mark_at(self, kind, raw):
         self.place(*raw)
         self.tick(75)
-        if kind == "ZERO" and self.app.wizard.editing or (
-                self.app.wizard.teaching and kind == self.app.wizard.next_mark):
+        if kind == "ZERO" and self.app.wizard.editing:
+            self.app.wizard_action("mark", kind)
+        elif self.app.wizard.teaching and kind == self.app.wizard.next_mark:
             self.app.teach_button.invoke()
         else:
             # Low-level fixtures seed a single hardware limit for jog regression tests.
@@ -641,7 +642,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         original = self.teach()
         anchor = self.app.wizard.anchor
         before = self.path.read_bytes()
-        self.app.paper_button.invoke()
+        self.app.wizard.editing = True  # Exercise the legacy R4 PAPER protocol without a GUI button.
         for offset in (25, -3):
             with self.subTest(offset=offset):
                 self.mark_at("ZERO", (0, offset))
@@ -658,7 +659,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.assertTrue(self.app.session.ready(self.now), self.diagnostic())
         self.assertEqual(self.request("CFG")[5], "PAPER")
         before = self.path.read_bytes()
-        self.app.paper_button.invoke()
+        self.app.wizard.editing = True  # Exercise the legacy R4 PAPER protocol without a GUI button.
         self.mark_at("ZERO", (1, 4))
         self.assertIn("off its neutral witness mark", self.app.status.get() + " " + self.app.diagnostic.get())
         self.assertEqual(self.request_count(b"CFG,"), 2)
@@ -772,10 +773,10 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.tick(100)
         self.assertTrue(self.app.session.ready(self.now), self.diagnostic())
         self.assertEqual(self.app.wizard.anchor, (10, 12))
-        self.app.paper_button.invoke()
+        self.app.wizard.editing = True  # Exercise the legacy R4 PAPER protocol without a GUI button.
         self.place(11, 14)
         self.tick(100)
-        self.app.teach_button.invoke()
+        self.app.wizard_action("mark", "ZERO")
         self.drain()
         self.tick(100)
         self.assertTrue(self.app.session.ready(self.now), self.diagnostic())
@@ -837,13 +838,13 @@ class EndToEnd(test_firmware.FirmwareHarness):
 
     def test_paper_disk_conflict_preserves_external_bytes(self):
         self.teach()
-        self.app.paper_button.invoke()
+        self.app.wizard.editing = True  # Exercise the legacy R4 PAPER protocol without a GUI button.
         self.place(1, 2)
         self.tick(100)
         replacement = self.path.read_bytes() + b"\n"
         self.path.write_bytes(replacement)
         stop_count = self.request_count(b"STOP\n")
-        self.app.teach_button.invoke()
+        self.app.wizard_action("mark", "ZERO")
         self.drain()
         self.tick(150)
         self.assertEqual(self.request("CFG")[5], "PAPER")
@@ -855,10 +856,10 @@ class EndToEnd(test_firmware.FirmwareHarness):
     def test_failed_atomic_paper_replace_preserves_profile(self):
         self.teach()
         before = self.path.read_bytes()
-        self.app.paper_button.invoke()
+        self.app.wizard.editing = True  # Exercise the legacy R4 PAPER protocol without a GUI button.
         self.place(1, 2)
         self.tick(100)
-        self.app.teach_button.invoke()
+        self.app.wizard_action("mark", "ZERO")
         with patch("travel_profile.os.replace", side_effect=OSError("simulated disk failure")) as replace:
             self.drain()
             self.tick(150)
@@ -1656,8 +1657,10 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.tick(150)
         self.assertTrue(self.app.session.ready(self.now), self.diagnostic())
         for side, slots in ((30,80), (40,109)):
-            self.app.square_size.set(str(side))
-            self.app.square_size.event_generate("<<ComboboxSelected>>")
+            if side == 40:
+                self.app.square_button.invoke()
+            else:
+                self.app.select_square(side)
             self.root.update_idletasks()
             self.assertTrue(self.app.preview_valid(self.now), self.diagnostic())
             self.assertEqual(self.request_count(b"RUN,"), int(side==40))
@@ -1727,8 +1730,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.tick(150)
         self.place(*start)
         self.tick(100)
-        self.app.square_size.set(str(size))
-        self.app.select_square()
+        self.app.select_square(size)
         self.assertTrue(self.app.preview_valid(self.now),self.diagnostic())
         slots = len(self.app.preview[2])
         self.app.run_button.invoke()
@@ -1790,8 +1792,8 @@ class EndToEnd(test_firmware.FirmwareHarness):
         for removed in ("A normal", "A reversed", "B normal", "B reversed", "Pen fitted", "Bare holder"):
             self.assertNotIn(removed, labels)
         texts = " ".join(labels)
-        for label in ("Square side (mm)", "1/5 A−", "Confirm mark", "Cancel",
-                      "Reuse at marks", "encoder estimate", "Preview", "Undo point", "Clear points"):
+        for label in ("Square test (40 mm)", "1/5 A−", "Confirm mark", "Cancel",
+                      "Set Origin & Start", "Return to Origin", "encoder estimate", "Preview", "Undo point", "Clear points"):
             self.assertIn(label, texts)
         self.assertNotRegex(texts, r"[㐀-鿿＀-￯]")
         self.dialog_button("Cancel").invoke()
@@ -1799,17 +1801,15 @@ class EndToEnd(test_firmware.FirmwareHarness):
 
     def test_size_reselection_cancels_an_invalid_preview_without_upload(self):
         self.configure_r2(-30, 30)
-        self.app.square_size.set("2")
-        self.app.select_square()
+        self.app.select_square(2)
         self.assertTrue(self.app.preview_valid(self.now))
-        self.app.square_size.set("40")
-        self.app.select_square()
+        self.app.square_button.invoke()
         self.assertIsNone(self.app.preview)
         self.assertTrue(self.app.run_button.instate(["disabled"]))
         self.app.run_path()
         self.assertEqual(self.request_count(b"CLEAR,"), 0)
         self.app.select_experiment(next(iter(EXPERIMENTS)))
-        self.assertEqual(self.app.square_size.get(), "")
+        self.assertFalse(hasattr(self.app, "square_size"))
         self.assertTrue(self.app.preview_valid(self.now))
 
     def test_wide_b_teaching_neutral_paper_runs_and_remote_start(self):

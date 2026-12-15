@@ -6,7 +6,7 @@ from math import cos, degrees, dist, hypot, radians, sin
 from pathlib import Path
 from time import perf_counter_ns
 
-from kinematics import ARM_LIMIT_DEG, ARM_MM, SHAFT_LIMITS, TRAVEL_MM, Calibration, forward, inverse
+from kinematics import ARM_LIMIT_DEG, SHAFT_LIMITS, TRAVEL_MM, Calibration, forward, inverse
 import travel_profile as profiles
 
 
@@ -19,7 +19,7 @@ class Result:
 
 
 TOL_MM = 1e-6
-MAX_STEPS = 60
+MAX_STEPS = 180  # Full V5 sweep and rack travel at 2 mm per iteration.
 DAMPING = 0.05
 
 
@@ -52,16 +52,16 @@ def dls(target, calibration, bounds):
         if step == MAX_STEPS:
             break
         s, phi = calibration.joints(angles)
-        theta = radians(phi)
-        # J = [[0, cos(theta)], [1, sin(theta)]]. Solve the regularised normal equations.
-        cross = sin(theta)
+        theta = radians(calibration.b_start_deg + phi)
+        # J = [[0, cos(theta)], [1, -arm_sign*sin(theta)]]. Solve the regularised normal equations.
+        cross = -calibration.arm_sign * sin(theta)
         diag = 1 + DAMPING ** 2
         det = diag * diag - cross * cross
         rhs2 = cos(theta) * ex + cross * ey
         ds = (diag * ey - cross * rhs2) / det
         darc = (diag * rhs2 - cross * ey) / det
         scale = max(1.0, hypot(ds, darc) / 2.0)
-        trial = calibration.shafts(s + ds / scale, phi + degrees(darc / scale / ARM_MM))
+        trial = calibration.shafts(s + ds / scale, phi + degrees(darc / scale / calibration.arm_mm))
         next_angles = tuple(clip(a, bound) for a, bound in zip(trial, bounds))
         if dist(next_angles, angles) <= 1e-12:
             return Result(angles, step + 1, error, "limited")
@@ -89,7 +89,7 @@ def compare(calibration, bounds):
              for i, a in enumerate(linspace(bounds[0], 11))
              for j, b in enumerate(linspace(bounds[1], 11))]
     cases.extend([("single", (1, 1)), ("square_1", (2, 0)), ("square_2", (2, 2)),
-                  ("square_3", (0, 2)), ("origin", (0, 0)), ("unreachable", (ARM_MM + 1, 0))])
+                  ("square_3", (0, 2)), ("origin", (0, 0)), ("unreachable", (calibration.arm_mm - calibration.x_offset + 1, 0))])
     rows = []
     for label, target in cases:
         for method in (analytical, dls):

@@ -49,12 +49,15 @@ class RunRecord:
         self.stream = self.writer = self.temp = None
         self.failed = False
         self.utc_offset = time.time() - now
-        returning = start != (0, 0)
+        returning = start != (0, 0) and (not profiles.corner(profile) or experiment == "Return to Origin")
+        approach = bool(segments and segments[0].approach)
         for i, angles in enumerate([start, *(segment.angles for segment in segments)], -1):
             x, y = forward(angles, self.calibration)
             self.add("PLAN", now, seg_i=i if i >= 0 else None,
                      target_a_deg=angles[0], target_b_deg=angles[1], plan_x_mm=x, plan_y_mm=y,
-                     reason="RETURN_TO_ZERO" if returning else "")
+                     reason="RETURN_TO_ZERO" if returning else ("APPROACH" if approach else ""))
+            if approach and not returning and i >= 0 and segments[i].endpoint:
+                approach = False
             if angles == (0, 0):
                 returning = False
 

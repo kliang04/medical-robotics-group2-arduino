@@ -3,7 +3,8 @@
 from dataclasses import dataclass
 from math import asin, ceil, cos, degrees, floor, hypot, isfinite, pi, radians, sin
 
-ARM_MM = 50.0
+ARM_MM = 50.0  # Legacy models
+V5_ARM_MM = 55.0
 A_MM_PER_DEG = 10.5 * pi / 180.0
 TRAVEL_MM = 12.0
 ARM_LIMIT_DEG = 12.0
@@ -12,7 +13,7 @@ COUNTS_PER_REVOLUTION = (180, 1494)
 DEGREES_PER_COUNT = tuple(360.0 / count for count in COUNTS_PER_REVOLUTION)
 SETTLE_TOLERANCES_DEG = (1.0, 0.6)
 MAX_SEGMENTS = 120
-MAX_JOB_MS = 120_000
+MAX_JOB_MS = 300_000
 MAX_SEGMENT_MS = 10_000
 SEGMENT_STEP_MM = 0.75
 # The larger square and its approach fit the controller queue at this spacing.
@@ -32,12 +33,22 @@ class Calibration:
     arm_degrees_per_b_degree: float = 1.0
     shaft_bounds: tuple[tuple[float, float], tuple[float, float]] | None = None
 
+    b_start_deg: float = 0.0
+    arm_mm: float = ARM_MM
+    arm_sign: int = -1  # Direction from pivot to tip along A at neutral.
+
+    @property
+    def x_offset(self):
+        return self.arm_mm * sin(radians(self.b_start_deg))
+
     def __post_init__(self):
+        if self.arm_sign not in (-1, 1):
+            raise ValueError("Arm direction must be +1 or -1.")
         if self.a_sign not in (-1, 1) or self.b_sign not in (-1, 1):
             raise ValueError("Installed A and B coordinate signs must each be +1 or -1.")
-        for scale in (self.mm_per_a_degree, self.arm_degrees_per_b_degree):
+        for scale in (self.mm_per_a_degree, self.arm_degrees_per_b_degree, self.arm_mm):
             if not isfinite(scale) or scale <= 0:
-                raise ValueError("Both calibration scales must be positive and finite.")
+                raise ValueError("Calibration scales must be positive and finite.")
 
     def joints(self, angles):
         a, b = angles
@@ -54,6 +65,7 @@ class Segment:
     angles: tuple[float, float]
     duration_ms: int
     endpoint: bool = True
+    approach: bool = False
 
     def command(self):
         a, b = self.angles
@@ -75,8 +87,10 @@ def measured_start_limit(axis, target_limit):
 def forward(angles, calibration):
     """Estimate paper X and Y in mm, with the manually referenced tip at (0, 0)."""
     travel, arm_degrees = calibration.joints(angles)
-    theta = radians(arm_degrees)
-    return ARM_MM * sin(theta), travel + ARM_MM * (1 - cos(theta))
+    base = radians(calibration.b_start_deg)
+    theta = base + radians(arm_degrees)
+    return (calibration.arm_mm * (sin(theta) - sin(base)),
+            travel + calibration.arm_sign * calibration.arm_mm * (cos(theta) - cos(base)))
 
 
 def check_angles(angles, calibration):
@@ -99,9 +113,9 @@ def check_angles(angles, calibration):
 
 def _inverse(point, calibration):
     x, y = point
-    theta = asin(x / ARM_MM)
-    travel = y - ARM_MM * (1 - cos(theta))
-    return calibration.shafts(travel, degrees(theta))
+    theta = asin((x + calibration.x_offset) / calibration.arm_mm)
+    travel = y - calibration.arm_sign * calibration.arm_mm * (cos(theta) - cos(radians(calibration.b_start_deg)))
+    return calibration.shafts(travel, degrees(theta) - calibration.b_start_deg)
 
 
 def inverse(point, calibration):
@@ -110,7 +124,14 @@ def inverse(point, calibration):
     for axis, value in (("X", x), ("Y", y)):
         if not isfinite(value):
             raise ValueError(f"{axis} must be finite.")
-    max_x = ARM_MM * sin(radians(55 if calibration.shaft_bounds is not None else ARM_LIMIT_DEG))
+    max_x = calibration.arm_mm * sin(radians(55 if calibration.shaft_bounds is not None else ARM_LIMIT_DEG))
+    if calibration.b_start_deg:
+        span = -2 * calibration.x_offset
+        if not -EPSILON <= x <= span + EPSILON:
+            raise ValueError(f"X outside the workspace (0 to {span:.2f} mm).")
+        angles = _inverse((min(span, max(0, x)), y), calibration)
+        check_angles(angles, calibration)
+        return angles
     if abs(x) > max_x + EPSILON:
         raise ValueError(f"X is outside the model workspace (±{max_x:.2f} mm).")
     angles = _inverse((min(max(x, -max_x), max_x), y), calibration)
@@ -133,7 +154,7 @@ class WaypointError(ValueError):
         self.index = index
 
 
-def plan_path(start_angles, waypoints, calibration):
+def plan_path(start_angles, waypoints, calibration, *, approach=False):
     """Validate straight XY legs before any serial commands are sent."""
     measured = calibration.shaft_bounds is not None
     if measured:
@@ -149,9 +170,20 @@ def plan_path(start_angles, waypoints, calibration):
     last_angles = start_angles
     segments = []
     elapsed = 0
+    waypoints = tuple(waypoints)
+    spacing = 0.0
+    if measured and 0 < len(waypoints) < MAX_SEGMENTS:
+        # Reserve one rounded-up piece per leg.
+        points = (current, *waypoints)
+        total = sum(hypot(x-u, y-v) for (x,y),(u,v) in zip(points, points[1:]))
+        spacing = total / (MAX_SEGMENTS - len(waypoints))
     for index, target in enumerate(waypoints):
         try:
             target_angles = inverse(target, calibration)
+            travel = bool(approach and calibration.b_start_deg and index == 0)
+            if travel and all(abs(u-v) <= tol + EPSILON for u, v, tol in
+                              zip(start_angles, target_angles, SETTLE_TOLERANCES_DEG)):
+                continue
             dx, dy = target[0] - current[0], target[1] - current[1]
             length = hypot(dx, dy)
             if length <= EPSILON:
@@ -159,26 +191,46 @@ def plan_path(start_angles, waypoints, calibration):
             step_mm = LONG_LEG_STEP_MM if length > LONG_LEG_MM else SEGMENT_STEP_MM
             if measured and length > LONG_LEG_MM:
                 step_mm = 1.5  # A 40 mm square fits the 120-slot board queue at the original speeds.
-            pieces = ceil(length / step_mm)
+            pieces = ceil(length / max(step_mm, spacing))
             if len(segments) + pieces > MAX_SEGMENTS:
                 raise ValueError("The path exceeds 120 segments. Run it in shorter sections.")
-            # For the near-home branch, travel along an XY leg is concave. Check
-            # its interior maximum as well as the sampled endpoint positions.
-            if dx:
+            # Check the interior travel minimum (+A arm) or maximum (-A arm).
+            # Return with the pen raised along a monotone line in shaft space.
+            home = calibration.b_start_deg != 0 and index == 0 and target == (0, 0)
+            joint_move = home
+            if dx and not home:
                 slope = dy / dx
-                stationary_x = ARM_MM * slope / hypot(1.0, slope)
+                stationary_x = -calibration.arm_sign * calibration.arm_mm * slope / hypot(1.0, slope) - calibration.x_offset
                 fraction = (stationary_x - current[0]) / dx
                 if 0 < fraction < 1:
                     angles = _inverse((stationary_x, current[1] + fraction * dy), calibration)
-                    if measured:
+                    if travel:
+                        # A chord crossing the crescent needs a pen-up detour.
+                        # The joint limits form a convex rectangle.
+                        joint_move = any(v < lo-EPSILON or v > hi+EPSILON
+                                         for v, (lo, hi) in zip(angles, calibration.shaft_bounds))
+                    elif measured:
                         check_angles(angles, calibration)
                     else:
                         _check_leg_angles(angles, target_limits, last_angles)
+            # Stop at the first point even when the drawing continues straight.
+            checkpoint = True
+            if calibration.b_start_deg and index > 0:
+                for x, y in waypoints[index+1:]:
+                    ux, uy = x-target[0], y-target[1]
+                    if hypot(ux, uy) > EPSILON:
+                        checkpoint = (dx*ux + dy*uy <= 0 or
+                                      abs(dx*uy - dy*ux) > EPSILON*length*hypot(ux,uy))
+                        break
             for piece in range(1, pieces + 1):
                 fraction = piece / pieces
                 point = current[0] + fraction * dx, current[1] + fraction * dy
                 endpoint = piece == pieces
-                angles = target_angles if endpoint else _inverse(point, calibration)
+                if joint_move:
+                    angles = tuple((1-fraction)*u + fraction*v
+                                   for u,v in zip(start_angles, target_angles))
+                else:
+                    angles = target_angles if endpoint else _inverse(point, calibration)
                 if measured:
                     check_angles(angles, calibration)
                 else:
@@ -189,7 +241,7 @@ def plan_path(start_angles, waypoints, calibration):
                 elapsed += duration
                 if duration > MAX_SEGMENT_MS or elapsed > MAX_JOB_MS:
                     raise ValueError("The path exceeds the controller timing limits.")
-                segments.append(Segment(angles, duration, endpoint))
+                segments.append(Segment(angles, duration, endpoint and checkpoint, travel))
                 last_angles = angles
             current = target
         except ValueError as error:

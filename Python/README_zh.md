@@ -1,3 +1,5 @@
+**UNO R3 V5** · 请使用[四点标定与双轴最小位说明](../V5_QUICKSTART.md)。下文仅适用于旧 R4。
+
 # KEATS2 绘图仪软件
 
 [English](README.md)

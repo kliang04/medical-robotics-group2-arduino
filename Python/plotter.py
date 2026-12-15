@@ -8,10 +8,11 @@ import tkinter as tk
 from tkinter import filedialog, ttk
 
 import serial
+import canvas_v5
 from serial.tools import list_ports
 
 from kinematics import forward, plan_path
-from protocol import JOG_PULSES, INWARD_PULSE, JogDone, Session, center_jog_pulse
+from protocol import V5_JOG_PWM, JOG_PULSES, INWARD_PULSE, JogDone, Session, center_jog_pulse
 from run_log import (
     CSV_COLUMNS, RunRecord, SaveCsvDialog, degrees, read_record, replay_times, trajectory, unwrap,
 )
@@ -40,12 +41,18 @@ class CanvasGeometry:
     ox: float
     oy: float
     scale: float
+    turns: int = 0
+
+    @staticmethod
+    def rotate(x, y, turns):
+        return ((x,y), (y,-x), (-x,-y), (-y,x))[turns % 4]
 
     def to_pixels(self, x, y):
+        x, y = self.rotate(x, y, self.turns)
         return self.ox + x * self.scale, self.oy - y * self.scale
 
     def to_mm(self, x, y):
-        return (x - self.ox) / self.scale, (self.oy - y) / self.scale
+        return self.rotate((x-self.ox)/self.scale, (self.oy-y)/self.scale, -self.turns)
 
 
 BLUE = "#2165ba"
@@ -53,7 +60,13 @@ ORANGE = "#d46510"
 STOP_WARNING = "STOP unconfirmed · Unplug 12 V"
 
 
-def square_points(side):
+def square_points(side, model=None):
+    model = model or profiles.calibration(profiles.v5_default())
+    _, (_, y, _) = canvas_v5.workspace(model)
+    return ((0, y), (side, y), (side, y + side), (0, y + side), (0, y))
+
+
+def legacy_square_points(side):
     """Start and close at paper zero, at the midpoint of the first edge."""
     half = side / 2
     return ((0, 0), (half, 0), (half, side), (-half, side), (-half, 0), (0, 0))
@@ -81,6 +94,7 @@ class PlotterApp:
         self.experiment = "Canvas points"
         self.points = ()
         self.mapping = None
+        self.turns = 1
         self.pen_snapshot = None
         self.offline_profile = None
         self.mirror = [1, 1]
@@ -89,13 +103,14 @@ class PlotterApp:
         self.position = tk.StringVar(root, "Waiting for encoder feedback")
         self.diagnostic = tk.StringVar(root)
         try:
-            self.offline_profile = profiles.preview_profile(profile_path)
+            self.offline_profile = (profiles.preview_profile(profile_path or profiles.v5_path())
+                                    or (profiles.v5_default() if profile_path is None else None))
         except (OSError, ValueError) as error:
             self.diagnostic.set(error_text(error))
         self.port = tk.StringVar(root)
         self.assembly = tk.StringVar(root, "plotter")
         self.assembly.trace_add("write", self.assembly_changed)
-        root.title("Plotter · KEATS2")
+        root.title("Plotter · V5 · UNO R3")
         root.minsize(740, 540)
 
         connection = ttk.Frame(root, padding=8)
@@ -109,17 +124,26 @@ class PlotterApp:
         status_row = ttk.Frame(root, padding=(8, 0))
         status_row.pack(fill="x")
         ttk.Label(status_row, text="Status").pack(side="left", padx=(0, 8))
-        ttk.Label(status_row, textvariable=self.status).pack(side="left")
-        ttk.Label(root, textvariable=self.position, padding=(8, 4)).pack(anchor="w")
-        ttk.Label(root, textvariable=self.diagnostic, wraplength=720, padding=(8, 0)).pack(anchor="w")
+        # Reserve text rows in font units, independent of content and DPI.
+        for parent, variable, lines, pad in ((status_row, self.status, 1, 0),
+                                             (root, self.position, 1, 8),
+                                             (root, self.diagnostic, 2, 8)):
+            label = tk.Label(parent, textvariable=variable, height=lines, width=1,
+                             anchor="nw", justify="left", bd=0, padx=0, pady=0)
+            label.pack(fill="x", padx=pad, pady=4 if variable is self.position else 0)
+            if lines > 1:
+                label.bind("<Configure>", lambda event: event.widget.configure(
+                    wraplength=max(1, event.width - 2)))
 
         controls = ttk.Frame(root, padding=(8, 0))
         controls.pack(fill="x")
         self.jog_buttons, self.count_selectors = {}, {}
+        self.pwm_labels = {}
         for axis, options in JOG_PULSES.items():
             row = ttk.Frame(controls)
             row.pack(anchor="w")
-            ttk.Label(row, text=f"{axis} axis · {options[2][0]} PWM").pack(side="left")
+            self.pwm_labels[axis] = ttk.Label(row, text=f"{axis} axis · {V5_JOG_PWM[axis][0]} PWM")
+            self.pwm_labels[axis].pack(side="left")
             for direction in (-1, 1):
                 if direction == 1:
                     selector = ttk.Combobox(row, values=tuple(options), state="readonly", width=4)
@@ -143,48 +167,64 @@ class PlotterApp:
 
         binding = ttk.Frame(root, padding=(8, 0))
         binding.pack(fill="x")
-        self.reuse_button = self.button(binding, "Reuse at marks", lambda: self.wizard_action("reuse"))
-        self.paper_button = self.button(binding, "Change paper zero", lambda: self.wizard_action("begin_paper"))
+        self.reuse_button = self.button(binding, "Set Origin & Start", lambda: self.wizard_action("reuse"))
+        self.home_button = self.button(binding, "Return to Origin", self.return_home)
         self.recalibrate_button = self.button(binding, "Recalibrate assembly",
                                               lambda: self.wizard_action("begin_recalibration"))
-        self.teach = ttk.Frame(root, padding=(8, 4))
+        self.recalibrate_button.pack_configure(side="right")
+        calibration_row = ttk.Frame(root)
+        calibration_row.pack(fill="x")
+        self.teach = ttk.Frame(calibration_row, padding=(8, 4))
+        self.limit_row = ttk.Frame(self.teach)
+        self.limit_buttons, self.limit_counts = {}, {}
+        for kind, name in zip(profiles.MARKS[:4], ("A−","A+","B−","B+")):
+            button = self.button(self.limit_row, "Set " + name, lambda k=kind: self.mark(k))
+            button.configure(width=7)
+            self.limit_buttons[kind] = button
+            count = ttk.Label(self.limit_row, text="—", width=6, anchor="center")
+            count.pack(side="left")
+            self.limit_counts[kind] = count
         self.teach_button = self.button(self.teach, "", self.teach_step)
+        self.teach_button.configure(width=18)
         self.cancel_teach_button = self.button(self.teach, "Cancel", self.cancel_teaching)
-        self.assembly_frame = ttk.Frame(root, padding=(8, 4))
+        self.assembly_frame = ttk.Frame(calibration_row, padding=(8, 4))
         ttk.Label(self.assembly_frame, text="Assembly").pack(side="left", padx=(0, 4))
         self.assembly_entry = ttk.Entry(self.assembly_frame, textvariable=self.assembly, width=22)
         self.assembly_entry.pack(side="left")
+        calibration_row.configure(height=max(self.teach_button.winfo_reqheight(),
+                                             self.assembly_entry.winfo_reqheight()) + 8)
+        calibration_row.pack_propagate(False)
         self.setup = ttk.Frame(root, padding=(8, 4))
         self.setup.pack(fill="x")
-        ttk.Label(self.setup, text="Paper ↑ A (Y)   → B (X)").pack(side="left", padx=4)
+        self.view_label = ttk.Label(self.setup, text="View 90°", width=12)
+        self.view_label.pack(side="left", padx=4)
         experiments = ttk.Frame(root, padding=(8, 4))
         experiments.pack(fill="x")
-        for name in tuple(EXPERIMENTS)[1:]:
-            # Selecting or mirroring a preset only previews; Run is the sole start action.
+        self.legacy_buttons = [
             self.button(experiments, name, lambda name=name: self.select_experiment(name))
-        self.button(experiments, "Mirror X", lambda: self.flip(0))
-        self.button(experiments, "Mirror Y", lambda: self.flip(1))
-        self.button(experiments, "Preview", self.preview_path)
+            for name in tuple(EXPERIMENTS)[1:]]
+        self.legacy_buttons.extend((self.button(experiments, "Mirror X", lambda: self.flip(0)),
+                                    self.button(experiments, "Mirror Y", lambda: self.flip(1))))
+        self.rotate_button = self.button(experiments, "Rotate 90°", self.rotate_view)
+        self.preview_button = self.button(experiments, "Preview", self.preview_path)
+        self.legacy_view = None
         self.run_button = self.button(experiments, "Run", self.run_path)
-        custom = ttk.Frame(root, padding=(8, 0))
-        custom.pack(fill="x")
-        ttk.Label(custom, text="Square side (mm)").pack(side="left")
-        self.square_size = ttk.Combobox(custom, values=tuple(range(1, 41)), width=4, state="readonly")
-        self.square_size.pack(side="left", padx=4)
-        self.square_size.bind("<<ComboboxSelected>>", self.select_square)
-        self.button(custom, "Return to zero", self.select_origin)
-        ttk.Label(custom, text="Paper zero is the midpoint of the first edge.").pack(side="left")
+        self.square_button = self.button(self.setup, "Square test (40 mm)", self.select_square)
+        ttk.Label(self.setup, text="Lift pen before returning.").pack(side="left", padx=6)
+
         exports = ttk.Frame(root, padding=(8, 0))
         exports.pack(fill="x")
         self.button(exports, "Export CSV", self.export_csv)
         self.button(exports, "Replay CSV", self.load_csv)
-        ttk.Label(exports, text="Blue: planned     Orange: encoder estimate").pack(side="left", padx=12)
+        self.legacy_legend = ttk.Label(exports, text="Blue: planned     Orange: encoder estimate")
         self.undo_button = self.button(exports, "Undo point", lambda: self.edit_points(self.points[:-1]))
         self.clear_points_button = self.button(exports, "Clear points", lambda: self.edit_points(()))
-        self.canvas = tk.Canvas(root, background="white", highlightthickness=0)
-        self.canvas.pack(fill="both", expand=True, padx=8, pady=8)
+        self.viewport = ttk.Frame(root, height=380)
+        self.viewport.pack(fill="both", expand=True, padx=8, pady=8)
+        self.canvas = tk.Canvas(self.viewport, background="white", highlightthickness=0)
+        self.canvas.place(relx=.5, rely=.5, anchor="center")
         self.canvas.bind("<Button-1>", self.add_canvas_point)
-        self.canvas.bind("<Configure>", lambda event: self.draw())
+        self.viewport.bind("<Configure>", lambda event: self.draw())
         root.bind("<KeyPress>", self.key_press)
         root.bind("<KeyRelease>", self.key_release)
         root.bind("<FocusOut>", self.focus_out)
@@ -232,6 +272,7 @@ class PlotterApp:
         self.cancel_mark()
         self.held_jog = None
         self.ser = port
+        self.clear_fault_button.pack(side="left")
         self.session = Session(port, self.clock())
         self.wizard = TravelWizard(self.session, self.profile_path)
         self.assembly.set(self.wizard.assembly)
@@ -266,7 +307,8 @@ class PlotterApp:
             self.stop_unconfirmed = False
         self.set_status("Disconnected by operator" if confirmed else STOP_WARNING)
         try:
-            self.offline_profile = profiles.preview_profile(self.profile_path)
+            self.offline_profile = (profiles.preview_profile(self.profile_path or profiles.v5_path())
+                                    or (profiles.v5_default() if self.profile_path is None else None))
         except (OSError, ValueError) as error:
             self.offline_profile = None
             self.diagnostic.set(error_text(error))
@@ -372,6 +414,7 @@ class PlotterApp:
         if self.held_jog and self.held_jog.source == source:
             self.held_jog = None
             self.session.segment = None
+            self.session.release_jog(self.clock())
             self.set_status('Jog repeat stopped')
 
     def release_mouse_jog(self, event):
@@ -394,6 +437,13 @@ class PlotterApp:
         for event in events:
             if event.kind == "jog_done" and event.q == hold.q and event.gen == hold.generation:
                 _, _, step = center_jog_pulse(*hold.direction, hold.preset)
+                if self.session.v5:
+                    if event.data.final <= 0:
+                        self.held_jog = None
+                        self.show_message("No forward movement. Check clearance and wiring.")
+                        return
+                    hold.acknowledged = event.data
+                    continue
                 if event.data.why != "STEP" or event.reason or event.data.peak - step > hold.reserve_before:
                     self.held_jog = None
                     if event.reason == "POSITION_MISMATCH":
@@ -414,7 +464,7 @@ class PlotterApp:
             elif (hold.acknowledged and event.kind == "state" and
                   event.data.g == hold.generation and event.data is self.session.last_state):
                 ack = hold.acknowledged
-                if event.data.e != ack.e or event.data.raw != (ack.rA, ack.rB):
+                if not self.session.v5 and (event.data.e != ack.e or event.data.raw != (ack.rA, ack.rB)):
                     self.held_jog = None
                     self.set_status("Jog repeat stopped")
                     self.show_diagnostic("Jog reply and current position differ · Repeat stopped")
@@ -435,7 +485,7 @@ class PlotterApp:
         if (self.disconnect_pending or self.session.link_terminated or
                 self.session.generation != hold.generation or self.counts(hold.direction[0]) != hold.preset or
                 not state or state.g != hold.generation or not ack or
-                state.e != ack.e or state.raw != (ack.rA, ack.rB) or
+                (not self.session.v5 and (state.e != ack.e or state.raw != (ack.rA, ack.rB))) or
                 not self.wizard.can_jog(*hold.direction, now, preset=hold.preset) or
                 self.wizard.outside()):
             self.held_jog = None
@@ -471,8 +521,8 @@ class PlotterApp:
                 self.count_selectors[axis].current(0)
             label = f"{axis} axis · {pwm} PWM / {limit_ms} ms · {step} counts"
             self.display_probe = self.session.generation, q, label
-            self.diagnostic.set(f"{label} · Waiting for jog diagnostics")
-            self.diag_deadline = now + 3
+            self.diagnostic.set(label if self.session.v5 else f"{label} · Waiting for jog diagnostics")
+            self.diag_deadline = None if self.session.v5 else now + 3
             return q
 
     def show_diagnostic(self, message):
@@ -504,7 +554,7 @@ class PlotterApp:
             else:
                 self.set_status("Ready" if self.session.ready(self.clock()) else "Connected · Run unavailable")
         elif self.wizard.can_reuse(self.clock()):
-            self.set_status("Align both axes at their marks")
+            self.set_status("Jog to A min / B min" if self.session.v5 else "Align both axes at their marks")
         elif message.startswith("STOP confirmed"):
             self.set_status("STOP confirmed")
         else:
@@ -538,7 +588,7 @@ class PlotterApp:
         if self.mark_dialog or not wizard or not wizard.can_mark(kind, self.clock()):
             return
         self.held_jog = None
-        if kind == "ZERO":
+        if kind == "ZERO" or self.session.v5:
             self.teaching_options()
             self.wizard_action("mark", kind)
             return
@@ -549,7 +599,7 @@ class PlotterApp:
         dialog.title(MARK_LABELS[kind])
         dialog.transient(self.root)
         ttk.Label(dialog, padding=10, text=f"Current A {a} counts, B {b} counts. Confirm: {MARK_LABELS[kind]} here?"
-                  "\nThis limit can only move inward until the next board reset.").pack()
+                  "\nCheck clearance before recording this limit.").pack()
         def confirm():
             self.cancel_mark()
             state = self.session.last_state if self.session else None
@@ -573,10 +623,8 @@ class PlotterApp:
 
     def teach_step(self):
         wizard = self.wizard
-        if wizard.teaching and wizard.next_mark:
+        if not self.session.v5 and wizard.teaching and wizard.next_mark:
             self.mark(wizard.next_mark)
-        elif wizard.editing:
-            self.mark("ZERO")
         else:
             self.save_profile()
 
@@ -591,29 +639,32 @@ class PlotterApp:
     def select_experiment(self, name):
         if self.active_run:
             return
-        self.square_size.set("")
+        if name == "Exp 2: Square 2 mm" and profiles.corner(self.workspace_profile()):
+            return self.select_square(2)
         self.experiment = name
         self.points = EXPERIMENTS[name]
         self.mirror = [1, 1]
         self.preview_path()
 
+    def return_home(self):
+        self.select_origin()
+        if self.preview_valid(self.clock()):
+            self.run_path()
+
     def select_origin(self):
         if self.active_run:
             return
-        self.square_size.set("")
-        self.experiment = "Return to paper zero"
+        self.experiment = "Return to Origin"
         self.points = ((0, 0),)
         self.mirror = [1, 1]
         self.preview_path()
 
-    def select_square(self, event=None):
+    def select_square(self, side=40):
         if self.active_run:
             return
-        if self.square_size.current() < 0:
-            return
-        side = int(self.square_size.get())
         self.experiment = f"Square {side} mm"
-        self.points = square_points(side)
+        doc = self.workspace_profile()
+        self.points = square_points(side, profiles.calibration(doc)) if profiles.corner(doc) else legacy_square_points(side)
         self.mirror = [1, 1]
         self.preview_path()
 
@@ -630,21 +681,20 @@ class PlotterApp:
 
     def checked_plan(self, doc, start, points):
         model = profiles.calibration(doc)
-        segments = plan_path(start, points, model)
+        segments = plan_path(start, points, model, approach=self.experiment == "Canvas points" or self.experiment.startswith("Square "))
         for segment in segments:
             profiles.encoded_target(segment.angles, doc)
         return model, segments
 
     def paper_waypoints(self, points, *, canvas):
         mirrored = tuple((x * self.mirror[0], y * self.mirror[1]) for x, y in points)
-        return ((0, 0), *mirrored) if canvas and mirrored else mirrored
+        return ((0, 0), *mirrored) if canvas and mirrored and not profiles.corner(self.workspace_profile()) else mirrored
 
     def edit_points(self, points):
         if self.active_run:
             return
         self.experiment = "Canvas points"
         self.points = points
-        self.square_size.set("")
         self.preview = self.replay = None
         if points:
             x, y = self.paper_waypoints(points[-1:], canvas=False)[0]
@@ -652,6 +702,11 @@ class PlotterApp:
         else:
             self.diagnostic.set("Click the paper to add a point")
         self.update_controls(self.clock())
+        self.draw()
+
+    def rotate_view(self):
+        self.turns = (self.turns + 1) % 4
+        self.view_label.configure(text=f"View {self.turns*90}°")
         self.draw()
 
     def add_canvas_point(self, event):
@@ -669,7 +724,7 @@ class PlotterApp:
             start = (0, 0)
             if self.wizard and self.wizard.profile and self.wizard.anchor is not None:
                 raw = self.session.last_state.raw
-                start = profiles.shaft_angles(profiles.machine_counts(raw, self.wizard.anchor), doc["zero"])
+                start = profiles.shaft_angles(profiles.measured(profiles.machine_counts(raw, self.wizard.anchor), doc), doc["zero"])
             points = self.paper_waypoints(candidate, canvas=True)
             self.checked_plan(doc, start, points)
         except ValueError as error:
@@ -683,6 +738,10 @@ class PlotterApp:
 
     def snapshot(self):
         state = self.session.last_state
+        if self.session.v5 and self.wizard.anchor:
+            counts = profiles.machine_counts(state.raw, self.wizard.anchor)
+            if all(abs(v) <= j for v,j in zip(counts, profiles.JITTER)):
+                return state.b, state.g, state.id, self.wizard.anchor
         return state.b, state.g, state.id, state.e, state.raw
 
     def preview_path(self):
@@ -691,7 +750,8 @@ class PlotterApp:
         self.replay = None
         self.preview = None
         now = self.clock()
-        points = self.paper_waypoints(self.points, canvas=self.experiment == "Canvas points")
+        approach = self.experiment == "Canvas points" or (self.experiment.startswith("Square ") and profiles.corner(self.workspace_profile()))
+        points = self.paper_waypoints(self.points, canvas=approach)
         try:
             if not points:
                 raise ValueError("Click the paper to add a point")
@@ -701,7 +761,7 @@ class PlotterApp:
             if self.session and self.wizard and self.wizard.profile and self.session.ready(now):
                 doc = self.wizard.profile
                 raw = self.session.last_state.raw
-                start = profiles.shaft_angles(profiles.machine_counts(raw, self.wizard.anchor), doc["zero"])
+                start = profiles.shaft_angles(profiles.measured(profiles.machine_counts(raw, self.wizard.anchor), doc), doc["zero"])
                 model, segments = self.checked_plan(doc, start, points)
                 self.preview = (self.snapshot(), start, segments,
                                 [forward(start, model), *(forward(s.angles, model) for s in segments)])
@@ -709,10 +769,13 @@ class PlotterApp:
                     self.set_status("Already at target")
                 else:
                     note = ""
-                    if start != (0, 0):
+                    if profiles.corner(doc) and approach:
+                        if segments[0].approach:
+                            note = " · Dashed travel to first point. Lift pen for travel."
+                    elif start != (0, 0):
                         note = (" · Lift the pen before running the return" if len(points) == 1 else
-                                " · Dashed approach to paper zero. For a clean approach, lift the pen "
-                                "and run Return to zero separately.")
+                                " · Dashed approach to origin. For a clean approach, lift the pen "
+                                "and click Return to Origin separately.")
                     seconds = sum(s.duration_ms for s in segments) / 1000
                     self.set_status("Ready · Click Run")
                     self.diagnostic.set(f"{len(segments)} segments · {seconds:.1f} s planned{note}")
@@ -720,9 +783,12 @@ class PlotterApp:
                 raise ValueError("Run unavailable. Check READY and fresh feedback. At a limit, jog inward into the measured inner bounds and preview again.")
             else:
                 doc = self.workspace_profile()
+                plan = list(points)
                 if doc:
-                    self.checked_plan(doc, (0, 0), points)
-                self.preview = (None, None, (), list(points))
+                    model, segments = self.checked_plan(doc, (0, 0), points)
+                    if profiles.corner(doc):
+                        plan = [(0, 0), *(forward(s.angles, model) for s in segments)]
+                self.preview = (None, None, segments if profiles.corner(doc) else (), plan)
                 self.set_status("Coordinate preview")
         except ValueError as error:
             self.diagnostic.set(error_text(error))
@@ -860,6 +926,8 @@ class PlotterApp:
             elif event.kind == "error":
                 if self.session.link_terminated:
                     self.finish("LINK_WARNING", event.reason, event.now)
+                elif self.session.v5 and event.reason in ("LIMIT", "STALE", "HEARTBEAT", "TRACKING"):
+                    self.finish("STOP", event.reason, event.now)
                 elif event.reason != "EXPORT_ERROR":
                     record.add("EVENT", event.now, event="STOP", reason=event.reason)
         except (OSError, ValueError) as error:
@@ -881,6 +949,14 @@ class PlotterApp:
                 self.stop_unconfirmed = False
             previous_message = self.wizard.message
             self.wizard.events(events, now)
+            if any(e.kind == "hello" for e in events):
+                for axis, label in self.pwm_labels.items():
+                    pwm = V5_JOG_PWM[axis][0] if self.session.v5 else JOG_PULSES[axis][2][0]
+                    label.configure(text=f"{axis} axis · {pwm} PWM")
+            if self.session.v5 and any(e.kind == "hello" for e in events):
+                self.assembly.set(self.wizard.assembly)
+                self.clear_fault_button.pack_forget()
+                self.draw()
             if self.wizard.recalibrating or self.session.exceeded_guard_directions:
                 self.preview = None
             for event in events:
@@ -919,9 +995,9 @@ class PlotterApp:
             self.draw()
 
     def pen_state(self, now):
-        if self.wizard and self.wizard.profile and not self.session.link_terminated:
+        if self.wizard and (self.wizard.profile or self.session.v5) and not self.session.link_terminated:
             state = self.session.last_state
-            if (state and state.id == self.wizard.profile["revision"]
+            if (state and (not self.wizard.profile or state.id == self.wizard.profile["revision"])
                     and 0 <= now - state.now < .350):
                 return state
         return None
@@ -940,9 +1016,11 @@ class PlotterApp:
             if self.wizard.connected and self.wizard.outside():
                 for axis, sign in self.wizard.outside():
                     pwm, ms, step = INWARD_PULSE[axis]
+                    if self.session.v5:
+                        pwm = V5_JOG_PWM[axis][0]
                     ref += f" · Click {axis}{'+' if sign > 0 else '−'} inward retreat ({pwm} PWM, {ms} ms, {step} counts)"
-            self.position.set(f"A {counts[0]} counts / raw {state.rA} / {a:.2f}°   "
-                              f"B {counts[1]} counts / raw {state.rB} / {b:.2f}°   {ref}")
+            self.position.set(f"A {counts[0]} counts / raw {unwrap(state.rA, 0)} / {a:.2f}°   "
+                              f"B {counts[1]} counts / raw {unwrap(state.rB, 0)} / {b:.2f}°   {ref}")
         except ValueError as error:
             self.position.set(f"Position unavailable · {error_text(error)}")
 
@@ -960,32 +1038,55 @@ class PlotterApp:
             self.set_status("Connected · Run unavailable")
         for selector in self.count_selectors.values():
             selector.configure(state="readonly" if ready and wizard.fresh(now) else "disabled")
-        if wizard and wizard.recalibrating and not self.assembly_frame.winfo_manager():
-            self.assembly_frame.pack(fill="x", before=self.setup)
-        elif not (wizard and wizard.recalibrating):
+        legacy = bool(self.session and self.session.boot and not self.session.v5)
+        if self.legacy_view != legacy:
+            self.legacy_view = legacy
+            if legacy:
+                self.legacy_legend.pack(side="left", before=self.undo_button, padx=12)
+            else:
+                self.legacy_legend.pack_forget()
+            for widget in (*self.legacy_buttons, self.rotate_button):
+                widget.pack_forget()
+            for widget in (self.legacy_buttons if legacy else (self.rotate_button,)):
+                widget.pack(side="left", before=self.preview_button, padx=(0,4))
+            self.view_label.configure(text="Paper ↑ A (Y)   → B (X)" if legacy else f"View {self.turns*90}°",
+                                      width=0 if legacy else 12)
+        if wizard and wizard.recalibrating and legacy:
+            if not self.assembly_frame.winfo_manager():
+                self.assembly_frame.pack(side="right")
+        else:
             self.assembly_frame.pack_forget()
         flags = [(self.stop_button, self.session and not self.session.link_terminated),
                  (self.clear_fault_button, ready and self.session.can_clear_fault(now)),
                  (self.run_button, can_run),
 
                  (self.reuse_button, ready and wizard.can_reuse(now)),
+                 (self.home_button, ready and wizard.profile and not wizard.editing and self.session.ready(now)),
                  (self.recalibrate_button, ready and wizard.can_recalibrate(now)),
                  (self.assembly_entry, ready and wizard.recalibrating and wizard.fresh(now)),
-                 (self.paper_button, ready and wizard.profile and wizard.fresh(now)
-                  and not (wizard.editing or wizard.recalibrating) and not wizard.outside())]
-        next_mark = wizard.next_mark if wizard and wizard.teaching else None
-        if wizard and (wizard.teaching or wizard.editing or wizard.can_save(now)):
+                 ]
+        free = bool(wizard and wizard.teaching and self.session.v5)
+        if free:
+            if not self.limit_row.winfo_manager():
+                self.limit_row.pack(side="left", before=self.teach_button)
+            for i, (kind, button) in enumerate(self.limit_buttons.items()):
+                raw = wizard.marks.get(kind)
+                reading = profiles.sdiff(raw[i//2], 0) if raw is not None else "—"
+                self.limit_counts[kind].configure(text=str(reading))
+                flags.append((button, ready and wizard.can_mark(kind, now)))
+        else:
+            self.limit_row.pack_forget()
+        next_mark = wizard.next_mark if wizard and wizard.teaching and not free else None
+        if wizard and (wizard.teaching or wizard.can_save(now)):
             if not self.teach.winfo_manager():
-                self.teach.pack(fill="x", before=self.setup)
+                self.teach.pack(side="left")
             if next_mark:
                 step = profiles.MARKS.index(next_mark) + 1
-                label = ("A−", "A+", "B−", "B+", "Paper zero")[step - 1]
-                title, enabled = f"{step}/5 {label}", wizard.can_mark(next_mark, now)
-            elif wizard.editing:
-                title, enabled = MARK_LABELS["ZERO"], wizard.can_mark("ZERO", now)
+                label = ("A−", "A+", "B−", "B+", "Legacy reference")[step - 1]
+                title, enabled = f"{step}/{len(wizard.steps)} {label}", wizard.can_mark(next_mark, now)
             else:
                 title, enabled = "Save & apply", wizard.can_save(now)
-            self.teach_button.configure(text=title)
+            self.teach_button.configure(text=title, width=13 if free else 18)
             flags.extend(((self.teach_button, ready and enabled),
                           (self.cancel_teach_button, ready and wizard.candidate is None
                            and (wizard.teaching or wizard.editing))))
@@ -999,7 +1100,7 @@ class PlotterApp:
         if ready and wizard.fresh(now) and self.counts("B") == 20 and not wizard.outside():
             neg, pos = (self.session.jog_distance("B", direction, 20) for direction in (-1, 1))
             hint = f"B20 required visible clearance · B− at least {neg} counts · B+ at least {pos} counts · Release to stop repeating"
-        self.square_size.state(["disabled" if self.active_run else "!disabled"])
+        self.square_button.state(["disabled" if self.active_run else "!disabled"])
         self.jog_hint.configure(text=hint)
         for (ax,sgn), button in self.jog_buttons.items():
             inward = wizard and wizard.fresh(now) and (ax,sgn) in wizard.outside()
@@ -1076,8 +1177,41 @@ class PlotterApp:
                  and row.get("plan_y_mm") not in (None, "")])
         paths = trajectory(rows)
         canvas = self.canvas
-        width, height = canvas.winfo_width(), canvas.winfo_height()
+        width, height = self.viewport.winfo_width(), self.viewport.winfo_height()
+        if not self.viewport.winfo_ismapped():
+            width, height = canvas.winfo_width(), canvas.winfo_height()
         doc = self.workspace_profile()
+        pending = [(x * self.mirror[0], y * self.mirror[1]) for x, y in self.points] if (
+            self.experiment == "Canvas points" and not self.preview and not self.replay and not self.active_run) else []
+        full_paths = paths if rows is all_rows else trajectory(all_rows)
+        extent = [(0, 0), *plan, *pending, *(point for path in full_paths for point in path)]
+        if profiles.corner(doc):
+            model = profiles.calibration(doc)
+            state = self.pen_state(self.clock())
+            tip = travel = None
+            mode = "Live"
+            if self.replay:
+                mode = "CSV replay"
+                tip = paths[-1][-1] if paths else (plan[0] if plan else (0,0))
+            elif state:
+                anchor = self.wizard.anchor
+                if anchor is None:
+                    mode = "Relative to boot"
+                counts = profiles.machine_counts(state.raw, anchor or (0,0))
+                angles = profiles.shaft_angles(counts, doc["zero"])
+                travel = model.joints(angles)[0]
+                tip = forward(angles, model)
+            elif not self.session:
+                mode = "Offline preview"
+                tip = plan[0] if self.preview and self.preview[1] else (0,0)
+            split = canvas_v5.travel_end(plan, rows, self.preview, self.experiment,
+                                        self.paper_waypoints(self.points, canvas=False))
+            # Only a replay has a complete, fixed measured path to fit.
+            if not self.replay:
+                extent = [(0,0), *plan, *pending]
+            self.mapping = canvas_v5.render(canvas, CanvasGeometry, (width,height), model, tip,
+                                            plan, split, pending, paths, extent, mode, self.turns, travel)
+            return
         boundary = []
         if doc:
             model = profiles.calibration(doc)
@@ -1088,22 +1222,22 @@ class PlotterApp:
                     fraction = step / 64
                     boundary.append(forward((a + fraction * (end_a - a),
                                              b + fraction * (end_b - b)), model))
-        pending = [(x * self.mirror[0], y * self.mirror[1]) for x, y in self.points] if (
-            self.experiment == "Canvas points" and not self.preview and not self.replay and not self.active_run) else []
-        full_paths = paths if rows is all_rows else trajectory(all_rows)
-        extent = [(0, 0), *boundary, *plan, *pending, *(point for path in full_paths for point in path)]
         if doc:
             neutral_b = max(bmin, min(0, bmax))
             extent.extend(forward((a, neutral_b), model) for a in (amin, amax))
+        extent.extend(boundary)
         xs, ys = zip(*extent)
-        half_width = max(1, max(map(abs, xs)))
+        right = max(1, max(map(abs, xs)))
+        left = -right
         low, high = min(ys), max(1, max(ys))
-        scale = min(max(1, width - 48) / (2 * half_width), max(1, height - 48) / (high - low))
-        ox, oy = width / 2, height - 24 + low * scale
+        scale = min(max(1, width - 48) / max(1, right-left), max(1, height - 48) / (high - low))
+        canvas.place_configure(width=width, height=height)
+        ox = width / 2
+        oy = height - 24 + low * scale
         self.mapping = CanvasGeometry(ox, oy, scale)
         canvas.delete("all")
-        canvas.create_line(12, oy, width - 12, oy, fill="#aab4c1")
-        canvas.create_line(ox, 12, ox, height - 12, fill="#aab4c1")
+        canvas.create_line(12, oy, width - 12, oy, fill="#aab4c1", tags="axis_x")
+        canvas.create_line(ox, height - 12, ox, 12, fill="#aab4c1", tags="axis_y")
         canvas.create_text(width - 12, oy + 12, text="X mm", anchor="e")
         canvas.create_text(ox + 22, 12, text="Y mm")
         if boundary:
