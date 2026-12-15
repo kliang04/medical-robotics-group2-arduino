@@ -1,6 +1,8 @@
 # Group 2 drawing robot · V5
 
-The current build uses an **Arduino UNO R3** and a 55 mm pen arm. Start with the [V5 setup and calibration guide](V5_QUICKSTART.md) in English and Chinese. [中文版](README_zh.md)
+[Download V5.1 Final for Windows](https://github.com/kliang04/medical-robotics-group2-arduino/releases/tag/v5.1-final) · Plotter_GUI_50mm.exe or the full ZIP with source and firmware. The live display shows A travel in mm and B angle from centre in degrees.
+
+The current build uses an **Arduino UNO R3** and a 50 mm pen arm. Start with the [V5 setup and calibration guide](V5_QUICKSTART.md) in English and Chinese. [中文版](README_zh.md)
 
 | Component | Source |
 | --- | --- |

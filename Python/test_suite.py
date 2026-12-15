@@ -11,7 +11,7 @@ import canvas_v5
 from protocol import Session
 import travel_profile as profiles
 from kinematics import Calibration, forward, inverse, plan_path
-from plotter import PlotterApp, square_points
+from plotter import PlotterApp, live_units, square_points
 from run_log import unwrap
 
 
@@ -66,6 +66,48 @@ class FrameNoiseTests(unittest.TestCase):
 
 
 class DisplayTests(unittest.TestCase):
+    def test_live_units(self):
+        for span in (581, 426, 700):
+            doc = profiles.build_profile("B"*32, "V5", "PEN", (0,273,0,span), minimum_origin=True)
+            model = profiles.calibration(doc)
+            for b in (0, span//2, span):
+                result = live_units((0, 0), model, {}, None, (273, b))
+                self.assertIn("100.06 mm", result)
+                self.assertIn(f"{(b-span/2)*360/1494:+.2f}°", result)
+        marks = {"AMIN": (2**32-1, 0), "BMIN": (0, 2**32-290), "BMAX": (0, 291)}
+        self.assertIn("0.73 mm", live_units((1, 0), model, marks, None))
+        self.assertIn("-0.12°", live_units((1, 0), model, marks, None))
+        self.assertIn("+0.24°", live_units((1, 0), model, marks, 2**32-1))
+        self.assertEqual(live_units((1, 0), model, {}, None).count("—"), 2)
+        with self.assertRaises(ValueError):
+            live_units((0, 2**31), model, {}, 0)
+
+    @patch("plotter.list_ports.comports", return_value=[])
+    def test_manual_centre_is_local_and_expires(self, ports):
+        root = tk.Tk()
+        root.withdraw()
+        app = PlotterApp(root, clock=lambda: 1)
+        self.addCleanup(app.close)
+        self.addCleanup(setattr, app, "session", None)
+        self.addCleanup(setattr, app, "wizard", None)
+        state = SimpleNamespace(id=0, raw=(0, 2**32-1), rA=0, rB=2**32-1, now=1)
+        app.session = SimpleNamespace(last_state=state, v5=True, link_terminated=False)
+        app.wizard = SimpleNamespace(profile=None, original=profiles.v5_default(), marks={},
+                                     connected=True, outside=lambda: (), teaching=True,
+                                     fresh=lambda now: now-state.now < .350)
+        app.centre_button.invoke()
+        self.assertIn("+0.00°", app.units.get())
+        state.raw = (0, 1)
+        state.rB = 1
+        app.show_position()
+        self.assertIn("+0.48°", app.units.get())
+        self.assertEqual(app.wizard.marks, {})
+        state.now = .6
+        app.show_position()
+        app.centre_button.invoke()
+        self.assertIsNone(app.b_centre)
+        self.assertEqual(app.units.get(), "")
+
     @patch("plotter.list_ports.comports", return_value=[])
     def test_v5_position_and_layout(self, ports):
         root = tk.Tk()
@@ -84,15 +126,17 @@ class DisplayTests(unittest.TestCase):
                 self.assertNotIn("Blue: planned", widget.cget("text"))
 
         raw = (4294966938, 1)
-        state = SimpleNamespace(id=1, raw=raw, rA=raw[0], rB=raw[1])
-        app.session = SimpleNamespace(last_state=state, v5=True)
-        app.wizard = SimpleNamespace(profile={"revision": 1, "zero": (0, 0), "tool": "PEN"},
-                                     anchor=(4294966936, 4294967295), connected=False)
+        state = SimpleNamespace(id=1, raw=raw, rA=raw[0], rB=raw[1], now=app.clock())
+        app.session = SimpleNamespace(last_state=state, v5=True, link_terminated=False)
+        app.wizard = SimpleNamespace(profile=dict(profiles.v5_default(), revision=1),
+                                     anchor=(4294966936, 4294967295), connected=True,
+                                     outside=lambda: (), teaching=False)
         app.show_position()
         app.session = app.wizard = None
         root.update()
-        self.assertIn("A 2 counts / raw -358 /", app.position.get())
-        self.assertIn("B 2 counts / raw 1 /", app.position.get())
+        self.assertIn("A 2 counts / raw -358", app.position.get())
+        self.assertIn("B 2 counts / raw 1", app.position.get())
+        self.assertIn("-50.84°", app.units.get())
         self.assertEqual((state.rA, state.rB), raw)
         self.assertEqual(state.raw, raw)
         self.assertEqual([b.winfo_rooty() for b in buttons], before)
@@ -112,10 +156,11 @@ class DisplayTests(unittest.TestCase):
         self.assertAlmostEqual(lo, forward((a0, b1/2), model)[1])
         self.assertAlmostEqual(hi, forward((a1, b0), model)[1])
         self.assertGreater(lo, 0)
-        self.assertEqual(floor(min(width, hi-lo)), 57)
+        self.assertEqual(floor(min(width, hi-lo)), 59)
         with self.assertRaises(ValueError):
             plan_path((0,0), [(78,0)], model)
-        for side in (40, 57):
+        self.assertEqual(square_points(40, model)[0], (0, lo))
+        for side in (40, 59):
             corners = square_points(side, model)
             segments = plan_path((0,0), corners, model, approach=True)
             self.assertLessEqual(len(segments), 120)
@@ -151,7 +196,7 @@ class DisplayTests(unittest.TestCase):
             m = app.mapping
             self.assertEqual(m.turns, turns)
             arm = app.canvas.coords("arm")
-            self.assertAlmostEqual(dist(arm[:2], arm[2:])/m.scale, 55)
+            self.assertAlmostEqual(dist(arm[:2], arm[2:])/m.scale, 50)
             if turns == 1:
                 self.assertLess(arm[0], arm[2])
                 self.assertLess(app.canvas.coords("beam")[0], arm[2])

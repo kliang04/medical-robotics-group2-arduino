@@ -24,6 +24,36 @@ EXPERIMENTS = {
     "Exp 2: Square 2 mm": ((0, 0), (2, 0), (2, 2), (0, 2), (0, 0)),
 }
 JOG_KEYS = dict(Up=("A", 1), Down=("A", -1), Left=("B", -1), Right=("B", 1))
+
+
+def live_units(raw, model, marks, centre, counts=None):
+    """Display only. Keep odd spans at half-count precision, even across wrap."""
+    a = b = None
+    source = "centre"
+    if counts is not None:
+        a, b = model.joints(profiles.shaft_angles(counts))
+        b += model.b_start_deg
+    else:
+        if "AMIN" in marks:
+            da = profiles.sdiff(raw[0], marks["AMIN"][0])
+            a = model.joints(profiles.shaft_angles((da, 0)))[0]
+        if centre is not None:
+            db = profiles.sdiff(raw[1], centre)
+            source = "manual centre"
+        elif "BMIN" in marks and "BMAX" in marks:
+            lo = marks["BMIN"][1]
+            span = profiles.sdiff(marks["BMAX"][1], lo)
+            db = profiles.sdiff(raw[1], lo) - span / 2 if span > 0 else None
+            source = "midpoint"
+        else:
+            db = None
+        if db is not None:
+            b = model.joints(profiles.shaft_angles((0, db)))[1]
+    travel = "—" if a is None else f"{a:.2f}"
+    angle = "—" if b is None else f"{b:+.2f}"
+    return f"A from A− {travel:>7} mm   B from {source:<13} {angle:>7}°"
+
+
 @dataclass
 class HeldJog:
     source: object
@@ -101,6 +131,8 @@ class PlotterApp:
         self.stop_unconfirmed = False
         self.status = tk.StringVar(root, "Disconnected")
         self.position = tk.StringVar(root, "Waiting for encoder feedback")
+        self.units = tk.StringVar(root)
+        self.b_centre = None
         self.diagnostic = tk.StringVar(root)
         try:
             self.offline_profile = (profiles.preview_profile(profile_path or profiles.v5_path())
@@ -124,6 +156,15 @@ class PlotterApp:
         status_row = ttk.Frame(root, padding=(8, 0))
         status_row.pack(fill="x")
         ttk.Label(status_row, text="Status").pack(side="left", padx=(0, 8))
+        readout = ttk.Frame(root, padding=(8, 0))
+        readout.pack(fill="x")
+        self.centre_button = self.button(readout, "Set B centre", self.set_b_centre)
+        self.centre_button.pack_forget()
+        unit_label = ttk.Label(readout, textvariable=self.units, font=("Consolas", 11, "bold"), width=1)
+        unit_label.pack(side="left", fill="x", expand=True)
+        readout.configure(height=max(self.centre_button.winfo_reqheight(),
+                                     unit_label.winfo_reqheight()))
+        readout.pack_propagate(False)
         # Reserve text rows in font units, independent of content and DPI.
         for parent, variable, lines, pad in ((status_row, self.status, 1, 0),
                                              (root, self.position, 1, 8),
@@ -303,6 +344,8 @@ class PlotterApp:
         self.ser = self.session = self.wizard = self.preview = None
         self.disconnect_pending = False
         self.position.set("Waiting for encoder feedback")
+        self.b_centre = None
+        self.units.set("")
         if confirmed:
             self.stop_unconfirmed = False
         self.set_status("Disconnected by operator" if confirmed else STOP_WARNING)
@@ -884,6 +927,7 @@ class PlotterApp:
                         f"sample={'window_end' if window else 'settled'}"),
             ))
         elif event.kind == "calibration_started":
+            self.b_centre = None
             self.display_probe = self.diag_deadline = None
             self.diagnostic.set("")
         elif event.kind == "fault_cleared":
@@ -1002,16 +1046,37 @@ class PlotterApp:
                 return state
         return None
 
+    def set_b_centre(self):
+        if (self.wizard and self.session.v5 and self.wizard.teaching
+                and not self.disconnect_pending and not self.held_jog
+                and self.wizard.fresh(self.clock())):
+            self.b_centre = self.session.last_state.raw[1]
+            self.show_position()
+
     def show_position(self):
         state = self.session.last_state
+        if self.session.v5 and (not state or not self.wizard.connected or self.disconnect_pending
+                                or self.session.link_terminated or not 0 <= self.clock() - state.now < .350):
+            self.b_centre = None
+            self.units.set("")
+            self.position.set("Waiting for fresh encoder feedback")
+            return
         if not state:
             return
+        if not self.wizard.teaching:
+            self.b_centre = None
         doc = self.wizard.profile
         anchored = doc is not None and doc["revision"] == state.id
         anchor = self.wizard.anchor if anchored else (0, 0)
         try:
             counts = profiles.machine_counts(state.raw, anchor)
-            a, b = profiles.shaft_angles(counts, doc["zero"] if anchored else (0, 0))
+            if self.session.v5:
+                model = profiles.calibration(self.workspace_profile() or profiles.v5_default())
+                marks = self.wizard.marks if self.wizard.teaching else {}
+                self.units.set(live_units(state.raw, model, marks, self.b_centre, counts if anchored else None))
+                a = b = ""
+            else:
+                a, b = (f"/ {v:.2f}°" for v in profiles.shaft_angles(counts, doc["zero"] if anchored else (0, 0)))
             ref = f"Paper workspace · {doc['tool']}" if anchored else "Unreferenced / relative to this boot"
             if self.wizard.connected and self.wizard.outside():
                 for axis, sign in self.wizard.outside():
@@ -1019,9 +1084,10 @@ class PlotterApp:
                     if self.session.v5:
                         pwm = V5_JOG_PWM[axis][0]
                     ref += f" · Click {axis}{'+' if sign > 0 else '−'} inward retreat ({pwm} PWM, {ms} ms, {step} counts)"
-            self.position.set(f"A {counts[0]} counts / raw {unwrap(state.rA, 0)} / {a:.2f}°   "
-                              f"B {counts[1]} counts / raw {unwrap(state.rB, 0)} / {b:.2f}°   {ref}")
+            self.position.set(f"A {counts[0]} counts / raw {unwrap(state.rA, 0)} {a}   "
+                              f"B {counts[1]} counts / raw {unwrap(state.rB, 0)} {b}   {ref}")
         except ValueError as error:
+            self.units.set("")
             self.position.set(f"Position unavailable · {error_text(error)}")
 
     def update_controls(self, now):
@@ -1067,14 +1133,22 @@ class PlotterApp:
                  ]
         free = bool(wizard and wizard.teaching and self.session.v5)
         if free:
+            if not self.centre_button.winfo_manager():
+                self.centre_button.pack(side="right")
+            flags.append((self.centre_button, ready and not self.held_jog and not self.disconnect_pending
+                          and wizard.fresh(now)))
             if not self.limit_row.winfo_manager():
                 self.limit_row.pack(side="left", before=self.teach_button)
             for i, (kind, button) in enumerate(self.limit_buttons.items()):
                 raw = wizard.marks.get(kind)
-                reading = profiles.sdiff(raw[i//2], 0) if raw is not None else "—"
+                reading = unwrap(raw[i//2], 0) if raw is not None else "—"
                 self.limit_counts[kind].configure(text=str(reading))
                 flags.append((button, ready and wizard.can_mark(kind, now)))
         else:
+            if self.b_centre is not None:
+                self.b_centre = None
+                self.units.set("")
+            self.centre_button.pack_forget()
             self.limit_row.pack_forget()
         next_mark = wizard.next_mark if wizard and wizard.teaching and not free else None
         if wizard and (wizard.teaching or wizard.can_save(now)):

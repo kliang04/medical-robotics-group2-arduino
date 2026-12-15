@@ -1,6 +1,8 @@
 # 第二组绘图机器人 · V5
 
-当前使用 Arduino UNO R3 和 55 mm 笔臂。请先阅读 [V5 上机与四点标定说明](V5_QUICKSTART.md)。
+[下载 V5.1 Final](https://github.com/kliang04/medical-robotics-group2-arduino/releases/tag/v5.1-final) · 可选独立 Windows 程序或含源码与固件的完整 ZIP。界面实时显示 A 轴位移和 B 轴相对中位角度。
+
+当前使用 Arduino UNO R3 和 50 mm 笔臂。请先阅读 [V5 上机与四点标定说明](V5_QUICKSTART.md)。
 
 - [主控固件](Arduino/PlotterV5/PlotterV5.ino) 和 [控制器](Arduino/PlotterV5/Controller.h)
 - [Python 界面](Python/plotter.py) 和 [画布](Python/canvas_v5.py)

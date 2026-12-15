@@ -151,6 +151,6 @@ def render(c, geometry, size, model, tip, plan, split, pending, paths, extent, m
         label(x+39, y+200, "Pen tip")
     else:
         label(width/2, 10, "Reachable workspace   ·   Paper +X / +Y", anchor="center")
-        label(width/2, 29, "– – Travel    ━ Drawing    ·    55 mm arm", ink, "center")
+        label(width/2, 29, f"– – Travel    ━ Drawing    ·    {model.arm_mm:g} mm arm", ink, "center")
     return m
 

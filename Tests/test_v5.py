@@ -314,7 +314,7 @@ class V5(unittest.TestCase):
                 self.assertEqual(app.mapping,m)
                 self.assertEqual([c.coords(tag) for tag in fixed], before)
                 arm = c.coords("arm")
-                self.assertAlmostEqual(dist(arm[:2],arm[2:])/m.scale,55)
+                self.assertAlmostEqual(dist(arm[:2],arm[2:])/m.scale,50)
                 if delta == 1191:
                     self.assertEqual(app.session.last_state.raw,(0,1191))
                     self.assertNotEqual(c.coords("pen"),pen)
@@ -564,7 +564,7 @@ class V5(unittest.TestCase):
             self.assertAlmostEqual(inverse(xy,model)[1],angles[1])
         self.assertAlmostEqual(forward((0,0),model)[0],0)
         self.assertGreater(forward(profiles.shaft_angles((0,213)),model)[1],0)
-        self.assertAlmostEqual(forward(profiles.shaft_angles((0,426)),model)[0],85.88,places=2)
+        self.assertAlmostEqual(forward(profiles.shaft_angles((0,426)),model)[0],78.07,places=2)
 
     def test_workspace_and_live_arm(self):
         self.connect()
@@ -578,7 +578,7 @@ class V5(unittest.TestCase):
         m = app.mapping
         model = profiles.calibration(app.workspace_profile())
         arm = c.coords("arm")
-        self.assertAlmostEqual(dist(arm[:2],arm[2:])/m.scale,55)
+        self.assertAlmostEqual(dist(arm[:2],arm[2:])/m.scale,50)
         self.assertEqual(c.itemcget("pen","fill"),"#dc2626")
         self.assertTrue(c.find_withtag("beam") and c.find_withtag("pivot"))
         self.assertEqual(arm[2:],list(m.to_pixels(*forward(profiles.shaft_angles((21,49)),model))))
@@ -695,10 +695,10 @@ class V5(unittest.TestCase):
 
     def test_long_square(self):
         model = profiles.calibration(profiles.v5_default())
-        self.assertEqual(model.arm_mm, 55.0)
+        self.assertEqual(model.arm_mm, 50.0)
         with self.assertRaises(ValueError):
-            plan_path((0,0), square_points(58), model)
-        legs = square_points(57)
+            plan_path((0,0), square_points(60), model)
+        legs = square_points(59)
         result = plan_path((0,0),legs,model,approach=True)
         self.assertLessEqual(len(result),120)
         self.assertEqual(len([s for s in result if s.endpoint]),5)

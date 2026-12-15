@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from math import asin, ceil, cos, degrees, floor, hypot, isfinite, pi, radians, sin
 
 ARM_MM = 50.0  # Legacy models
-V5_ARM_MM = 55.0
+V5_ARM_MM = 50.0
 A_MM_PER_DEG = 10.5 * pi / 180.0
 TRAVEL_MM = 12.0
 ARM_LIMIT_DEG = 12.0
