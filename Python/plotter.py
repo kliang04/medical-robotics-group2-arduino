@@ -142,7 +142,7 @@ class PlotterApp:
         self.port = tk.StringVar(root)
         self.assembly = tk.StringVar(root, "plotter")
         self.assembly.trace_add("write", self.assembly_changed)
-        root.title("Plotter · V4 Reference · UNO R3")
+        root.title("Plotter · V4")
         root.minsize(740, 540)
 
         connection = ttk.Frame(root, padding=8)
