@@ -2,7 +2,7 @@
 import argparse
 import csv
 from dataclasses import dataclass
-from math import cos, degrees, dist, hypot, radians, sin
+from math import cos, degrees, dist, hypot, sin
 from pathlib import Path
 from time import perf_counter_ns
 
@@ -52,16 +52,18 @@ def dls(target, calibration, bounds):
         if step == MAX_STEPS:
             break
         s, phi = calibration.joints(angles)
-        theta = radians(calibration.b_start_deg + phi)
-        # J = [[0, cos(theta)], [1, -arm_sign*sin(theta)]]. Solve the regularised normal equations.
-        cross = -calibration.arm_sign * sin(theta)
+        theta = calibration.theta(phi)
+        # J(d, theta) = [[0, -r*sin(theta)], [1, r*cos(theta)]].
+        # Divide column two by r for arc length and reflect legacy Y offsets.
+        cross = calibration.arm_sign * cos(theta)
         diag = 1 + DAMPING ** 2
         det = diag * diag - cross * cross
-        rhs2 = cos(theta) * ex + cross * ey
+        rhs2 = -sin(theta) * ex + cross * ey
         ds = (diag * ey - cross * rhs2) / det
         darc = (diag * rhs2 - cross * ey) / det
         scale = max(1.0, hypot(ds, darc) / 2.0)
-        trial = calibration.shafts(s + ds / scale, phi + degrees(darc / scale / calibration.arm_mm))
+        # A positive CCW arc decreases the clockwise GUI angle.
+        trial = calibration.shafts(s + ds / scale, phi - degrees(darc / scale / calibration.arm_mm))
         next_angles = tuple(clip(a, bound) for a, bound in zip(trial, bounds))
         if dist(next_angles, angles) <= 1e-12:
             return Result(angles, step + 1, error, "limited")

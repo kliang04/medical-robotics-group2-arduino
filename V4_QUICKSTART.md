@@ -39,3 +39,17 @@ With the 50.0 mm pen arm and default limits, the lateral span is 78.07 mm. The 4
 ## Tests
 
 Use Python 3.12 with Tk, pyserial 3.5 and a C++17 compiler (g++ or CXX set to its full path). From Python run python -m unittest test_suite. From the package root compile with arduino-cli compile --fqbn arduino:avr:uno Arduino/PlotterV5.
+
+## V4 arm angle and coordinates
+
+Measure θ counterclockwise from +X. When the arm points along +Y, θ is 90° and the GUI reads 0°. A positive B jog reduces θ. The GUI continues to show clockwise displacement β from centre, so θ = 90° − β. The internal trigonometric functions take radians.
+
+For a bar at X = 40 mm, a 50 mm arm and bar travel d from A−, the tip lies at X = 40 + r cos θ and Y = d + r sin θ. The reference for Y is the pivot at d = 0. The value 40 is a translation for the diagram, not a calibration constant.
+
+The GUI uses the starting tip as its origin. Subtract (40 + r cos θ₀, r sin θ₀) to obtain (x, y). At B−, θ₀ is 90° plus half the taught angular span. For example, with θ₀ = 150°, θ = 60° and d = 20 mm, the same tip has coordinates (65.0, 63.3) mm in the diagram and (68.3, 38.3) mm on the GUI.
+
+The planner solves θ = acos(x/r + cos θ₀) and d = y − r(sin θ − sin θ₀) on the upper semicircle. Both joint limits still apply. For (d, θ) in mm and radians, the Jacobian rows are [0, −r sin θ] and [1, r cos θ]. Its determinant r sin θ vanishes at 0° and 180°. The offline damped least-squares comparison scales the angular column by 1/r for arc length.
+
+## V4 角度与坐标
+
+讲义角 θ 从 +X 逆时针量起。GUI 显示从中位顺时针量的 β，因此 θ = 90° − β。B+ 时 θ 变小。两轴最小位的笔尖仍是 GUI 原点，示意图的 40 mm 偏移会在坐标相减时抵消。原有标定、控制器和电机指令单位保持不变。

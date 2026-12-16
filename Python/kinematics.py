@@ -1,7 +1,7 @@
-"""Redone V3 kinematics and bounded Cartesian path planning."""
+"""V4 prismatic-rotary kinematics and bounded Cartesian path planning."""
 
 from dataclasses import dataclass
-from math import asin, ceil, cos, degrees, floor, hypot, isfinite, pi, radians, sin
+from math import acos, atan2, ceil, cos, degrees, floor, hypot, isfinite, pi, radians, sin
 
 ARM_MM = 50.0  # Legacy models
 V5_ARM_MM = 50.0
@@ -38,8 +38,23 @@ class Calibration:
     arm_sign: int = -1  # Direction from pivot to tip along A at neutral.
 
     @property
+    def theta0(self):
+        """Physical angle in radians CCW from +X at the taught tip origin."""
+        return radians(90.0 - self.b_start_deg)
+
+    def theta(self, arm_degrees):
+        """The GUI and stored profiles count positive arm motion clockwise."""
+        return self.theta0 - radians(arm_degrees)
+
+    @property
     def x_offset(self):
         return self.arm_mm * sin(radians(self.b_start_deg))
+
+    @property
+    def sin_theta0(self):
+        # Evaluate the complement directly from the profile. Even one ulp at
+        # the workspace edge can change ceil(length / step) in the planner.
+        return cos(radians(self.b_start_deg))
 
     def __post_init__(self):
         if self.arm_sign not in (-1, 1):
@@ -84,13 +99,25 @@ def measured_start_limit(axis, target_limit):
     return max(target_limit, boundary_count * step)
 
 
+def paper_position(d, theta, r):
+    """Ava's paper frame (mm), with the rack at x=40 and theta in radians."""
+    return 40.0 + r * cos(theta), d + r * sin(theta)
+
+
 def forward(angles, calibration):
-    """Estimate paper X and Y in mm, with the manually referenced tip at (0, 0)."""
+    """Subtract paper_position(0, theta0, r) before rounding either position."""
     travel, arm_degrees = calibration.joints(angles)
-    base = radians(calibration.b_start_deg)
-    theta = base + radians(arm_degrees)
-    return (calibration.arm_mm * (sin(theta) - sin(base)),
-            travel + calibration.arm_sign * calibration.arm_mm * (cos(theta) - cos(base)))
+    if arm_degrees == 0:
+        return 0.0, travel
+    if arm_degrees == -2 * calibration.b_start_deg:
+        return -2 * calibration.x_offset, travel
+    theta = calibration.theta(arm_degrees)
+    base = calibration.theta0
+    # The 40 mm translation cancels. Older centre-zero profiles reflect Y.
+    # At centre zero evaluate cos(pi/2 - phi) directly as sin(phi).
+    dx = cos(theta) - cos(base) if calibration.b_start_deg else sin(radians(arm_degrees))
+    return (calibration.arm_mm * dx,
+            travel + calibration.arm_sign * calibration.arm_mm * (sin(theta) - calibration.sin_theta0))
 
 
 def check_angles(angles, calibration):
@@ -113,9 +140,17 @@ def check_angles(angles, calibration):
 
 def _inverse(point, calibration):
     x, y = point
-    theta = asin((x + calibration.x_offset) / calibration.arm_mm)
-    travel = y - calibration.arm_sign * calibration.arm_mm * (cos(theta) - cos(radians(calibration.b_start_deg)))
-    return calibration.shafts(travel, degrees(theta) - calibration.b_start_deg)
+    if calibration.b_start_deg and x == -2 * calibration.x_offset:
+        return calibration.shafts(y, -2 * calibration.b_start_deg)
+    # acos selects the upper semicircle.
+    ratio = (x + calibration.x_offset) / calibration.arm_mm
+    theta = acos(max(-1.0, min(1.0, ratio)))
+    # Both taught endpoints have the same height.
+    dy = 0.0 if x == 0 else sin(theta) - calibration.sin_theta0
+    travel = y - calibration.arm_sign * calibration.arm_mm * dy
+    # Recover 90° - theta without cancellation at the centre of the sweep.
+    gui_deg = degrees(atan2(ratio, sin(theta)))
+    return calibration.shafts(travel, gui_deg - calibration.b_start_deg)
 
 
 def inverse(point, calibration):
