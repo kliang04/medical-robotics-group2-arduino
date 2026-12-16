@@ -1,4 +1,4 @@
-**UNO R3 V4 Final** · 请使用[四点标定与双轴最小位说明](../V4_QUICKSTART.md)。下文仅适用于旧 R4。
+**UNO R3 V4 Reference** · 请使用[四点标定与中位设参考说明](../V4_QUICKSTART.md)。下文仅适用于旧 R4。
 
 # KEATS2 绘图仪软件
 

@@ -1250,6 +1250,21 @@ def v5_path():
     return default_profile_path().with_name("travel-profile.v5-min.json")
 
 
+TAUGHT_WITNESS = ("A minimum (four marks)", "B minimum (four marks)")
+
+
+def measured_travel(doc):
+    # Earlier GUIs also persisted the unmeasured 213/426 preview on REUSE.
+    return corner(doc) and (doc["bounds"] != [0, 213, 0, 426]
+                            or tuple(doc["frame"]["witness"]) == TAUGHT_WITNESS)
+
+
+def centre_anchor(raw, doc):
+    if not measured_travel(doc):
+        raise ValueError("Recalibrate all four limits first.")
+    return raw[0], (raw[1] - doc["bounds"][3] // 2) & 0xffffffff
+
+
 def v5_default():
     # Safe command endpoints. The 426-count sweep is symmetric about B neutral.
     return build_profile("0"*31+"3", "V5", "PEN", (0,213,0,426), minimum_origin=True)

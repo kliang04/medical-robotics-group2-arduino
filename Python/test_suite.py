@@ -117,7 +117,7 @@ class DisplayTests(unittest.TestCase):
         self.addCleanup(app.close)
         root.deiconify()
         root.update()
-        buttons = (*app.jog_buttons.values(), app.reuse_button, app.home_button,
+        buttons = (*app.jog_buttons.values(), app.reference_button, app.home_button,
                    app.square_button, app.run_button, app.undo_button, app.clear_points_button)
         before = [b.winfo_rooty() for b in buttons]
         self.assertTrue(all(b.winfo_ismapped() for b in buttons))

@@ -88,7 +88,10 @@ class V5(unittest.TestCase):
                 return
         self.fail("pending input")
 
-    def connect(self):
+    def connect(self, measured=True):
+        if measured and not profiles.v5_path().exists():
+            profiles.save(profiles.build_profile("B"*32, "sim", "PEN", (0,213,0,426),
+                          minimum_origin=True, witness=profiles.TAUGHT_WITNESS), profiles.v5_path())
         self.app.attach(self.port)
         self.tick(1700)
         self.assertFalse(self.port.tx)
@@ -99,9 +102,103 @@ class V5(unittest.TestCase):
         self.assertTrue(all(b.instate(["!disabled"]) for b in self.app.jog_buttons.values()))
 
     def origin(self):
-        self.app.reuse_button.invoke()
+        # Simulate alignment at B centre, then restore the fixture at B min.
+        half = self.app.wizard.original["bounds"][3] // 2
+        self.tick(60, 0, half)
+        self.app.reference_button.invoke()
+        self.app.confirm_reference.invoke()
+        self.tick()
+        self.tick(60, 0, -half)
+        self.assertTrue(self.app.session.ready(self.now), self.app.diagnostic.get())
+
+    def test_reference_requires_measured_travel(self):
+        self.connect(measured=False)
+        self.assertTrue(self.app.reference_button.instate(["disabled"]))
+        self.assertFalse(hasattr(self.app, "reuse_button"))
+        self.assertTrue(self.app.recalibrate_button.instate(["!disabled"]))
+        self.assertFalse(profiles.v5_path().exists())
+        self.assertFalse(profiles.measured_travel(profiles.v5_default()))
+
+    def test_reference_rejects_persisted_default(self):
+        profiles.save(profiles.v5_default(), profiles.v5_path())
+        self.connect()
+        self.assertFalse(self.app.wizard.can_reuse(self.now))
+        self.assertIn("four limits", self.app.diagnostic.get())
+
+    def test_reference_cancel_and_stale(self):
+        self.connect()
+        self.app.reference_button.invoke()
+        self.app.cancel_mark()
+        self.app.reference_button.invoke()
+        self.tick(60, 0, 1)
+        self.app.confirm_reference.invoke()
+        self.assertFalse(any(x.startswith(b"CFG,") for x in self.port.tx))
+        self.assertFalse(self.app.session.ready(self.now))
+        self.assertEqual(self.port.pwm, (0,0))
+
+    def test_reference_odd_wrap_and_stop(self):
+        doc = profiles.build_profile("B"*32, "sim", "PEN", (0,190,0,425), minimum_origin=True)
+        profiles.save(doc, profiles.v5_path())
+        self.connect()
+        self.tick(60,-1,2)
+        before = len(self.port.tx)
+        self.app.reference_button.invoke()
+        self.app.confirm_reference.invoke()
         self.tick()
         self.assertTrue(self.app.session.ready(self.now), self.app.diagnostic.get())
+        self.assertEqual(self.app.wizard.anchor,(2**32-1,2**32-210))
+        self.assertIn("0.00 mm",self.app.units.get())
+        self.assertIn("-0.12°",self.app.units.get())
+        self.assertEqual(len(self.port.tx),before+1)
+        self.assertIn(b",CENTER,",self.port.tx[-1])
+        self.assertEqual(self.port.pwm,(0,0))
+        self.app.stop()
+        self.tick()
+        self.assertIsNone(self.app.wizard.anchor)
+        self.assertFalse(self.app.session.ready(self.now))
+        self.assertTrue(self.app.home_button.instate(["disabled"]))
+
+    def test_reference_even_and_return(self):
+        self.connect()
+        self.app.reference_button.invoke()
+        self.app.confirm_reference.invoke()
+        self.tick()
+        self.assertEqual(self.app.wizard.anchor,(0,2**32-213))
+        self.assertIn("0.00°",self.app.units.get())
+        self.run_and_finish(home=True)
+        a,b = profiles.machine_counts(self.app.session.last_state.raw,self.app.wizard.anchor)
+        self.assertLessEqual(abs(a),1)
+        self.assertLessEqual(abs(b),2)
+
+    def test_reference_old_board(self):
+        read = self.port.read
+        self.port.read = lambda n: read(n).replace(b"KEATS2V5CENTER",b"KEATS2V5MIN")
+        self.connect()
+        self.assertIn("Old firmware",self.app.diagnostic.get())
+        self.assertTrue(self.app.reference_button.instate(["disabled"]))
+        self.app.reference()
+        self.assertIsNone(self.app.mark_dialog)
+        self.assertIn("Upgrade", self.app.diagnostic.get())
+        self.assertFalse(hasattr(self.app, "reuse_button"))
+        self.app.wizard_action("reuse")
+        self.app.wizard_action("reuse", centre=True)
+        self.tick()
+        self.assertFalse(any(x.startswith(b"CFG,") for x in self.port.tx))
+        self.assertIsNone(self.app.wizard.anchor)
+        self.assertEqual(self.port.pwm, (0, 0))
+
+    def test_reference_mismatch_rejected_on_both_sides(self):
+        self.connect()
+        s = self.app.session
+        doc = self.app.wizard.original
+        for q,anchor in enumerate(((1,2**32-213),(0,0),(0,2**32-212)),1):
+            with self.assertRaises(ValueError):
+                s.configure("CENTER",doc,anchor,self.now,epoch=s.last_state.e)
+            fields = ("CFG",s.boot,s.last_state.g,q,s.last_state.e,"CENTER",*profiles.wire_payload(doc,anchor))
+            self.port.command(",".join(map(str,fields)))
+            self.assertIn(b",CFG,STALE",self.port.rx)
+            self.port.rx = b""
+            self.assertEqual(self.port.pwm,(0,0))
 
     def test_jog_origin_coast_limit_and_return(self):
         profiles.save(profiles.build_profile("B"*32, "old", "PEN", (-5,5,-20,20)),
@@ -139,7 +236,7 @@ class V5(unittest.TestCase):
         root.attributes("-alpha", 0)
         root.deiconify()
         root.update()
-        buttons = (*app.jog_buttons.values(), app.reuse_button, app.home_button,
+        buttons = (*app.jog_buttons.values(), app.reference_button, app.home_button,
                    app.square_button, app.run_button)
         def positions():
             root.update()
@@ -276,7 +373,7 @@ class V5(unittest.TestCase):
         root.geometry("960x890")
         root.deiconify()
         root.update()
-        buttons = (*app.jog_buttons.values(), app.reuse_button, app.home_button,
+        buttons = (*app.jog_buttons.values(), app.reference_button, app.home_button,
                    app.square_button, app.rotate_button, app.run_button)
         def positions():
             root.update()
@@ -359,7 +456,7 @@ class V5(unittest.TestCase):
         self.assertEqual(self.port.pwm, (0,0))
 
     def test_stop_and_different_uid(self):
-        doc = profiles.build_profile("B"*32, "V5", "PEN", (0,213,0,426), minimum_origin=True)
+        doc = profiles.build_profile("B"*32, "V5", "PEN", (0,213,0,426), minimum_origin=True, witness=profiles.TAUGHT_WITNESS)
         profiles.save(doc, profiles.v5_path())
         self.connect()
         self.origin()
@@ -410,7 +507,9 @@ class V5(unittest.TestCase):
         self.tick(950)
         self.assertEqual(self.port.pwm,(0,0))
         self.assertIsNone(self.app.active_run)
-        self.assertIsNotNone(self.app.wizard.anchor)
+        self.assertIsNone(self.app.wizard.anchor)
+        self.assertFalse(self.app.session.ready(self.now))
+        self.assertIn(b"STOP\n", self.port.tx[3:])
 
     def test_78_mm_axis_paths(self):
         model = profiles.calibration(profiles.v5_default())
@@ -517,6 +616,7 @@ class V5(unittest.TestCase):
         app.preview=None
         rows=[dict(row_kind="SAMPLE",sample_n=i,mode="RUN",actual_x_mm=u,actual_y_mm=v)
               for i,(u,v) in enumerate([(0,0),(12,28),(20,-3)])]
+        self.now = float(int(self.now) + 1)  # Use exact second boundaries for the replay clock.
         app.replay=(self.now,rows,[0,1,2])
         app.draw()
         before=app.mapping

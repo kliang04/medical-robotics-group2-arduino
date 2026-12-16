@@ -1,6 +1,6 @@
 """Input handling and exact preflight for the KEATS2 interface."""
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from plotter import EXPERIMENTS
 from test_s2_ui import UIHarness
@@ -11,17 +11,36 @@ class PlotterInputTests(UIHarness):
     def test_connect_button_uses_selected_mock_port_and_rejects_r3(self):
         self.port = Port()
         self.port.close = lambda: None
+        self.port.rx.extend(b"\xff\x00")
+        self.port.reset_input_buffer = Mock(side_effect=self.port.rx.clear)
         self.boot = BOOT
         self.app.port_selector.current(0)
-        with patch("plotter.serial.Serial", return_value=self.port) as serial:
+        with patch("plotter.serial.Serial", return_value=self.port) as serial, patch(
+                "plotter.time.sleep", side_effect=lambda _: self.port.rx.extend(b"late STATE")) as delay:
             self.app.connect_button.invoke()
         serial.assert_called_once_with("MOCK", 115200, timeout=0, write_timeout=.1)
+        delay.assert_called_once_with(0.3)
+        self.port.reset_input_buffer.assert_called_once_with()
+        self.assertFalse(self.port.rx)
+        self.app.show_message("Waiting")
+        self.assertNotIn("Upgrade", self.app.status.get())
         self.app.poll()
         self.receive(f"HELLO,4,120,KEATS1,{UID},{BOOT}", self.state(gen=0))
         self.app.jog_buttons["B", -1].invoke()
         self.app.run_button.invoke()
         self.assertTrue(self.app.jog_buttons["B", -1].instate(["disabled"]))
         self.assertFalse(any(line.startswith((b"JOG,", b"CLEAR,", b"RUN,")) for line in self.port.tx))
+
+    def test_failed_input_reset_closes_port_before_session(self):
+        port = Mock()
+        port.reset_input_buffer.side_effect = OSError("reset failed")
+        self.app.port_selector.current(0)
+        with patch("plotter.serial.Serial", return_value=port), patch("plotter.Session") as session:
+            self.app.connect_button.invoke()
+        session.assert_not_called()
+        port.close.assert_called_once_with()
+        self.assertIsNone(self.app.ser)
+        self.assertIn("reset failed", self.app.diagnostic.get())
 
     def test_experiment_button_previews_until_run_is_pressed(self):
         self.load_slot()

@@ -58,7 +58,7 @@ class UIHarness(TestCase):
         doc = profiles.build_profile(UID, "plotter", "PEN", bounds, zero=zero)
         profiles.save(doc, self.path)
         self.connect()
-        self.app.reuse_button.invoke()
+        self.app.wizard_action("reuse")  # R4 protocol fixture only
         self.commit(raw=(100, 200))
         return doc
 
@@ -174,12 +174,12 @@ class TeachingTests(UIHarness):
             self.assertGreater(self.app.mapping.oy, 370)
             self.connect(uid=UID)
             self.assertEqual(self.app.workspace_profile(), doc)
-            self.assertTrue(self.app.reuse_button.instate(["disabled"]))
+            self.assertTrue(not self.app.wizard.can_reuse(self.app.clock()))
             slot = profiles.select_profile_path()
             self.assertFalse(slot.exists())
             self.connect(uid=doc["uid"])
             self.assertFalse(slot.exists())
-            self.app.reuse_button.invoke()
+            self.app.wizard_action("reuse")  # R4 protocol fixture only
             self.assertFalse(slot.exists())
             self.assertEqual(self.request("CFG")[5], "REUSE")
             self.commit((100, 200))
@@ -258,8 +258,8 @@ class TeachingTests(UIHarness):
         self.receive(f"OK,STOP,{self.boot},2,IDLE", self.state(gen=2))
         self.assertIn("A+", self.app.status.get() + " " + self.app.diagnostic.get())
         self.assertEqual(self.app.session.observed_guards[1], 4)
-        self.assertFalse(self.app.reuse_button.instate(["disabled"]))
-        self.app.reuse_button.invoke()
+        self.assertFalse(not self.app.wizard.can_reuse(self.app.clock()))
+        self.app.wizard_action("reuse")  # R4 protocol fixture only
         cfg = self.request("CFG")
         self.assertEqual(cfg[5], "REUSE")
         self.assertEqual(cfg[-3], "4")
@@ -440,7 +440,7 @@ class TeachingTests(UIHarness):
         doc = profiles.build_profile(UID, "plotter", "PEN", (-4, 35, -30, 35))
         profiles.save(doc, self.path)
         self.connect("C" * 32, (700, 800))
-        self.app.reuse_button.invoke()
+        self.app.wizard_action("reuse")  # R4 protocol fixture only
         cfg = self.commit((700, 800))
         self.assertEqual(cfg[5:9], ["REUSE", doc["revision"], "700", "800"])
         self.assertTrue(self.app.session.ready(self.now))

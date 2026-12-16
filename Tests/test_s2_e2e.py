@@ -328,7 +328,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.assertEqual(self.request("JOG")[5:], ["A", str(-direction), "80", "55", "2"])
         self.place(0, 0)
         self.tick(100)
-        self.app.reuse_button.invoke()
+        self.app.wizard_action("reuse")  # R4 protocol fixture only
         self.drain()
         self.tick(100)
         self.assertEqual(self.request("CFG")[5], "REUSE")
@@ -394,7 +394,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.tick(200)
         self.assertEqual(self.app.session.boot, boot)
         self.assertGreater(self.app.session.generation, gen)
-        self.app.reuse_button.invoke()
+        self.app.wizard_action("reuse")  # R4 protocol fixture only
         self.drain()
         self.tick(100)
         cfg = self.request("CFG")
@@ -438,8 +438,8 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.app.profile_path = None
         with patch.object(profiles, "default_profile_path", return_value=self.path):
             self.connect()
-            self.assertTrue(self.app.reuse_button.instate(["disabled"]))
-            self.app.reuse_button.invoke()
+            self.assertTrue(not self.app.wizard.can_reuse(self.app.clock()))
+            self.app.wizard_action("reuse")  # R4 protocol fixture only
             self.assertEqual(self.request_count(b"CFG,"), 0)
             self.mark_fixture(a_min=-26, a_max=40)
             self.assertEqual(self.request_count(b"MARK,"), 5)
@@ -454,7 +454,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
             self.assertEqual(new["guards"], [3, 3, 12, 12])
             self.app.disconnect()
             self.connect("boot2", raw=(4, 6))
-            self.app.reuse_button.invoke()
+            self.app.wizard_action("reuse")  # R4 protocol fixture only
             self.tick(150)
             self.assertEqual(self.request("CFG")[5:7], ["REUSE", new["revision"]])
             self.assertTrue(self.app.session.ready(self.now))
@@ -493,8 +493,8 @@ class EndToEnd(test_firmware.FirmwareHarness):
         expected = profiles.canonical_json_bytes(original)
         self.path.write_bytes(expected)
         self.connect("boot2", raw=(10, 12))
-        self.assertTrue(self.app.reuse_button.instate(["disabled"]))
-        self.app.reuse_button.invoke()
+        self.assertTrue(not self.app.wizard.can_reuse(self.app.clock()))
+        self.app.wizard_action("reuse")  # R4 protocol fixture only
         self.tick(150)
         self.assertEqual(self.request_count(b"CFG,"), 0)
         self.assertFalse(self.app.session.ready(self.now))
@@ -626,7 +626,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.place(-8,3)
         self.tick(375)
         self.reconnect_running_board()
-        self.app.reuse_button.invoke()
+        self.app.wizard_action("reuse")  # R4 protocol fixture only
         self.tick(125)
         self.assertTrue(self.app.session.ready(self.now),self.diagnostic())
         self.assertEqual(self.app.wizard.anchor,((-8) % 2**32,3))
@@ -768,7 +768,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
 
         self.connect("boot2", raw=(10, 12))
         self.assertNotEqual(self.app.session.boot, boot)
-        self.app.reuse_button.invoke()
+        self.app.wizard_action("reuse")  # R4 protocol fixture only
         self.drain()
         self.tick(100)
         self.assertTrue(self.app.session.ready(self.now), self.diagnostic())
@@ -803,7 +803,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
         self.app.stop()
         self.place(0, 0)
         self.tick(100)
-        self.app.reuse_button.invoke()
+        self.app.wizard_action("reuse")  # R4 protocol fixture only
         self.drain()
         self.tick(100)
         self.assertTrue(self.app.session.ready(self.now), self.diagnostic())
@@ -831,8 +831,8 @@ class EndToEnd(test_firmware.FirmwareHarness):
         before = self.path.read_bytes()
         self.connect()
         self.assertIn("UID", self.app.status.get() + " " + self.app.diagnostic.get())
-        self.assertTrue(self.app.reuse_button.instate(["disabled"]))
-        self.app.reuse_button.invoke()
+        self.assertTrue(not self.app.wizard.can_reuse(self.app.clock()))
+        self.app.wizard_action("reuse")  # R4 protocol fixture only
         self.assertEqual(self.request_count(b"CFG,"), 0)
         self.assertEqual(self.path.read_bytes(), before)
 
@@ -1653,7 +1653,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
                                      guards=(12,12,12,13))
         profiles.save(doc, self.path)
         self.connect(raw=(0,100))
-        self.app.reuse_button.invoke()
+        self.app.wizard_action("reuse")  # R4 protocol fixture only
         self.tick(150)
         self.assertTrue(self.app.session.ready(self.now), self.diagnostic())
         for side, slots in ((30,80), (40,109)):
@@ -1726,7 +1726,7 @@ class EndToEnd(test_firmware.FirmwareHarness):
                                      bounds, guards=guards)
         profiles.save(doc,self.path)
         self.connect(raw=anchor)
-        self.app.reuse_button.invoke()
+        self.app.wizard_action("reuse")  # R4 protocol fixture only
         self.tick(150)
         self.place(*start)
         self.tick(100)
@@ -1793,8 +1793,9 @@ class EndToEnd(test_firmware.FirmwareHarness):
             self.assertNotIn(removed, labels)
         texts = " ".join(labels)
         for label in ("Square test (40 mm)", "1/5 A−", "Confirm mark", "Cancel",
-                      "Set Origin & Start", "Return to Origin", "encoder estimate", "Preview", "Undo point", "Clear points"):
+                      "Set Reference", "Return to Origin", "encoder estimate", "Preview", "Undo point", "Clear points"):
             self.assertIn(label, texts)
+        self.assertNotIn("Set Origin & Start", texts)
         self.assertNotRegex(texts, r"[㐀-鿿＀-￯]")
         self.dialog_button("Cancel").invoke()
         self.assertEqual(self.request_count(b"MARK,"), 0)

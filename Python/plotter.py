@@ -142,7 +142,7 @@ class PlotterApp:
         self.port = tk.StringVar(root)
         self.assembly = tk.StringVar(root, "plotter")
         self.assembly.trace_add("write", self.assembly_changed)
-        root.title("Plotter · V4 · UNO R3")
+        root.title("Plotter · V4 Reference · UNO R3")
         root.minsize(740, 540)
 
         connection = ttk.Frame(root, padding=8)
@@ -208,8 +208,8 @@ class PlotterApp:
 
         binding = ttk.Frame(root, padding=(8, 0))
         binding.pack(fill="x")
-        self.reuse_button = self.button(binding, "Set Origin & Start", lambda: self.wizard_action("reuse"))
-        self.home_button = self.button(binding, "Return to Origin", self.return_home)
+        self.reference_button = self.button(binding, "Set Reference (A− / B Centre)", self.reference)
+        self.home_button = self.button(binding, "Return to Origin (A− / B−)", self.return_home)
         self.recalibrate_button = self.button(binding, "Recalibrate assembly",
                                               lambda: self.wizard_action("begin_recalibration"))
         self.recalibrate_button.pack_configure(side="right")
@@ -305,7 +305,14 @@ class PlotterApp:
             self.set_status("Select a port")
             return
         try:
-            self.attach(serial.Serial(self.port.get(), 115200, timeout=0, write_timeout=.1))
+            port = serial.Serial(self.port.get(), 115200, timeout=0, write_timeout=.1)
+            try:
+                time.sleep(0.3)  # Allow delayed pre-handshake bytes to arrive.
+                port.reset_input_buffer()
+                self.attach(port)
+            except Exception:
+                port.close()
+                raise
         except OSError as error:
             self.diagnostic.set(error_text(error))
 
@@ -596,8 +603,12 @@ class PlotterApp:
                 self.set_status("Update coast margins")
             else:
                 self.set_status("Ready" if self.session.ready(self.clock()) else "Connected · Run unavailable")
+        elif self.session.boot is None:
+            self.set_status("Handshake failed" if self.session.link_terminated else "Checking board and STOP")
+        elif not self.session.supports_center:
+            self.set_status("Upgrade firmware")
         elif self.wizard.can_reuse(self.clock()):
-            self.set_status("Jog to A min / B min" if self.session.v5 else "Align both axes at their marks")
+            self.set_status("Align A− / B Centre")
         elif message.startswith("STOP confirmed"):
             self.set_status("STOP confirmed")
         else:
@@ -625,6 +636,55 @@ class PlotterApp:
     def teaching_options(self):
         if self.wizard:
             self.wizard.assembly = self.assembly.get()
+
+    def reference(self):
+        wizard = self.wizard
+        if self.mark_dialog or not wizard or not self.session.supports_center or not wizard.can_reuse(self.clock()):
+            return
+        self.held_jog = None
+        start = self.session.last_state
+        dialog = self.mark_dialog = tk.Toplevel(self.root)
+        dialog.title("Set Reference")
+        dialog.transient(self.root)
+        title = "A− / B Centre"
+        ttk.Label(dialog, padding=(16,12,16,4), text=title, font=("Segoe UI", 13, "bold")).pack(anchor="w")
+        c = tk.Canvas(dialog, width=400, height=135, bg="#f1f5f9", highlightthickness=0)
+        c.pack(padx=16, pady=6)
+        c.create_text(14,15,text="TOP VIEW",anchor="w")
+        c.create_line(40,103,360,103,width=7,fill="#475569")
+        c.create_text(40,121,text="A− mark",anchor="w")
+        c.create_text(360,121,text="Crossbar",anchor="e")
+        c.create_line(200,103,200,16,width=5,arrow="last",fill="#0369a1")
+        c.create_oval(193,96,207,110,fill="#0f172a")
+        c.create_line(200,87,216,87,216,103,width=2)
+        c.create_text(215,22,text="+Y   Workspace",anchor="w")
+        c.create_text(215,58,text="B arm · 90°",anchor="w")
+        a, b = wizard.original["bounds"][1::2]
+        pose = ("B arm points into the workspace (+Y), perpendicular to the bar.\n"
+                "B limits are symmetric about this position.")
+        ttk.Label(dialog, padding=(16,6,16,12), justify="left",
+                  text=f"Pen lifted. A is at the A− reference mark.\n{pose}\n\n"
+                       f"Saved travel: A {a} / B {b} counts. Hardware unchanged.\n"
+                       "If unsure, cancel and recalibrate all four limits.\n"
+                       "Confirm sets the reference only. No motor movement.").pack(anchor="w")
+
+        def confirm():
+            self.cancel_mark()
+            state = self.session.last_state if self.session else None
+            if (self.wizard is not wizard or not state or not self.session.supports_center or not wizard.can_reuse(self.clock()) or
+                    (state.b, state.g, state.e, state.raw, state.id) !=
+                    (start.b, start.g, start.e, start.raw, start.id)):
+                self.diagnostic.set("Position or session changed. Check alignment again.")
+                return
+            self.wizard_action("reuse", centre=True)
+
+        row = ttk.Frame(dialog, padding=(16,0,16,14))
+        row.pack(fill="x")
+        self.button(row, "Cancel", self.cancel_mark).focus_set()
+        self.confirm_reference = self.button(row, "Confirm " + title, confirm)
+        dialog.protocol("WM_DELETE_WINDOW", self.cancel_mark)
+        dialog.bind("<Escape>", lambda _: self.cancel_mark())
+        self.update_controls(self.clock())
 
     def mark(self, kind):
         wizard = self.wizard
@@ -1107,6 +1167,7 @@ class PlotterApp:
         legacy = bool(self.session and self.session.boot and not self.session.v5)
         if self.legacy_view != legacy:
             self.legacy_view = legacy
+            self.home_button.configure(text="Return to Origin" if legacy else "Return to Origin (A− / B−)")
             if legacy:
                 self.legacy_legend.pack(side="left", before=self.undo_button, padx=12)
             else:
@@ -1126,7 +1187,7 @@ class PlotterApp:
                  (self.clear_fault_button, ready and self.session.can_clear_fault(now)),
                  (self.run_button, can_run),
 
-                 (self.reuse_button, ready and wizard.can_reuse(now)),
+                 (self.reference_button, ready and self.session.supports_center and wizard.can_reuse(now)),
                  (self.home_button, ready and wizard.profile and not wizard.editing and self.session.ready(now)),
                  (self.recalibrate_button, ready and wizard.can_recalibrate(now)),
                  (self.assembly_entry, ready and wizard.recalibrating and wizard.fresh(now)),
@@ -1156,7 +1217,7 @@ class PlotterApp:
                 self.teach.pack(side="left")
             if next_mark:
                 step = profiles.MARKS.index(next_mark) + 1
-                label = ("A−", "A+", "B−", "B+", "Legacy reference")[step - 1]
+                label = ("A−", "A+", "B−", "B+", "Paper zero")[step - 1]
                 title, enabled = f"{step}/{len(wizard.steps)} {label}", wizard.can_mark(next_mark, now)
             else:
                 title, enabled = "Save & apply", wizard.can_save(now)

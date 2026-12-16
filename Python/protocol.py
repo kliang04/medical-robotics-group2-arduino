@@ -228,7 +228,7 @@ class Session:
         self.link_warning = None
         self._stop_reason = None
         self._phase = "hello"
-        self.v5 = False
+        self.v5 = self.supports_center = False
         self._bad_frames = 0
         self._hello_at = now + (1.8 if hasattr(port, "dtr") else 0)
         self._deadline = self._hello_at + 4
@@ -547,12 +547,16 @@ class Session:
 
     def configure(self, how, profile, anchor_raw, now, *, epoch):
         state = self._snapshot(now, epoch)
-        choice(how, ("NEW", "REUSE") if self.v5 else ("NEW", "REUSE", "PAPER", "EDIT"))
+        choice(how, ("NEW", "REUSE", "CENTER") if self.v5 else ("NEW", "REUSE", "PAPER", "EDIT"))
         profile = profiles.validate(profile)
         require(self.v5 == profiles.corner(profile), "Incompatible origin model")
         require(self.v5 or profile["uid"] == self.uid, "profile UID mismatch")
         anchor = tuple(anchor_raw)
         require(how != "REUSE" or anchor == state.raw, "witness snapshot changed")
+        if how == "CENTER":
+            require(self.supports_center and state.mode == "IDLE" and not self._marks,
+                    "CENTER requires matching firmware and an idle unbound board")
+            require(anchor == profiles.centre_anchor(state.raw, profile), "centre snapshot changed")
         if self._verify_axes:
             raise ValueError("VERIFY_" + sorted(self._verify_axes)[0])
         require(tuple(profile["guards"]) == self.guards_for_new(profile),
@@ -796,11 +800,12 @@ class Session:
 
     def _frame(self, f, now):
         if f[0] == "HELLO":
-            require(len(f) == 6 and f[1:3] == ["5", "120"] and f[3] in ("KEATS2", "KEATS2V5MIN"), "VERSION")
+            require(len(f) == 6 and f[1:3] == ["5", "120"] and f[3] in ("KEATS2", "KEATS2V5MIN", "KEATS2V5CENTER"), "VERSION")
             uid, boot = (hexadecimal(v, 32) for v in f[4:])
             require(int(uid, 16) and int(boot, 16))
             if self.boot is None:
-                self.v5 = f[3] == "KEATS2V5MIN"
+                self.v5 = f[3] != "KEATS2"
+                self.supports_center = f[3] == "KEATS2V5CENTER"
                 if self.v5:
                     self._observed_guards = (0,)*4
                 self.uid, self.boot = uid, boot
@@ -883,6 +888,7 @@ class Session:
         if self.v5 and error and reason in ("LIMIT", "HEARTBEAT", "TRACKING") and self._active and q == self._active[0] and op == "RUN":
             self._active = self._lease_until = None
             self._emit("error", now, q, op=op, reason=reason)
+            self._begin_stop(now, reason)
             return
         request = self.pending
         require(request is not None and (q, op) == (request.q, request.op), "wrong ACK request")

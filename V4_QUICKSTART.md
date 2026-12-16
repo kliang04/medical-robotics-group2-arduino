@@ -1,40 +1,37 @@
-# V4 Final · 50 mm · Arduino UNO R3
+# Plotter V4 Reference · 50 mm · UNO R3
 
-On Windows, extract the full ZIP and run **Plotter_GUI_V4_50mm.exe**. Only the files in Arduino/PlotterV5 are for the UNO R3. The Tests folder includes simulator fixtures. The compiled HEX is for the same sketch.
+Run `python Python/plotter.py` from the repository root. Flash the matching `Arduino/PlotterV5` sketch to the UNO R3.
+No automatic flashing or homing is performed. Connect waits 300 ms after opening the port and clears buffered input once before starting the handshake. A failed flush closes the port. Frame validation remains unchanged.
 
-A shows travel from A− in millimetres. B shows the angle relative to its centre in degrees. During calibration, align the arm to mechanical neutral before selecting **Set B centre**. This button sets a display reference only. Saving uses the midpoint of the two B limits. Check both limits on the assembled machine before moving. There is no fixed ±70° software limit.
+## First use or changed hardware
 
-Windows 用户请解压完整 ZIP 后运行 **Plotter_GUI_V4_50mm.exe**。UNO R3 使用 Arduino/PlotterV5 下的固件。Tests 仅用于离线测试。
+1. Lift the pen, check clearance and connect. Jog with A± / B± only. Never push the axes or drive into a mechanical stop.
+2. Select **Recalibrate assembly** and record all four safe working limits in any order. Leave room to stop. Teach B− and B+ symmetrically about the perpendicular +Y arm position. Set B centre during calibration changes only the temporary display.
+3. Select **Save & apply**. Check the measured travel and physical alignment before running. The saved file is %LOCALAPPDATA%/7MRI0060/Plotter/travel-profile.v5-min.json. Board identity cannot verify that the assembly is unchanged.
 
-A 显示距 A− 的位移，单位为毫米。B 显示相对中位的角度。标定时先对准机械中位，再点 **Set B centre** 设置临时显示参考。保存后按两个 B 端点的中点计算。实际运行前请核对两端余量，程序没有固定的 ±70° 限位。
+## Daily use with measured limits
 
-# 7MRI0060 · V4 Final · Arduino UNO R3 · 双轴最小位原点
+1. Lift the pen. Jog A to the A− reference mark. Jog B perpendicular to the crossbar into the workspace (+Y). In the default rotated view +Y points right.
+2. Choose **Set Reference (A− / B Centre)**. Check the illustrated pose and saved spans. Cancel if uncertain. Confirm sends only CFG CENTER and leaves both motors off. Expect A 0.00 mm and B near 0°. The machine cannot sense the physical alignment.
+3. Preview the path. Run moves directly to its first point and draws without pausing or lifting the pen. The dashed approach is travel. **Return to Origin (A− / B−)** moves immediately to both taught minima. Lift the pen first. This is a separate move away from B centre.
 
-## 上机三步
+The matching firmware advertises KEATS2V5CENTER. Upgrade older firmware (including KEATS2V5MIN) before setting a reference. Set Reference remains disabled until the matching firmware and measured travel are available.
 
-1. UNO R3 需要本包 Arduino/PlotterV5/PlotterV5.ino 与同目录 Controller.h，旧底中版固件不兼容。50 mm 笔臂打开 Plotter_GUI_V4_50mm.exe，选 COM 点 Connect，等待 115200 串口复位握手。抬笔，先短按确认方向，再用 A±、B± 点动到已知安全起点 (A_min, B_min)。按住连续，松手停。禁止手推。设零前无法判断绝对位置，目视留出余量，不要把电机开到机械止挡。
-2. 点 Set Origin & Start，当前位置为 (0,0)。点 Square test (40 mm) 直接预览固定方形，或在画布选点后点 Preview。确认后点 Run 开画。默认 View 90° 下 A+ 向右，B+ 向下。画布和方形从当前笔尖位置直接移到首点，不自动回零。蓝色虚线为移笔段，遇凹弧时沿关节插值进场。已在首点容差内则直接画实线。离线预览假定从原点开始。程序不会自动抬笔或在起画点暂停。Rotate 90° 仅顺时针旋转显示，不改变电机方向。越界时修改路径即可。紧急时点 STOP，停稳后重新对齐设零。
-3. 抬笔，点 Return to Origin，电机会立即沿两轴各自的回程向最小位移动。等 Run complete 或 Already at target 并核对实际位置，再断电。回程使用编码器，没有自动寻找机械止挡。
+STOP clears the reference. After a fault inspect the cause, reconnect as prompted, then align and confirm again. No cached reference is restored after STOP, reconnect or reset. The UNO boot identifier cannot reliably distinguish restarts.
 
-## 四点标定
+## 使用说明
 
-- 首次运行请先核对装配基准和可用行程。需要调整时点 Recalibrate assembly，依次点动至各安全端点，按对应的 Set A−、Set A+、Set B− 或 Set B+。顺序不限，重复点击会覆盖该项，最后点 Save & apply。记录的是留好制动距离的安全工作端点，软件不会再次内缩。
-- 软件取 A− 时的 A 读数和 B− 时的 B 读数组成原点。保存时保持当前位置，抬笔点 Return to Origin 即可回到起点。下次开机点动到同一位置再设零。
-- 新标定文件为 %LOCALAPPDATA%\7MRI0060\Plotter\travel-profile.v5-min.json。旧底中版文件独立保留。板子 UID 不参与标定匹配。
-- 本版按轴心到笔尖中心距 50.0 mm 计算。B 轴允许标定总跨度上限为 700 格，例如 −286 到 +286 保存为 0…572。上限不代表实机安全行程。超过 456 格需使用本包新版固件，旧版会拒绝保存。跨度变大时可画方形尺寸会变化，请以预览为准。
-- B 的两端应相对摆臂机械中位对称。默认 A 0…213 格，B 0…426 格，B 从约 −51.33° 旋到 +51.33°。默认行程按传动参数估计，轴向可规划 78 mm 线段，仍须实测。摆臂从左侧横梁向右伸出，工作区两条弧线均向右凸。50.0 mm 笔臂在默认端点间的理论横向跨度为 78.07 mm，默认全宽纸框内从 (0, 18.76) mm 附近起画的最大整数边长方形为 59 mm，实际以预览为准。
-- 对越过端点的编码器读数允许 A 1 格、B 2 格抖动，指令目标仍严格受限。超出容差时用允许的方向点动退回。
-- 本包不会自动烧录。Tests/PlotterController 仅供旧 R4 回归测试。
+- 首次使用、硬件变化、端点不对称或无法确认标定来源时，先抬笔，用 GUI 点动，在 Recalibrate assembly 中记录四个安全端点，顺序不限。B 两端应相对机械中位对称。不要手推或撞机械止挡。Save & apply 后核对实际行程。
+- 日常抬笔，将 A 对准 A− 标记，B 臂垂直横梁，朝工作区 +Y。点击 Set Reference，核对示意图与跨度再确认。确认不会运动。A 显示 0 mm，B 约 0°。软件无法判断实物是否摆正。
+- 旧固件（包括 KEATS2V5MIN）会提示升级，Set Reference 保持禁用。请先升级至 KEATS2V5CENTER 并核对标定。Return to Origin 会立即向 A−、B− 运动，请先抬笔。STOP 后重新对齐设参考。故障请先排查，再重连设参考。
+- 原版曾把默认 A 213、B 426 格保存到磁盘。遇到这对数值且没有新版四端记录标识时，Set Reference 会禁用，需要重新标定一次。其他旧版非默认跨度沿用已校验的标定文件，仍须人工确认适用于当前装配。
+- 图示和测试数据来自模拟器，不代表实际机器。未改变 PID、运动学、50 mm 笔臂或 A− / B− 坐标原点。
 
-## Quick start
+## Reference calculation and compatibility
 
-1. Use the matching PlotterV5 firmware on the UNO R3. For the 50 mm arm open Plotter_GUI_V4_50mm.exe, select the port and Connect. After reset lift the pen and jog to the safe minimum of each axis. Never push either axis by hand or drive into a mechanical stop.
-2. Select Set Origin & Start. Select Square test (40 mm) for an immediate preview, or click canvas points and Preview. Press Run to draw. In the default 90° view A+ moves right and B+ moves down. Canvas and square paths start at the current tip without returning home. Dashed travel uses joint interpolation if the straight approach crosses the crescent boundary. Drawing begins immediately when already within tolerance. Offline preview assumes the origin. There is no automatic pen lift or pause at the first corner. Rotate 90° turns only the view clockwise. After STOP, align and set the origin again.
-3. Lift the pen before Return to Origin. Verify both axes have stopped at the minima before powering down.
+A anchor equals raw A. B anchor equals (raw B − floor(saved B span / 2)) modulo 2^32. The display retains the true half span, so odd spans read −0.12° at confirmation. The host checks the saved profile, snapshot, ACK payload and READY state. The firmware checks the epoch, both positions and travel ranges. Neither endpoint can verify mechanical alignment without the operator.
 
-Recalibrate assembly records four safe endpoints in any order. Press the corresponding Set button again to replace a reading. Teach B limits symmetrically about mechanical neutral. Save & apply combines the two minimum readings into the origin. Verify the nominal 78 mm travel on the machine.
-
-With the 50.0 mm pen arm and default limits, the lateral span is 78.07 mm. The 40 mm test square starts at the lower edge of the full-width rectangle, near (0, 18.76) mm. The maximum whole-mm square there is 59 mm. The maximum B calibration span is 700 counts. Spans over 456 require the updated firmware included here. Use measured safe endpoints and preview each path.
+Prior GUIs could save the 213 / 426 estimate. Those exact spans require a fresh four-mark record unless already tagged by this release. Valid non-default minimum-origin profiles are accepted as previously measured. Verify that the hardware and spans match. The default limits are for preview only. The B span ceiling is 700 counts and does not establish safe physical travel.
 
 ## Tests
 

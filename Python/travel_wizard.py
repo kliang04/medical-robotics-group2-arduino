@@ -7,7 +7,7 @@ from protocol import V5_JOG_PWM, INWARD_PULSE, center_jog_pulse
 
 LINK_WARNING = "LINK_WARNING"
 MARK_LABELS = dict(AMIN="Mark A min", AMAX="Mark A max", BMIN="Mark B min",
-                   BMAX="Mark B max", ZERO="Legacy reference")
+                   BMAX="Mark B max", ZERO="Paper zero")
 
 
 def error_text(error):
@@ -184,17 +184,32 @@ class TravelWizard:
 
     def can_reuse(self, now):
         doc = self.original or self.bundled
+        if self.session.v5 and (not self.session.supports_center or not profiles.measured_travel(self.original)):
+            return False
         return (self.path is not None and self.fresh(now) and self.profile is None and doc is not None
                 and not self.recalibrating and (self.session.v5 or doc["uid"] == self.session.uid)
                 and (self.original is not None or not self.path.exists()))
 
-    def reuse(self, now):
+    def reference_hint(self):
+        if not self.session.supports_center:
+            return "Old firmware. Upgrade to KEATS2V5CENTER before setting a reference."
+        if not profiles.measured_travel(self.original):
+            return "First use or unverified travel. Recalibrate assembly and save all four limits."
+        return "Lift pen. Jog to A− mark and B centre (+Y), then Set Reference. Never push axes."
+
+    def reuse(self, now, *, centre=False):
+        if centre != self.session.supports_center or (self.session.v5 and not centre):
+            return
         if self.can_reuse(now):
             doc = self.original or self.bundled
             guards = list(self.session.guards_for_new(doc))
             if guards != doc["guards"]:
                 doc = self.revised(doc, guards=guards)
-            self.configure("REUSE", doc, self.session.last_state.raw, now)
+            raw = self.session.last_state.raw
+            if self.session.v5 and profiles.load_with_digest(self.path) != (self.original, self.digest):
+                raise ValueError("Saved profile changed. Reconnect.")
+            self.configure("CENTER" if centre else "REUSE", doc,
+                           profiles.centre_anchor(raw, doc) if centre else raw, now)
 
     def can_save(self, now):
         if not self.fresh(now) or self.path is None:
@@ -228,7 +243,8 @@ class TravelWizard:
             guards = self.session.guards_for_new(previous_profile=previous)
             try:
                 doc = profiles.build_profile(self.session.uid, assembly, "PEN", bounds, guards=guards,
-                                             minimum_origin=self.session.v5)
+                                             minimum_origin=self.session.v5,
+                                             **({"witness": profiles.TAUGHT_WITNESS} if self.session.v5 else {}))
             except ValueError as error:
                 reason = "Invalid travel limits" if self.session.v5 else "Marks and coast margins leave no usable workspace"
                 raise ValueError(f"{reason}. Original profile retained · {error_text(error)}") from error
@@ -245,7 +261,7 @@ class TravelWizard:
                            if (axis, direction) in self.session.exceeded_guard_directions)
         if any(lo >= hi for lo, hi in self.limits()[1]):
             return f"{labels} coast margin leaves no usable workspace. Keep drives off."
-        action = "Click Save & apply to update margins" if self.profile else "Align the witness marks, then click Reuse at marks"
+        action = "Click Save & apply to update margins" if self.profile else self.reference_hint()
         return f"{labels} measured coast margin increased · {action}, then preview again"
 
     def clear_fault(self, now):
@@ -295,12 +311,12 @@ class TravelWizard:
                     doc = self.original or self.bundled
                     if self.session.v5:
                         if self.path:
-                            self.message = "Jog to A min and B min, then click Set Origin & Start. Never push the axes."
+                            self.message = self.reference_hint()
                         continue
                     self.message = ("Profile UID does not match the board" if doc and
                                     doc["uid"] != self.session.uid else
                                     "STOP confirmed" if event.reason == "OPERATOR" else
-                                    "Align both axes at their witness marks, then click Reuse at marks" if doc else
+                                    self.reference_hint() if doc else
                                     "Click Recalibrate assembly to teach the workspace" if self.path else
                                     "Connected" if self.path else self.message)
                 else:
@@ -342,7 +358,8 @@ class TravelWizard:
                     self.message += " · Coast recorded. Release and press again"
             elif event.kind in ("error", "fault"):
                 if self.session.v5 and event.op == "RUN" and event.reason in ("HEARTBEAT", "TRACKING"):
-                    self.message = "Run stopped · " + event.reason
+                    self.clear()
+                    self.message = "Run stopped · " + event.reason + " · Reference lost"
                     continue
                 if self.session.v5 and event.kind == "error" and event.reason in ("LIMIT", "STALE"):
                     self.candidate = None
@@ -372,9 +389,9 @@ class TravelWizard:
             state = self.session.last_state
             if state.mode == "READY" and state.id == doc["revision"] and 0 <= now - state.now < .350:
                 try:
-                    if how == "REUSE" and self.original and profiles.load_with_digest(self.path) != (self.original, self.digest):
+                    if how in ("CENTER", "REUSE") and self.original and profiles.load_with_digest(self.path) != (self.original, self.digest):
                         raise ValueError("Saved profile changed")
-                    if how != "REUSE" or doc != self.original:
+                    if how not in ("CENTER", "REUSE") or doc != self.original:
                         options = (dict(expected_revision=self.original["revision"],
                                         expected_sha256=self.original["sha256"],
                                         expected_raw_sha256=self.digest) if self.original else {})
@@ -388,7 +405,7 @@ class TravelWizard:
                     self.editing = False
                     self.recalibrating = False
                     self.guard_recovery = None
-                    self.message = ("Origin at A min / B min" if self.session.v5 else f"Paper workspace active · {doc['tool']}")
+                    self.message = ("Reference set · Drawing origin A− / B−" if self.session.v5 else f"Paper workspace active · {doc['tool']}")
                 except (OSError, ValueError) as error:
                     self.session.revoke(now, "CONFIG")
                     self.clear()
@@ -398,7 +415,7 @@ class TravelWizard:
                 and not (self.recalibrating or self.editing) and state.mode in ("IDLE", "READY")
                 and state.id != self.profile["revision"]):
             self.profile = self.anchor = None
-            self.message = "Reference lost. Align the witness marks and reuse the profile."
+            self.message = "Reference lost. " + self.reference_hint()
         if self.connected and state:
             try:
                 self.outside()

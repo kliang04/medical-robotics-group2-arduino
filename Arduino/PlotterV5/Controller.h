@@ -152,7 +152,7 @@ void command() {
   }
   if(!strcmp(line,"HELLO")) {
     online=true;
-    Serial.print(F("HELLO,5,120,KEATS2V5MIN,00000000000000000000000000000003,"));
+    Serial.print(F("HELLO,5,120,KEATS2V5CENTER,00000000000000000000000000000003,"));
     Serial.println(boot); state(); return;
   }
   char* f[26]; byte n=0;
@@ -195,7 +195,9 @@ void command() {
     mask|=1<<k; ack(cmd,q); field(f[5]); coordinates(); field(mask);
   } else if(!strcmp(cmd,"CFG") && n==26) {
     bool taught=!strcmp(f[5],"NEW");
-    if(strlen(f[6])!=16 || (taught ? mask!=15 : strcmp(f[5],"REUSE")!=0) ||
+    bool center=!strcmp(f[5],"CENTER");
+    if(center && (num(f[4])!=e || id[0] || mask)) return reject(cmd,q,F("STALE"));
+    if(strlen(f[6])!=16 || (taught ? mask!=15 : !center && strcmp(f[5],"REUSE")!=0) ||
        atoi(f[20]) || atoi(f[21])) return reject(cmd,q,F("CONFIG"));
     uint32_t origin[2];
     int high[2];
@@ -209,7 +211,10 @@ void command() {
          high[i]<=0 || high[i]>(i ? 700 : 438) ||
          (taught && (origin[i]!=marks[k] || marks[k+1]-origin[i]!=uint32_t(high[i]))))
         return reject(cmd,q,F("CONFIG"));
-      if(here < -tolerance || here > (taught ? high[i] : 0)+tolerance)
+      if(center) {
+        // Same integer convention as the host, including an odd B span.
+        if(here!=(i ? high[i]/2 : 0)) return reject(cmd,q,F("STALE"));
+      } else if(here < -tolerance || here > (taught ? high[i] : 0)+tolerance)
         return reject(cmd,q,F("STALE"));
     }
     halt(); mask=0; strcpy(id,f[6]);
