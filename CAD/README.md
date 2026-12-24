@@ -14,7 +14,7 @@ The assembly contains 19 solids. The first eleven rows below account for 14 of t
 | Motor stand | 1 | [STEP](STEP/Motor_Stand.step) | [STL](STL/Motor_Stand.stl) |
 | Right leg support | 1 | [STEP](STEP/Right_Legs.step) | [STL](STL/Right_Legs.stl) |
 | Top bar with 28-tooth rack | 1 | [STEP](STEP/Top_Bar_28T_Rack.step) | [STL](STL/Top_Bar_28T_Rack.stl) |
-| Moving cap | 1 | [STEP](STEP/Moving_Cap.step) | [STL](STL/Moving_Cap.stl) |
+| Sliding Motor Retaining Cap | 1 | [STEP](STEP/Sliding_Motor_Retaining_Cap.step) | [STL](STL/Sliding_Motor_Retaining_Cap.stl) |
 | Drive-side rail, 165 mm | 1 | [STEP](STEP/Drive_Rail_165mm.step) | [STL](STL/Drive_Rail_165mm.stl) |
 | Free-side rail, 165 mm | 1 | [STEP](STEP/Free_Rail_165mm.step) | [STL](STL/Free_Rail_165mm.stl) |
 | Pen arm, 50 mm shaft-to-pen spacing, fit F | 1 | [STEP](STEP/Pen_Arm_50mm_F.step) | [STL](STL/Pen_Arm_50mm_F.stl) |
