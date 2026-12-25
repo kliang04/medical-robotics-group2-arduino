@@ -1,0 +1,54 @@
+Cohort,Config,Type,Experiment,DONE,STOP,Unknown,Total
+S1,C01,Point,"实验 1 单点 (1,1) mm",1,1,0,2
+S1,C01,Square,实验 2 方形 2 mm,2,0,0,2
+S1,C01,Square,Square 38 mm,0,1,0,1
+S1,C02,Return to zero,Return to paper zero,1,0,0,1
+S1,C02,Square,Square 10 mm,0,1,0,1
+S1,C03,Return to zero,Return to paper zero,1,0,0,1
+S1,C03,Square,Square 10 mm,1,0,0,1
+S1,C03,Square,Square 40 mm,0,1,0,1
+S1,C04,Return to zero,Return to paper zero,2,0,0,2
+S1,C04,Square,Square 40 mm,0,1,0,1
+S1,C05,Return to zero,Return to paper zero,1,0,0,1
+S1,C05,Square,Square 40 mm,1,0,0,1
+S1,C05,Point,"Exp 1: Point (1,1) mm",2,0,0,2
+S1,C05,Square,Square 4 mm,1,0,0,1
+S1,C06,Return to zero,Return to paper zero,1,0,0,1
+S1,C07,Square,Square 40 mm,1,1,0,2
+S1,C07,Return to zero,Return to paper zero,2,0,0,2
+S1,C08,Return to zero,Return to paper zero,0,1,0,1
+S1,C08,Square,Square 29 mm,1,0,0,1
+S1,C09,Return to zero,Return to paper zero,1,1,0,2
+S1,C09,Square,Square 17 mm,1,0,0,1
+S1,C09,Square,Square 40 mm,1,0,0,1
+S1,C10,Return to zero,Return to paper zero,1,0,0,1
+S1,C10,Square,Square 18 mm,0,1,0,1
+S1,C10,Square,Square 21 mm,0,1,0,1
+S1,C10,Square,Square 31 mm,0,1,0,1
+S2,C11,Return to zero,Return to Origin,1,0,0,1
+S2,C11,Custom,Custom polyline,0,3,0,3
+S2,C11,Square,Square 40 mm,0,1,0,1
+S2,C12,Square,Exp 2: Square 2 mm,1,0,0,1
+S2,C12,Square,Square 40 mm,0,1,0,1
+S3,C13,Return to zero,Return to Origin,2,0,0,2
+S3,C13,Custom,Custom polyline,1,1,0,2
+S3,C14,Return to zero,Return to Origin,1,0,0,1
+S3,C14,Custom,Custom polyline,1,0,0,1
+S3,C14,Square,Square 40 mm,0,3,0,3
+S3,C15,Return to zero,Return to Origin,1,0,0,1
+S3,C15,Square,Square 40 mm,1,1,0,2
+S3,C16,Return to zero,Return to Origin,3,0,0,3
+S3,C16,Square,Square 40 mm,2,1,0,3
+S3,C16,Custom,Custom polyline,1,0,0,1
+S4,C17,Return to zero,Return to Origin,2,0,0,2
+S4,C17,Square,Square 40 mm,1,0,0,1
+S4,C17,Custom,Custom polyline,2,0,0,2
+S4,C18,Square,Square 40 mm,3,0,0,3
+S4,C18,Return to zero,Return to Origin,2,0,0,2
+S4,C18,Custom,Custom polyline,2,0,0,2
+S5,C19,Custom,Custom polyline,3,2,0,5
+S5,C19,Return to zero,Return to Origin,4,1,0,5
+S5,C19,Square,Square 40 mm,2,1,0,3
+S5,C20,Return to zero,Return to Origin,2,1,0,3
+S5,C20,Square,Square 40 mm,2,2,0,4
+S5,C20,Custom,Custom polyline,2,0,0,2

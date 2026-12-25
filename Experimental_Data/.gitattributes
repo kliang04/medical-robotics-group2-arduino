@@ -1,0 +1,3 @@
+# Keep published checksums reproducible across Git clients.
+* -text
+*.xlsx binary

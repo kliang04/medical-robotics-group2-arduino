@@ -1,0 +1,20 @@
+window,config_alias,axis,magnitude_pwm,frames
+Square,C18,A,0,1849
+Square,C18,A,78,298
+Square,C18,A,135,24
+Square,C18,B,0,2119
+Square,C18,B,60,52
+Polyline,C18,A,0,479
+Polyline,C18,A,78,115
+Polyline,C18,A,135,5
+Polyline,C18,B,0,584
+Polyline,C18,B,60,15
+Polyline hold,C18,A,0,4
+Polyline hold,C18,A,78,1
+Polyline hold,C18,B,0,5
+Tracking STOP,C19,A,0,42
+Tracking STOP,C19,A,78,38
+Tracking STOP,C19,B,0,80
+Long polyline hold,C19,A,0,29
+Long polyline hold,C19,A,78,30
+Long polyline hold,C19,B,0,59

@@ -1,0 +1,8 @@
+window,run_id,config_alias,outcome,sample_n_first,sample_n_last,run_seconds_before_window
+Square,R070,C18,DONE,80661,82831,22.561
+Polyline,R071,C18,DONE,83812,84410,31.615
+Polyline hold,R071,C18,DONE,84406,84410,61.328
+Tracking STOP,R084,C19,TRACKING,67594,67673,22.861
+Long polyline hold,R080,C19,DONE,52838,52896,63.03
+Early point hold,R002,C01,DONE,1206,1212,0.7
+Prestart STOP,R001,C01,PRESTART_MOTION,10362,10365,0.0
